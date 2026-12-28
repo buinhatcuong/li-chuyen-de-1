@@ -413,7 +413,7 @@
                 page-break-after: auto;
             }
             .deck-controls, .edit-hotzone, .edit-toggle, .overview-overlay,
-            .top-progress-track, .laser-dot, .spinner-overlay {
+            .top-progress-track, .spinner-overlay {
                 display: none !important;
             }
         }
@@ -1124,17 +1124,6 @@
             .ctrl-btn { padding: 0 7px; font-size: 11px; height: 28px; min-width: 28px; }
             .ctrl-hide-sm { display: none; }
         }
-
-        /* Laser pointer dot */
-        .laser-dot {
-            position: fixed; width: 18px; height: 18px; border-radius: 50%;
-            background: #ef4444;
-            box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.28), 0 0 22px 8px rgba(239, 68, 68, 0.55);
-            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-            display: none;
-        }
-        body.laser-on { cursor: none; }
-        body.laser-on .laser-dot { display: block; }
 
         /* Inline editing hotzone (JS-based hover with 400ms delay) */
         .edit-hotzone { position: fixed; top: 0; left: 0; width: 84px; height: 84px; z-index: 10000; cursor: pointer; }
@@ -2090,16 +2079,6 @@
             transition: transform 0.22s var(--ease-spring), filter 0.22s ease;
         }
 
-        /* Full-viewport plasma comet trail canvas for Laser mode (L) */
-        .fx-laser-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 9996;
-        }
-
         /* Dual-layer click shockwave ring */
         .click-ring {
             position: fixed;
@@ -2211,11 +2190,11 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .aurora-ribbons, .slide-shockwave, .fx-laser-canvas, .screen-vignette, .victory-badge, .click-ring, .click-glyph { display: none !important; }
+            .aurora-ribbons, .slide-shockwave, .screen-vignette, .victory-badge, .click-ring, .click-glyph { display: none !important; }
             .clip-play-btn::before, .hero-equation-box { animation: none !important; }
         }
         @media print {
-            .aurora-ribbons, .slide-shockwave, .fx-laser-canvas, .screen-vignette, .victory-badge, .click-ring, .click-glyph { display: none !important; }
+            .aurora-ribbons, .slide-shockwave, .screen-vignette, .victory-badge, .click-ring, .click-glyph { display: none !important; }
         }
 
     
@@ -2631,7 +2610,7 @@
             .step-card.is-hidden { filter: none !important; opacity: 0.16 !important; }
             .deck-controls, .rotate-tip, .music-float-pill { backdrop-filter: none !important; }
             .outro-halo { filter: blur(22px) !important; }
-            .cursor-glow, .fx-laser-canvas { display: none !important; }
+            .cursor-glow { display: none !important; }
         }
 
     
@@ -3082,62 +3061,6 @@
         }
         .grid-blink-btn:hover { background: rgba(251, 191, 36, 0.3); transform: translateY(-1px); }
 
-        /* Deck-Wide Live Whiteboard Drawing Canvas Overlay */
-        #drawCanvas {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1150;
-            pointer-events: none;
-            touch-action: none;
-        }
-        #drawCanvas.is-active {
-            pointer-events: auto;
-            cursor: crosshair;
-        }
-        .draw-toolbar {
-            position: fixed;
-            top: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1180;
-            display: none;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            background: rgba(15, 23, 42, 0.90);
-            border: 1.5px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.32);
-            color: #f8fafc;
-            font-family: var(--font-mono);
-            font-size: 13px;
-            font-weight: 700;
-        }
-        .draw-toolbar.open { display: inline-flex; }
-        .draw-swatch {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.45);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-        .draw-swatch.active { transform: scale(1.2); border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,0.45); }
-        .draw-tool-btn {
-            background: rgba(255, 255, 255, 0.14);
-            color: #f8fafc;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 999px;
-            padding: 5px 12px;
-            font-family: var(--font-mono);
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .draw-tool-btn:hover { background: rgba(255, 255, 255, 0.26); }
-
         /* Deck-Wide Blackout / Discussion Pause Curtain (B key) */
         .blackout-curtain {
             position: fixed;
@@ -3444,8 +3367,8 @@
             .deck-controls, .top-progress-track, .rotate-tip, .music-float-pill,
             .spotlight-overlay, .spotlight-hint, .qr-overlay, .overview-overlay,
             .spinner-overlay, .notes-drawer, .shortcuts-overlay, .cinema-overlay,
-            .meme-overlay, .blackout-curtain, #drawCanvas, .draw-toolbar,
-            #laserDot, #laserCanvas, #confettiCanvas, #cursorGlow, #stageSweep,
+            .meme-overlay, .blackout-curtain,
+            #confettiCanvas, #cursorGlow, #stageSweep,
             #stagePrism, #slideShockwave, #txSineArc, #screenVignette, #victoryBadge,
             #wrongSfxToast, #editHotzone {
                 display: none !important;
@@ -3483,12 +3406,281 @@
             .slide .reveal { opacity: 1 !important; transform: none !important; }
         }
 
+
+        /* === V24: HYPER-PHYSICS CINEMA TRANSITION ENGINE === */
+        /* 1. True dual-slide 3D & clip-path choreography (fwd & bwd) */
+        .deck-stage {
+            perspective: 2200px;
+            transform-style: preserve-3d;
+        }
+        @keyframes stagePunch {
+            0% { filter: brightness(1); }
+            22% { filter: brightness(1.07) saturate(1.16); }
+            100% { filter: brightness(1) saturate(1); }
+        }
+        .deck-stage.is-tx-punch {
+            animation: stagePunch 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide {
+            will-change: transform, opacity, clip-path;
+            backface-visibility: hidden;
+            transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+                        clip-path 0.78s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.56s ease,
+                        visibility 0.78s;
+        }
+
+        /* PORTAL (Slides 01, 12, 15): Expanding iris circle + depth zoom */
+        body.tx-dir-fwd .slide[data-tx="portal"],
+        body.tx-dir-bwd .slide[data-tx="portal"] {
+            transform: scale(1.18) rotate(-0.8deg);
+            clip-path: circle(8% at 50% 50%);
+            filter: blur(8px) brightness(1.18);
+        }
+        .slide[data-tx="portal"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: scale(0.84) rotate(0.8deg);
+            clip-path: circle(140% at 50% 50%);
+            filter: blur(10px) brightness(1.12);
+        }
+
+        /* CUBE3D (Slides 04, 05, 10): Dramatic 3D perspective wall swing */
+        body.tx-dir-fwd .slide[data-tx="cube3d"] {
+            transform: perspective(2000px) rotateY(46deg) translateX(260px) scale(0.82);
+            transform-origin: left center;
+            filter: blur(5px);
+        }
+        body.tx-dir-bwd .slide[data-tx="cube3d"] {
+            transform: perspective(2000px) rotateY(-46deg) translateX(-260px) scale(0.82);
+            transform-origin: right center;
+            filter: blur(5px);
+        }
+        body.tx-dir-fwd .slide[data-tx="cube3d"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: perspective(2000px) rotateY(-48deg) translateX(-260px) scale(0.8);
+            transform-origin: right center;
+            filter: blur(6px);
+        }
+        body.tx-dir-bwd .slide[data-tx="cube3d"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: perspective(2000px) rotateY(48deg) translateX(260px) scale(0.8);
+            transform-origin: left center;
+            filter: blur(6px);
+        }
+
+        /* SHUTTER (Slides 02, 03, 07, 08, 09): Electric slanted blade wipe */
+        body.tx-dir-fwd .slide[data-tx="shutter"] {
+            transform: translateX(180px) skewX(-7deg) scale(0.94);
+            clip-path: polygon(100% 0, 100% 0, 100% 100%, 82% 100%);
+            filter: blur(4px);
+        }
+        body.tx-dir-bwd .slide[data-tx="shutter"] {
+            transform: translateX(-180px) skewX(7deg) scale(0.94);
+            clip-path: polygon(0 0, 18% 0, 0 100%, 0 100%);
+            filter: blur(4px);
+        }
+        body.tx-dir-fwd .slide[data-tx="shutter"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: translateX(-200px) skewX(6deg) scale(0.9);
+            clip-path: polygon(0 0, 140% 0, 140% 100%, 0 100%);
+            filter: blur(6px);
+        }
+        body.tx-dir-bwd .slide[data-tx="shutter"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: translateX(200px) skewX(-6deg) scale(0.9);
+            clip-path: polygon(0 0, 140% 0, 140% 100%, 0 100%);
+            filter: blur(6px);
+        }
+
+        /* ELEVATOR (Slides 06, 11, 13, 14): 3D arena pitch rise */
+        body.tx-dir-fwd .slide[data-tx="elevator"] {
+            transform: perspective(1900px) rotateX(-24deg) translateY(210px) scale(0.84);
+            transform-origin: center bottom;
+            filter: blur(5px);
+        }
+        body.tx-dir-bwd .slide[data-tx="elevator"] {
+            transform: perspective(1900px) rotateX(24deg) translateY(-210px) scale(0.84);
+            transform-origin: center top;
+            filter: blur(5px);
+        }
+        body.tx-dir-fwd .slide[data-tx="elevator"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: perspective(1900px) rotateX(24deg) translateY(-210px) scale(0.84);
+            transform-origin: center top;
+            filter: blur(7px);
+        }
+        body.tx-dir-bwd .slide[data-tx="elevator"].is-leaving {
+            visibility: visible !important;
+            opacity: 0;
+            z-index: 1;
+            transform: perspective(1900px) rotateX(-24deg) translateY(210px) scale(0.84);
+            transform-origin: center bottom;
+            filter: blur(7px);
+        }
+
+        /* Active settled state wins cleanly for ALL modes */
+        .slide.active,
+        .slide.visible {
+            visibility: visible;
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 3;
+            transform: translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg) rotate(0deg) skewX(0deg);
+            clip-path: circle(150% at 50% 50%);
+            filter: none;
+        }
+        .slide[data-tx="shutter"].active,
+        .slide[data-tx="shutter"].visible {
+            clip-path: polygon(-20% 0, 125% 0, 125% 100%, -20% 100%);
+        }
+
+        /* 2. Staggered 5-Ribbon Diagonal Energy Curtain */
+        .tx-curtain-bars {
+            position: absolute;
+            inset: 0;
+            z-index: 62;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .tx-curtain-bars i {
+            position: absolute;
+            top: -12%;
+            bottom: -12%;
+            width: 30%;
+            left: -45%;
+            opacity: 0;
+            transform: skewX(-20deg) translateX(0);
+            border-radius: 8px;
+        }
+        .tx-curtain-bars .cb-1 { background: linear-gradient(90deg, transparent, rgba(2, 132, 199, 0.56), transparent); }
+        .tx-curtain-bars .cb-2 { background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.52), transparent); width: 22%; }
+        .tx-curtain-bars .cb-3 { background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.46), transparent); width: 18%; }
+        .tx-curtain-bars .cb-4 { background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.55), transparent); width: 24%; }
+        .tx-curtain-bars .cb-5 { background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.42), transparent); width: 16%; }
+
+        @keyframes txBarFwd {
+            0% { transform: skewX(-20deg) translateX(0); opacity: 0; }
+            18% { opacity: 0.92; }
+            82% { opacity: 0.85; }
+            100% { transform: skewX(-20deg) translateX(620%); opacity: 0; }
+        }
+        @keyframes txBarBwd {
+            0% { transform: skewX(20deg) translateX(620%); opacity: 0; }
+            18% { opacity: 0.92; }
+            82% { opacity: 0.85; }
+            100% { transform: skewX(20deg) translateX(0); opacity: 0; }
+        }
+        .tx-curtain-bars.is-firing.dir-fwd .cb-1 { animation: txBarFwd 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards; }
+        .tx-curtain-bars.is-firing.dir-fwd .cb-2 { animation: txBarFwd 0.60s cubic-bezier(0.22, 1, 0.36, 1) 36ms forwards; }
+        .tx-curtain-bars.is-firing.dir-fwd .cb-3 { animation: txBarFwd 0.58s cubic-bezier(0.22, 1, 0.36, 1) 72ms forwards; }
+        .tx-curtain-bars.is-firing.dir-fwd .cb-4 { animation: txBarFwd 0.62s cubic-bezier(0.22, 1, 0.36, 1) 108ms forwards; }
+        .tx-curtain-bars.is-firing.dir-fwd .cb-5 { animation: txBarFwd 0.56s cubic-bezier(0.22, 1, 0.36, 1) 144ms forwards; }
+
+        .tx-curtain-bars.is-firing.dir-bwd .cb-1 { animation: txBarBwd 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards; }
+        .tx-curtain-bars.is-firing.dir-bwd .cb-2 { animation: txBarBwd 0.60s cubic-bezier(0.22, 1, 0.36, 1) 36ms forwards; }
+        .tx-curtain-bars.is-firing.dir-bwd .cb-3 { animation: txBarBwd 0.58s cubic-bezier(0.22, 1, 0.36, 1) 72ms forwards; }
+        .tx-curtain-bars.is-firing.dir-bwd .cb-4 { animation: txBarBwd 0.62s cubic-bezier(0.22, 1, 0.36, 1) 108ms forwards; }
+        .tx-curtain-bars.is-firing.dir-bwd .cb-5 { animation: txBarBwd 0.56s cubic-bezier(0.22, 1, 0.36, 1) 144ms forwards; }
+
+        /* 3. High-Voltage AC Lightning & Sparks Canvas Overlay */
+        .tx-fx-canvas {
+            position: absolute;
+            inset: 0;
+            width: 1920px;
+            height: 1080px;
+            z-index: 68;
+            pointer-events: none;
+        }
+
+        /* 4. Glowing Perimeter Rim Flash */
+        .tx-rim-flash {
+            position: absolute;
+            inset: 0;
+            z-index: 65;
+            pointer-events: none;
+            opacity: 0;
+            box-shadow: inset 0 0 0 10px rgba(56, 189, 248, 0.85),
+                        inset 0 0 90px rgba(245, 158, 11, 0.45),
+                        inset 0 0 160px rgba(14, 165, 233, 0.32);
+        }
+        @keyframes txRimPulse {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .tx-rim-flash.is-flashing {
+            animation: txRimPulse 0.66s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 5. Supercharged Element Entrance Stagger behind the curtain */
+        .reveal {
+            transform: perspective(1400px) translateY(42px) rotateX(10deg) scale(0.94);
+            transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.78s cubic-bezier(0.18, 1.32, 0.34, 1);
+        }
+        .slide.visible .reveal {
+            transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1);
+        }
+        .slide.visible .reveal.d1 { transition-delay: 0.10s; }
+        .slide.visible .reveal.d2 { transition-delay: 0.17s; }
+        .slide.visible .reveal.d3 { transition-delay: 0.24s; }
+        .slide.visible .reveal.d4 { transition-delay: 0.32s; }
+        .slide.visible .reveal.d5 { transition-delay: 0.40s; }
+
+        /* Intensity Modes (Cực đại / Vừa / Tắt) */
+        body.tx-mode-medium .tx-fx-canvas { opacity: 0.48; }
+        body.tx-mode-medium .tx-curtain-bars { opacity: 0.55; }
+        body.tx-mode-off .tx-fx-canvas,
+        body.tx-mode-off .tx-curtain-bars,
+        body.tx-mode-off .tx-rim-flash,
+        body.tx-mode-off .stage-sweep,
+        body.tx-mode-off .stage-prism,
+        body.tx-mode-off .slide-shockwave,
+        body.tx-mode-off .tx-sine-arc { display: none !important; }
+        body.tx-mode-off .slide {
+            transition: opacity 0.22s ease, visibility 0.22s !important;
+            transform: none !important;
+            clip-path: none !important;
+            filter: none !important;
+        }
+        body.tx-mode-off .reveal {
+            transition: opacity 0.18s ease !important;
+            transform: none !important;
+        }
+
+        /* Relieve heavy blur filter on phones while keeping bold 3D/wipes silky smooth */
+        @media (max-width: 900px), (hover: none) {
+            .slide[data-tx] { filter: none !important; }
+            .slide[data-tx].is-leaving { filter: none !important; }
+            .tx-fx-canvas { opacity: 0.72; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tx-fx-canvas, .tx-curtain-bars, .tx-rim-flash { display: none !important; }
+            .slide, .reveal { transition: opacity 0.2s ease !important; transform: none !important; clip-path: none !important; filter: none !important; }
+        }
+        @media print {
+            .tx-fx-canvas, .tx-curtain-bars, .tx-rim-flash { display: none !important; }
+        }
+
     </style>
 </head>
 <body>
     <div class="top-progress-track"><div class="top-progress-fill" id="progressFill"></div></div>
     <canvas id="globalConfettiCanvas" class="confetti-canvas"></canvas>
-    <div class="laser-dot" id="laserDot"></div>
 
     <!-- Inline Edit Hotzone & Button -->
     <div class="edit-hotzone" id="editHotzone"></div>
@@ -3503,6 +3695,11 @@
 <div class="deck-viewport">
         <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
         <main class="deck-stage" id="deckStage">
+            <canvas id="txFxCanvas" class="tx-fx-canvas" width="1920" height="1080" aria-hidden="true"></canvas>
+            <div class="tx-curtain-bars" id="txCurtainBars" aria-hidden="true">
+                <i class="cb-1"></i><i class="cb-2"></i><i class="cb-3"></i><i class="cb-4"></i><i class="cb-5"></i>
+            </div>
+            <div class="tx-rim-flash" id="txRimFlash" aria-hidden="true"></div>
             <div class="stage-sweep" id="stageSweep"></div>
             <canvas id="ambientFxCanvas" class="ambient-fx-canvas" width="1920" height="1080" aria-hidden="true"></canvas>
             <div class="stage-prism" id="stagePrism" aria-hidden="true"></div>
@@ -3523,7 +3720,7 @@
             <div class="aurora-ribbons" aria-hidden="true"><i></i><i></i></div>
 
             <!-- SLIDE 01: COVER -->
-            <section class="slide active visible" data-tx="zoom" data-title="Trang bìa">
+            <section class="slide active visible" data-tx="portal" data-title="Trang bìa">
                 <div class="slide-bg-layer"></div>
                 <div class="ambient-orb orb-a"></div>
                 <div class="ambient-orb orb-b"></div>
@@ -3571,7 +3768,7 @@
                         </div>
                         <div class="hero-hint">
                             <span><kbd class="hk amber">→</kbd> tiếp</span>
-                            <span><kbd class="hk sky">L</kbd> laser</span>
+                            <span><kbd class="hk sky">S</kbd> spotlight</span>
                             <span><kbd class="hk emerald">R</kbd> quay số</span>
                             <span><kbd class="hk coral">M</kbd> tiếng</span>
                             <span><kbd class="hk violet">G</kbd> mục lục</span>
@@ -3581,7 +3778,7 @@
             </section>
 
             <!-- SLIDE 02: PHẦN 1 (WITH LIVE CLASS POLL) -->
-            <section class="slide" data-tx="curtain" data-title="Phần 1: Đặt vấn đề">
+            <section class="slide" data-tx="shutter" data-title="Phần 1: Đặt vấn đề">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -3664,7 +3861,7 @@
             </section>
 
             <!-- SLIDE 03: PHẦN 2 (LIVE AC/DC SIMULATOR) -->
-            <section class="slide" data-tx="curtain" data-title="Phần 2: Khái niệm & Đồ thị sin">
+            <section class="slide" data-tx="shutter" data-title="Phần 2: Khái niệm & Đồ thị sin">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -3732,7 +3929,7 @@
             </section>
 
             <!-- SLIDE 04: PHẦN 3 (CLICKABLE EQUATION EXPLORER) -->
-            <section class="slide" data-tx="flip" data-title="Phần 3: Biểu thức dòng điện i">
+            <section class="slide" data-tx="cube3d" data-title="Phần 3: Biểu thức dòng điện i">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -3813,7 +4010,7 @@
             </section>
 
             <!-- SLIDE 05: PHẦN 4 (CLICKABLE VOLTAGE EQUATION) -->
-            <section class="slide" data-tx="flip" data-title="Phần 4: Biểu thức điện áp u">
+            <section class="slide" data-tx="cube3d" data-title="Phần 4: Biểu thức điện áp u">
                 <div class="slide-bg-layer slide-bg-amber"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -3894,7 +4091,7 @@
             </section>
 
             <!-- SLIDE 06: PHẦN 5 (EXACT WAVE + LIVE TIME SCRUBBER) -->
-            <section class="slide" data-tx="rise" data-title="Phần 5: Cực đại & Tức thời">
+            <section class="slide" data-tx="elevator" data-title="Phần 5: Cực đại & Tức thời">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -3981,7 +4178,7 @@
             </section>
 
             <!-- SLIDE 07: PHẦN 6 (T - f - ω EXPLORER) -->
-            <section class="slide" data-tx="curtain" data-title="Phần 6: Chu kì, tần số, ω">
+            <section class="slide" data-tx="shutter" data-title="Phần 6: Chu kì, tần số, ω">
                 <div class="slide-bg-layer slide-bg-amber"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4032,7 +4229,7 @@
             </section>
 
             <!-- SLIDE 08: PHẦN 7 (PHASE SHIFT + PHASOR) -->
-            <section class="slide" data-tx="curtain" data-title="Phần 7: Pha & Độ lệch pha">
+            <section class="slide" data-tx="shutter" data-title="Phần 7: Pha & Độ lệch pha">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4097,7 +4294,7 @@
             </section>
 
             <!-- SLIDE 09: PHẦN 8 (INTERACTIVE RMS CONVERTER) -->
-            <section class="slide" data-tx="curtain" data-title="Phần 8: Giá trị hiệu dụng">
+            <section class="slide" data-tx="shutter" data-title="Phần 8: Giá trị hiệu dụng">
                 <div class="slide-bg-layer slide-bg-amber"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4183,7 +4380,7 @@
             </section>
 
             <!-- SLIDE 10: PHẦN 9 (MEASUREMENT + FLIP SAFETY CARDS) -->
-            <section class="slide" data-tx="flip" data-title="Phần 9: Dụng cụ đo & An toàn">
+            <section class="slide" data-tx="cube3d" data-title="Phần 9: Dụng cụ đo & An toàn">
                 <div class="slide-bg-layer"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4260,7 +4457,7 @@
             </section>
 
             <!-- SLIDE 11: PHẦN 10 (MINIGAME + 15S COUNTDOWN) -->
-            <section class="slide" data-tx="rise" data-title="Phần 10: Minigame Quiz">
+            <section class="slide" data-tx="elevator" data-title="Phần 10: Minigame Quiz">
                 <div class="slide-bg-layer slide-bg-quiz"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4307,7 +4504,7 @@
             </section>
 
             <!-- SLIDE 12: TỔNG KẾT -->
-            <section class="slide" data-tx="zoom" data-title="Tổng kết kiến thức">
+            <section class="slide" data-tx="portal" data-title="Tổng kết kiến thức">
                 <div class="slide-bg-layer slide-bg-amber"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4393,7 +4590,7 @@
             </section>
 
             <!-- SLIDE 13: PHẦN 11 (GUIDED CHALLENGING PROBLEM — NGỌC ÁNH & DIỆU DIỆU) -->
-            <section class="slide" data-tx="rise" data-title="Phần 11: Hướng dẫn bài khó">
+            <section class="slide" data-tx="elevator" data-title="Phần 11: Hướng dẫn bài khó">
                 <div class="slide-bg-layer slide-bg-amber"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4455,7 +4652,7 @@
             </section>
 
             <!-- SLIDE 14: PHẦN 11 (INTERACTIVE MCQ AFTER GUIDANCE) -->
-            <section class="slide" data-tx="rise" data-title="Phần 11: Trắc nghiệm đáp án">
+            <section class="slide" data-tx="elevator" data-title="Phần 11: Trắc nghiệm đáp án">
                 <div class="slide-bg-layer slide-bg-quiz"></div>
                 <div class="corner-mark corner-tl"></div><div class="corner-mark corner-tr"></div>
                 <div class="corner-mark corner-bl"></div><div class="corner-mark corner-br"></div>
@@ -4509,7 +4706,7 @@
             </section>
 
             <!-- SLIDE 15: OUTRO -->
-            <section class="slide" data-tx="zoom" data-title="Cảm ơn">
+            <section class="slide" data-tx="portal" data-title="Cảm ơn">
                 <div class="slide-bg-layer slide-bg-quiz"></div>
                 <div class="ambient-orb orb-a"></div>
                 <div class="ambient-orb orb-b"></div>
@@ -4553,8 +4750,6 @@
         <span class="ctrl-counter" id="slideCounter">01 / 15</span>
         <button type="button" class="ctrl-btn" id="nextBtn" title="Slide sau (→ / Space)">Sau →</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="soundBtn" title="Bật/tắt âm thanh hiệu ứng (M)">🔇</button>
-        <button type="button" class="ctrl-btn ctrl-hide-sm" id="laserBtn" title="Bật/tắt bút laser chỉ điểm (L)">◎</button>
-        <button type="button" class="ctrl-btn ctrl-hide-sm" id="drawBtn" title="Bút vẽ ghi chú lên slide (D)">✎</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="spinnerBtn" title="Quay số gọi bạn ngẫu nhiên (R)">🎲</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="confettiBtn" title="Bắn pháo giấy cổ vũ (C)">✨</button>
         <button type="button" class="ctrl-btn" id="overviewBtn" title="Mục lục slide (G)">▦</button>
@@ -4596,10 +4791,9 @@
                 <div><kbd>→</kbd> / <kbd>Space</kbd></div><span>Chuyển slide tiếp theo (hoặc phát/dừng clip khi đang mở)</span>
                 <div><kbd>←</kbd></div><span>Quay lại slide trước</span>
                 <div><kbd>N</kbd></div><span>Bật/tắt kịch bản gợi ý &amp; đồng hồ thuyết trình</span>
-                <div><kbd>L</kbd></div><span>Bật/tắt bút Laser vệt sáng sao chổi</span>
                 <div><kbd>R</kbd></div><span>Quay số gọi ngẫu nhiên bạn trả lời</span>
                 <div><kbd>C</kbd></div><span>Bắn 3 cụm pháo giấy cổ vũ</span>
-                <div><kbd>D</kbd></div><span>Bật/tắt bút vẽ ghi chú trực tiếp lên slide</span>
+                <div><kbd>T</kbd></div><span>Bắn thử siêu hiệu ứng chuyển cảnh ngay</span>
                 <div><kbd>B</kbd></div><span>Màn hình tạm nghỉ / thảo luận lớp</span>
                 <div><kbd>1–4</kbd></div><span>Chọn nhanh đáp án A–D trên Slide 11 &amp; 14</span>
                 <div><kbd>S</kbd></div><span>Đèn Spotlight rọi tiêu điểm theo chuột</span>
@@ -4615,7 +4809,6 @@
     </div>
 
     <div class="wrong-sfx-toast" id="wrongSfxToast" aria-live="polite"></div>
-    <canvas id="fxLaserCanvas" class="fx-laser-canvas" aria-hidden="true"></canvas>
     <div class="screen-vignette" id="screenVignette" aria-hidden="true"></div>
     <div class="victory-badge" id="victoryBadge" aria-live="polite"></div>
 
@@ -4672,6 +4865,7 @@
         <div class="overview-header">
             <div class="overview-title">Mục lục nhanh · 15 slide (Bấm Esc để đóng)</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn active-amber" id="txLevelBtn" title="Đổi mức độ hiệu ứng chuyển cảnh">⚡ Hiệu ứng: Cực đại</button>
                 <button type="button" class="pill-btn" id="printDeckBtn" title="In toàn bộ 15 slide hoặc lưu thành file PDF">🖨 In / PDF</button>
                 <button type="button" class="pill-btn active" id="openQrFromOvBtn" title="Hiện mã QR quét bằng điện thoại (Q)">📲 Mã QR</button>
                 <button type="button" class="pill-btn" id="copyShareLinkBtn" title="Sao chép đường dẫn bài thuyết trình để gửi bạn bè">🔗 Sao chép link</button>
@@ -4706,18 +4900,6 @@
                 <button type="button" class="pill-btn" id="qrCloseBtn">✕ Đóng</button>
             </div>
         </div>
-    </div>
-
-    <!-- V21 Live Annotation Whiteboard Overlay (D key) -->
-    <canvas id="drawCanvas"></canvas>
-    <div class="draw-toolbar" id="drawToolbar" role="toolbar" aria-label="Thanh bút vẽ ghi chú">
-        <span>✎ Vẽ:</span>
-        <button type="button" class="draw-swatch active" data-color="#f59e0b" style="background:#f59e0b;" title="Vàng hổ phách"></button>
-        <button type="button" class="draw-swatch" data-color="#0284c7" style="background:#0284c7;" title="Xanh lam"></button>
-        <button type="button" class="draw-swatch" data-color="#e11d48" style="background:#e11d48;" title="Đỏ san hô"></button>
-        <button type="button" class="draw-tool-btn" id="drawUndoBtn">↶ Hoàn tác</button>
-        <button type="button" class="draw-tool-btn" id="drawClearBtn">⌫ Xóa</button>
-        <button type="button" class="draw-tool-btn" id="drawCloseBtn">✕ Thoát</button>
     </div>
 
     <!-- V21 Blackout / Discussion Pause Curtain (B key) -->
@@ -4918,7 +5100,6 @@
                     }
                     if (e.key === 'g' || e.key === 'G') { this.toggleOverview(); return; }
                     if (e.key === 'f' || e.key === 'F') { this.toggleFullscreen(); return; }
-                    if (e.key === 'l' || e.key === 'L') { toggleLaser(); return; }
                     if (e.key === 'c' || e.key === 'C') {
                         burstConfetti(window.innerWidth * 0.18, window.innerHeight * 0.65, 52);
                         setTimeout(() => burstConfetti(window.innerWidth * 0.50, window.innerHeight * 0.48, 65), 110);
@@ -4986,23 +5167,25 @@
             showSlide(index) {
                 const prev = this.current;
                 const next = Math.max(0, Math.min(index, this.total - 1));
+                const dir = next >= prev ? 'fwd' : 'bwd';
+                document.body.classList.toggle('tx-dir-fwd', dir === 'fwd');
+                document.body.classList.toggle('tx-dir-bwd', dir === 'bwd');
                 this.current = next;
                 this.slides.forEach((s, i) => {
+                    s.classList.remove('is-leaving');
+                    if (i === prev && prev !== next) {
+                        s.classList.add('is-leaving');
+                        clearTimeout(s.__txLeaveTimer);
+                        s.__txLeaveTimer = setTimeout(() => { s.classList.remove('is-leaving'); }, 800);
+                    }
                     s.classList.toggle('active', i === next);
                     s.classList.toggle('visible', i === next);
                     s.classList.toggle('exit-left', i < next);
                 });
-                const sweep = document.getElementById('stageSweep');
-                if (sweep && next !== prev && !reducedMotion) {
-                    sweep.classList.remove('is-sweeping');
-                    void sweep.offsetWidth;
-                    sweep.classList.add('is-sweeping');
-                    const prism = document.getElementById('stagePrism');
-                    if (prism) { prism.classList.remove('is-flashing'); void prism.offsetWidth; prism.classList.add('is-flashing'); }
-                    const shock = document.getElementById('slideShockwave');
-                    if (shock) { shock.classList.remove('is-rippling'); void shock.offsetWidth; shock.classList.add('is-rippling'); }
-                    const arc = document.getElementById('txSineArc');
-                    if (arc) { arc.classList.remove('is-slicing'); void arc.offsetWidth; arc.classList.add('is-slicing'); }
+                if (next !== prev && !reducedMotion) {
+                    if (typeof window.__fireHyperTransition === 'function') {
+                        window.__fireHyperTransition(dir, next);
+                    }
                 }
                 if (next !== prev) sfx.play('whoosh');
                 this.counter.textContent = `${String(next + 1).padStart(2, '0')} / ${String(this.total).padStart(2, '0')}`;
@@ -5077,22 +5260,9 @@
         const deck = new SlidePresentation();
 
         /* ==========================================================
-           3. CLASSROOM PRESENTER TOOLS (LASER, SPINNER, 3D TILT, EDIT)
+           3. CLASSROOM PRESENTER TOOLS (SPINNER, 3D TILT, EDIT)
            ========================================================== */
-        const laserBtn = document.getElementById('laserBtn');
-        const laserDot = document.getElementById('laserDot');
-        let laserOn = false;
-        function toggleLaser() {
-            laserOn = !laserOn;
-            document.body.classList.toggle('laser-on', laserOn);
-            laserBtn.classList.toggle('is-on', laserOn);
-        }
-        laserBtn.addEventListener('click', toggleLaser);
-        document.addEventListener('mousemove', (e) => {
-            if (!laserOn) return;
-            laserDot.style.left = `${e.clientX}px`;
-            laserDot.style.top = `${e.clientY}px`;
-        });
+        // (Laser pointer removed in V24 per user request)
 
         const spinnerOverlay = document.getElementById('spinnerOverlay');
         const spinnerNumber = document.getElementById('spinnerNumber');
@@ -6634,7 +6804,6 @@
     
         /* ==========================================================
            V14 FLAGSHIP EFFECTS ENGINE
-           - Plasma comet trail for Laser mode (L)
            - Spotlight tracking (--mx, --my) on cards & quiz options
            - Dual-layer click shockwave ring + physics glyph bursts
            - Victory halo + side cannons + "+1" badge on correct answers
@@ -6744,50 +6913,7 @@
                 }
             }, { passive: true });
 
-            // Luminous plasma comet trail for Laser mode (L)
-            const lCanvas = document.getElementById('fxLaserCanvas');
-            if (!lCanvas) return;
-            const lctx = lCanvas.getContext('2d');
-            let trail = [];
-            function resizeLaser() {
-                lCanvas.width = window.innerWidth;
-                lCanvas.height = window.innerHeight;
-            }
-            resizeLaser();
-            window.addEventListener('resize', resizeLaser, { passive: true });
-
-            window.addEventListener('pointermove', (e) => {
-                if (document.body.classList.contains('laser-on')) {
-                    trail.push({ x: e.clientX, y: e.clientY, life: 1 });
-                    if (trail.length > 26) trail.shift();
-                }
-            }, { passive: true });
-
-            function tickLaser() {
-                lctx.clearRect(0, 0, lCanvas.width, lCanvas.height);
-                if (trail.length > 1) {
-                    for (let i = 1; i < trail.length; i++) {
-                        const a = trail[i - 1], b = trail[i];
-                        const alpha = Math.max(0, b.life);
-                        lctx.beginPath();
-                        lctx.moveTo(a.x, a.y);
-                        lctx.lineTo(b.x, b.y);
-                        lctx.lineCap = 'round';
-                        lctx.strokeStyle = `rgba(239, 68, 68, ${(alpha * 0.72).toFixed(3)})`;
-                        lctx.lineWidth = Math.max(1.5, alpha * 11);
-                        lctx.shadowColor = 'rgba(245, 158, 11, 0.85)';
-                        lctx.shadowBlur = 14;
-                        lctx.stroke();
-                    }
-                    lctx.shadowBlur = 0;
-                }
-                for (let i = trail.length - 1; i >= 0; i--) {
-                    trail[i].life -= 0.055;
-                    if (trail[i].life <= 0) trail.splice(i, 1);
-                }
-                requestAnimationFrame(tickLaser);
-            }
-            requestAnimationFrame(tickLaser);
+            // (Laser trail removed in V24 per user request)
         })();
 
     
@@ -7491,80 +7617,7 @@
                 requestAnimationFrame(tickBulb);
             }
 
-            // --- 4. Deck-Wide Live Whiteboard Annotation Pen (D key) ---
-            const dCanvas = document.getElementById('drawCanvas');
-            const dBar = document.getElementById('drawToolbar');
-            const dBtn = document.getElementById('drawBtn');
-            const dCtx = dCanvas ? dCanvas.getContext('2d') : null;
-            let drawOn = false, drawing = false, drawColor = '#f59e0b', strokes = [], curStroke = null;
-
-            function resizeDraw() {
-                if (!dCanvas) return;
-                const dpr = Math.min(2, window.devicePixelRatio || 1);
-                dCanvas.width = window.innerWidth * dpr;
-                dCanvas.height = window.innerHeight * dpr;
-                dCanvas.style.width = window.innerWidth + 'px';
-                dCanvas.style.height = window.innerHeight + 'px';
-                if (dCtx) dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                redrawStrokes();
-            }
-            function redrawStrokes() {
-                if (!dCtx) return;
-                dCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-                dCtx.lineCap = 'round';
-                dCtx.lineJoin = 'round';
-                for (let i = 0; i < strokes.length; i++) {
-                    const st = strokes[i];
-                    if (st.pts.length < 2) continue;
-                    dCtx.strokeStyle = st.color;
-                    dCtx.lineWidth = 4.2;
-                    dCtx.shadowColor = st.color;
-                    dCtx.shadowBlur = 6;
-                    dCtx.beginPath();
-                    dCtx.moveTo(st.pts[0].x, st.pts[0].y);
-                    for (let j = 1; j < st.pts.length; j++) dCtx.lineTo(st.pts[j].x, st.pts[j].y);
-                    dCtx.stroke();
-                }
-                dCtx.shadowBlur = 0;
-            }
-            function setDrawMode(on) {
-                drawOn = on;
-                if (dCanvas) dCanvas.classList.toggle('is-active', on);
-                if (dBar) dBar.classList.toggle('open', on);
-                if (dBtn) dBtn.classList.toggle('is-active', on);
-            }
-            if (dCanvas && dCtx) {
-                resizeDraw();
-                window.addEventListener('resize', resizeDraw);
-                dCanvas.addEventListener('pointerdown', (e) => {
-                    if (!drawOn) return;
-                    drawing = true;
-                    curStroke = { color: drawColor, pts: [{ x: e.clientX, y: e.clientY }] };
-                    strokes.push(curStroke);
-                    try { dCanvas.setPointerCapture(e.pointerId); } catch (_) {}
-                });
-                dCanvas.addEventListener('pointermove', (e) => {
-                    if (!drawing || !curStroke) return;
-                    curStroke.pts.push({ x: e.clientX, y: e.clientY });
-                    redrawStrokes();
-                });
-                const endDraw = () => { drawing = false; curStroke = null; };
-                dCanvas.addEventListener('pointerup', endDraw);
-                dCanvas.addEventListener('pointercancel', endDraw);
-            }
-            if (dBtn) dBtn.addEventListener('click', () => setDrawMode(!drawOn));
-            document.querySelectorAll('.draw-swatch').forEach(sw => {
-                sw.addEventListener('click', () => {
-                    drawColor = sw.dataset.color || '#f59e0b';
-                    document.querySelectorAll('.draw-swatch').forEach(x => x.classList.toggle('active', x === sw));
-                });
-            });
-            const du = document.getElementById('drawUndoBtn');
-            if (du) du.addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
-            const dc = document.getElementById('drawClearBtn');
-            if (dc) dc.addEventListener('click', () => { strokes = []; redrawStrokes(); });
-            const dx = document.getElementById('drawCloseBtn');
-            if (dx) dx.addEventListener('click', () => setDrawMode(false));
+            // --- 4. (Whiteboard draw pen removed in V24 per user request) ---
 
             // --- 5. Deck-Wide Blackout / Discussion Pause Curtain (B key) ---
             const bCurtain = document.getElementById('blackoutCurtain');
@@ -7575,19 +7628,14 @@
             }
             if (bCurtain) bCurtain.addEventListener('click', () => toggleBlackout(false));
 
-            // Global hotkeys D (draw), B (blackout), Escape
             window.addEventListener('keydown', (e) => {
                 const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
                 if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
-                if (e.key === 'd' || e.key === 'D') {
-                    e.preventDefault();
-                    setDrawMode(!drawOn);
-                } else if (e.key === 'b' || e.key === 'B') {
+                if (e.key === 'b' || e.key === 'B') {
                     e.preventDefault();
                     toggleBlackout();
                 } else if (e.key === 'Escape') {
                     if (bCurtain && bCurtain.classList.contains('open')) toggleBlackout(false);
-                    else if (drawOn) setDrawMode(false);
                 }
             });
         })();
@@ -7887,6 +7935,291 @@
                     setTimeout(() => { window.print(); }, 180);
                 });
             }
+        })();
+
+
+        /* ==========================================================
+           V24: HYPER-PHYSICS TRANSITION ENGINE
+                - 5-Ribbon Diagonal Energy Curtain
+                - Live High-Voltage AC Lightning Arc + Branches
+                - Dual Travelling u(t)/i(t) Sine-Wave Flash
+                - 64 Velocity Sparks + Expanding Energy Shockwave
+                - Rim Flare + Stage Punch + Intensity Mode Toggle
+           ========================================================== */
+        (function initV24Transitions() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document.body.classList.add('tx-dir-fwd');
+
+            const canvas = document.getElementById('txFxCanvas');
+            const ctx = canvas ? canvas.getContext('2d') : null;
+            const stage = document.getElementById('deckStage');
+            const bars = document.getElementById('txCurtainBars');
+            const rim = document.getElementById('txRimFlash');
+            const sweep = document.getElementById('stageSweep');
+            const prism = document.getElementById('stagePrism');
+            const shock = document.getElementById('slideShockwave');
+            const arc = document.getElementById('txSineArc');
+
+            const modes = [
+                { key: 'max', label: '⚡ Hiệu ứng: Cực đại' },
+                { key: 'medium', label: '⚡ Hiệu ứng: Vừa' },
+                { key: 'off', label: '⚡ Hiệu ứng: Tắt' }
+            ];
+            let modeIdx = 0;
+            const lvlBtn = document.getElementById('txLevelBtn');
+            function applyTxMode() {
+                const k = modes[modeIdx].key;
+                document.body.classList.toggle('tx-mode-medium', k === 'medium');
+                document.body.classList.toggle('tx-mode-off', k === 'off');
+                if (lvlBtn) lvlBtn.textContent = modes[modeIdx].label;
+            }
+            if (lvlBtn) {
+                lvlBtn.addEventListener('click', () => {
+                    modeIdx = (modeIdx + 1) % modes.length;
+                    applyTxMode();
+                    if (modes[modeIdx].key !== 'off') fireHyperTransition('fwd', (typeof deck !== 'undefined') ? deck.current : 0);
+                });
+            }
+
+            let animId = 0;
+            let startMs = 0;
+            let curDir = 'fwd';
+            let sparks = [];
+            let boltPts = [];
+            let branches = [];
+            const DUR = 760;
+
+            const palette = ['#0284c7', '#38bdf8', '#10b981', '#f59e0b', '#fb7185', '#fef08a', '#ffffff'];
+
+            function genBolt() {
+                const W = 1920, H = 1080;
+                boltPts = [];
+                branches = [];
+                const segs = 22;
+                const baseY = H * (0.38 + Math.random() * 0.24);
+                for (let i = 0; i <= segs; i++) {
+                    const t = i / segs;
+                    const x = t * W;
+                    const env = Math.sin(t * Math.PI);
+                    const y = baseY + (Math.random() - 0.5) * 185 * env + Math.sin(t * Math.PI * 3) * 45;
+                    boltPts.push({ x: x, y: y });
+                }
+                // 4 forked secondary electric branches
+                for (let b = 0; b < 4; b++) {
+                    const si = 4 + Math.floor(Math.random() * (segs - 8));
+                    const root = boltPts[si];
+                    const pts = [{ x: root.x, y: root.y }];
+                    let px = root.x, py = root.y;
+                    const vSign = Math.random() > 0.5 ? 1 : -1;
+                    for (let k = 0; k < 6; k++) {
+                        px += (Math.random() * 68 + 20) * (b % 2 === 0 ? 1 : -1);
+                        py += (Math.random() * 48 + 18) * vSign;
+                        pts.push({ x: px, y: py });
+                    }
+                    branches.push(pts);
+                }
+            }
+
+            function spawnSparks(dir) {
+                sparks = [];
+                const W = 1920, H = 1080;
+                const isMax = modes[modeIdx].key === 'max';
+                const count = isMax ? 68 : 34;
+                for (let i = 0; i < count; i++) {
+                    const fromX = dir === 'fwd' ? (Math.random() * 0.65 * W + W * 0.08) : (Math.random() * 0.65 * W + W * 0.27);
+                    const fromY = H * (0.14 + Math.random() * 0.72);
+                    const spd = 280 + Math.random() * 920;
+                    const ang = (dir === 'fwd' ? 0 : Math.PI) + (Math.random() - 0.5) * 1.45;
+                    sparks.push({
+                        x: fromX,
+                        y: fromY,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd,
+                        size: 2.5 + Math.random() * 5.2,
+                        life: 0.55 + Math.random() * 0.45,
+                        color: palette[Math.floor(Math.random() * palette.length)]
+                    });
+                }
+            }
+
+            function renderFx(now) {
+                if (!ctx || !canvas) return;
+                const elapsed = now - startMs;
+                const p = Math.min(1, elapsed / DUR);
+                const W = 1920, H = 1080;
+                ctx.clearRect(0, 0, W, H);
+
+                const isMax = modes[modeIdx].key === 'max';
+                const fade = Math.pow(1 - p, 1.35);
+
+                // A. Expanding Dual-Phase Shockwave Ring from center
+                const maxR = 1150;
+                const r1 = 60 + maxR * Math.pow(p, 0.58);
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(W / 2, H / 2, r1, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(14, 165, 233, ' + (fade * 0.72).toFixed(3) + ')';
+                ctx.lineWidth = Math.max(2, 22 * (1 - p));
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
+                ctx.shadowBlur = isMax ? 28 : 10;
+                ctx.stroke();
+
+                const r2 = 25 + maxR * 0.78 * Math.pow(Math.max(0, p - 0.06), 0.62);
+                if (p > 0.06) {
+                    ctx.beginPath();
+                    ctx.arc(W / 2, H / 2, r2, 0, Math.PI * 2);
+                    ctx.strokeStyle = 'rgba(245, 158, 11, ' + (fade * 0.62).toFixed(3) + ')';
+                    ctx.lineWidth = Math.max(1.5, 14 * (1 - p));
+                    ctx.shadowColor = 'rgba(251, 191, 36, 0.85)';
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                // B. Whipping High-Voltage AC Lightning Bolt (first 58% of duration)
+                if (p < 0.62 && boltPts.length > 1) {
+                    const bf = Math.sin(Math.min(1, p / 0.62) * Math.PI);
+                    const sweepFrac = Math.min(1, p / 0.34);
+                    const maxIdx = Math.max(1, Math.floor((boltPts.length - 1) * sweepFrac));
+
+                    // Jitter bolt slightly every frame for living high-voltage electricity!
+                    ctx.save();
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    const trace = (lineW, stroke, blur) => {
+                        ctx.beginPath();
+                        for (let i = 0; i <= maxIdx; i++) {
+                            const pt = boltPts[curDir === 'fwd' ? i : (boltPts.length - 1 - i)];
+                            const jx = (i === 0 || i === boltPts.length - 1) ? 0 : (Math.random() - 0.5) * 14;
+                            const jy = (i === 0 || i === boltPts.length - 1) ? 0 : (Math.random() - 0.5) * 20;
+                            if (i === 0) ctx.moveTo(pt.x + jx, pt.y + jy);
+                            else ctx.lineTo(pt.x + jx, pt.y + jy);
+                        }
+                        ctx.lineWidth = lineW;
+                        ctx.strokeStyle = stroke;
+                        ctx.shadowColor = '#38bdf8';
+                        ctx.shadowBlur = blur;
+                        ctx.stroke();
+                    };
+                    trace(18 * bf + 4, 'rgba(14, 165, 233, ' + (bf * 0.42).toFixed(3) + ')', isMax ? 34 : 14);
+                    trace(7 * bf + 2, 'rgba(251, 191, 36, ' + (bf * 0.72).toFixed(3) + ')', isMax ? 18 : 8);
+                    trace(3 * bf + 1, 'rgba(255, 255, 255, ' + (bf * 0.96).toFixed(3) + ')', 8);
+
+                    // Forked branches
+                    if (isMax && p > 0.08 && p < 0.48) {
+                        branches.forEach(pts => {
+                            ctx.beginPath();
+                            pts.forEach((pt, idx) => {
+                                if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                                else ctx.lineTo(pt.x + (Math.random() - 0.5) * 10, pt.y + (Math.random() - 0.5) * 10);
+                            });
+                            ctx.lineWidth = 3.2 * bf;
+                            ctx.strokeStyle = 'rgba(254, 240, 138, ' + (bf * 0.72).toFixed(3) + ')';
+                            ctx.stroke();
+                        });
+                    }
+                    ctx.restore();
+                }
+
+                // C. Glowing Dual Sine-Wave Pulse across centerline (u & i in quadrature!)
+                if (p < 0.75) {
+                    const wf = Math.sin((p / 0.75) * Math.PI);
+                    const phase = p * 9.5 * (curDir === 'fwd' ? 1 : -1);
+                    const drawWave = (color, shift, amp) => {
+                        ctx.save();
+                        ctx.beginPath();
+                        for (let x = 0; x <= W; x += 24) {
+                            const t = x / W;
+                            const env = Math.sin(t * Math.PI);
+                            const y = H / 2 + Math.sin(t * Math.PI * 6 - phase + shift) * amp * env * wf;
+                            if (x === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.strokeStyle = color;
+                        ctx.lineWidth = 5.5;
+                        ctx.globalAlpha = wf * 0.62;
+                        ctx.shadowColor = color;
+                        ctx.shadowBlur = isMax ? 18 : 8;
+                        ctx.stroke();
+                        ctx.restore();
+                    };
+                    drawWave('#0284c7', 0, 118);
+                    drawWave('#f59e0b', Math.PI / 2, 138);
+                }
+
+                // D. Explosive Velocity Sparks with Glowing Motion Trails
+                const dt = 0.016;
+                ctx.save();
+                for (let i = 0; i < sparks.length; i++) {
+                    const sp = sparks[i];
+                    sp.x += sp.vx * dt;
+                    sp.y += sp.vy * dt;
+                    sp.vx *= 0.94;
+                    sp.vy *= 0.94;
+                    const a = Math.max(0, (1 - p / sp.life));
+                    if (a <= 0) continue;
+                    ctx.globalAlpha = a * 0.95;
+                    ctx.strokeStyle = sp.color;
+                    ctx.lineWidth = sp.size;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(sp.x, sp.y);
+                    ctx.lineTo(sp.x - sp.vx * 0.042, sp.y - sp.vy * 0.042);
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                if (p < 1) {
+                    animId = requestAnimationFrame(renderFx);
+                } else {
+                    ctx.clearRect(0, 0, W, H);
+                    animId = 0;
+                }
+            }
+
+            function triggerClass(el, cls) {
+                if (!el) return;
+                el.classList.remove(cls);
+                void el.offsetWidth;
+                el.classList.add(cls);
+            }
+
+            function fireHyperTransition(dir) {
+                if (reduced || modes[modeIdx].key === 'off') return;
+                curDir = dir || 'fwd';
+
+                // Reset & trigger DOM layers
+                triggerClass(stage, 'is-tx-punch');
+                triggerClass(sweep, 'is-sweeping');
+                triggerClass(prism, 'is-flashing');
+                triggerClass(shock, 'is-rippling');
+                triggerClass(arc, 'is-slicing');
+                triggerClass(rim, 'is-flashing');
+                if (bars) {
+                    bars.classList.remove('is-firing', 'dir-fwd', 'dir-bwd');
+                    void bars.offsetWidth;
+                    bars.classList.add('is-firing', curDir === 'fwd' ? 'dir-fwd' : 'dir-bwd');
+                }
+
+                // Trigger Canvas AC Lightning + Dual Wave + Sparks + Shockwave
+                if (animId) cancelAnimationFrame(animId);
+                genBolt();
+                spawnSparks(curDir);
+                startMs = performance.now();
+                animId = requestAnimationFrame(renderFx);
+            }
+
+            window.__fireHyperTransition = fireHyperTransition;
+
+            // T key previews the transition fireworks show right on the current slide!
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (e.key === 't' || e.key === 'T') {
+                    e.preventDefault();
+                    fireHyperTransition('fwd');
+                    if (typeof sfx !== 'undefined') sfx.play('whoosh');
+                }
+            });
         })();
 
     </script>
