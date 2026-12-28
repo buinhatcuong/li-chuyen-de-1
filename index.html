@@ -3806,6 +3806,63 @@
         }
         .cos-sin-btn:hover { background: rgba(2, 132, 199, 0.18); transform: translateY(-1px); }
 
+
+        /* === V27: 50/50 LOCK, HERO TURBO TOAST, COPY EQ, OVERVIEW FILTERS === */
+        .ov-filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0 auto 18px;
+            max-width: 1180px;
+        }
+        .ov-filter-chip {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            padding: 8px 18px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: #e2e8f0;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+        }
+        .ov-filter-chip:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+        .ov-filter-chip.active {
+            background: #f59e0b;
+            border-color: #fde68a;
+            color: #0f172a;
+        }
+        .ov-card.is-filtered-out { display: none !important; }
+        #calcLiveEq { cursor: pointer; transition: transform 0.15s ease, background 0.15s ease; }
+        #calcLiveEq:hover { background: rgba(2, 132, 199, 0.18); transform: translateY(-1px); }
+        #heroWaveCanvas { cursor: pointer; pointer-events: auto; }
+        .hero-turbo-toast {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            z-index: 1250;
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.90);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            color: #fde68a;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .hero-turbo-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #quizFiftyBtn:disabled, #fqFiftyBtn:disabled {
+            opacity: 0.45 !important;
+            cursor: not-allowed !important;
+            filter: grayscale(0.6);
+        }
+
     </style>
 </head>
 <body>
@@ -4944,6 +5001,7 @@
         </div>
     </div>
 
+    <div class="hero-turbo-toast" id="heroTurboToast" aria-live="polite"></div>
     <div class="wrong-sfx-toast" id="wrongSfxToast" aria-live="polite"></div>
     <div class="screen-vignette" id="screenVignette" aria-hidden="true"></div>
     <div class="victory-badge" id="victoryBadge" aria-live="polite"></div>
@@ -5009,6 +5067,12 @@
                 <button type="button" class="pill-btn" id="resetDeckBtn" title="Xoá hết phiếu bình chọn, điểm trắc nghiệm và về Slide 01">↺ Đặt lại toàn bộ bài</button>
                 <button type="button" class="pill-btn" id="closeOverviewBtn">✕ Đóng</button>
             </div>
+        </div>
+        <div class="ov-filter-bar" id="ovFilterBar">
+            <button type="button" class="ov-filter-chip active" data-cat="all">Tất cả (15)</button>
+            <button type="button" class="ov-filter-chip" data-cat="theory">📘 Lý thuyết</button>
+            <button type="button" class="ov-filter-chip" data-cat="sim">⚡ Mô phỏng</button>
+            <button type="button" class="ov-filter-chip" data-cat="quiz">🎮 Quiz &amp; Bài tập</button>
         </div>
         <div class="overview-grid" id="overviewGrid"></div>
     </div>
@@ -5601,7 +5665,7 @@
             if (fBox) {
                 const tSec = (scrubMs / 1000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
                 const iStr = `${curVal >= 0 ? '+' : '−'}${Math.abs(curVal).toFixed(2).replace('.', ',')}`;
-                fBox.textContent = window.__scrubSinMode ? `i(${tSec} s) = 4·sin(100π·${tSec} + 5π/6) = ${iStr} A` : `i(${tSec} s) = 4·cos(100π·${tSec} + π/3) = ${iStr} A`;
+                fBox.textContent = window.__scrubSinMode ? `i(${tSec} s) = 4·sin(100π·${tSec} + 5π/6) = ${iStr} A  (π/3 + π/2 = 5π/6)` : `i(${tSec} s) = 4·cos(100π·${tSec} + π/3) = ${iStr} A`;
             }
         }
         scrubSlider.addEventListener('input', () => {
@@ -6221,7 +6285,7 @@
             const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
             if (!reducedMotion) simT += dt;
             try {
-                if (deck.current === 0) drawHeroShowpiece(simT, reducedMotion ? 0 : dt);
+                if (deck.current === 0) drawHeroShowpiece(window.__heroTurbo ? simT * 2.15 : simT, reducedMotion ? 0 : (window.__heroTurbo ? dt * 2.15 : dt));
                 if (deck.current === 2) { const p = window.__simPaused === true; drawACDCSim(p ? (window.__simFrozenT || simT) : simT, (reducedMotion || p) ? 0 : dt); drawGenRotorMini(p ? (window.__simFrozenT || simT) : simT); }
                 if (deck.current === 6) drawFreqWave(simT);
                 if (deck.current === 7) drawPhaseLab(simT);
@@ -6672,6 +6736,8 @@
             });
             const revBtn = document.getElementById('fqRevealBtn');
             if (revBtn) revBtn.style.display = locked ? 'none' : 'inline-flex';
+            const fq50 = document.getElementById('fqFiftyBtn');
+            if (fq50 && fqState.fiftyUsed) { const u = !!fqState.fiftyUsed[idx]; fq50.disabled = locked || u; fq50.textContent = u ? '✓ Đã dùng 50/50' : '✂️ 50/50'; }
             document.getElementById('fqNextBtn').textContent = idx === 0 ? 'Sang Câu 2 →' : '← Xem lại Câu 1';
         }
         document.getElementById('fqTab0').addEventListener('click', () => { fqState.idx = 0; renderFinalQuiz(); });
@@ -6701,7 +6767,8 @@
             solved: new Array(quizData.length).fill(false),
             revealed: new Array(quizData.length).fill(false),
             streak: 0,
-            champShown: false
+            champShown: false,
+            fiftyUsed: quizData.map(() => false)
         };
         const QUIZ_RING_LEN = 2 * Math.PI * 14;
         let timerSec = 15, timerId = null;
@@ -6818,7 +6885,7 @@
             const sp = exp.querySelector('span');
             if (isSolved) {
                 exp.classList.add('ok');
-                sp.textContent = `✓ ${item.exp}`;
+                sp.textContent = (wrongs.length === 0 && (!qState.fiftyUsed || !qState.fiftyUsed[idx])) ? `⭐ Đúng ngay lần đầu! ${item.exp}` : `✓ ${item.exp}`;
             } else if (isRevealed) {
                 exp.classList.add('bad');
                 sp.textContent = `Đáp án đúng là ${['A', 'B', 'C', 'D'][item.ans]}. ${item.exp.replace(/^[^!]+!\s*/, '')}`;
@@ -6830,6 +6897,8 @@
             }
             const revBtn = document.getElementById('quizRevealBtn');
             if (revBtn) revBtn.style.display = locked ? 'none' : 'inline-flex';
+            const q50 = document.getElementById('quizFiftyBtn');
+            if (q50 && qState.fiftyUsed) { const u = !!qState.fiftyUsed[idx]; q50.disabled = locked || u; q50.textContent = u ? '✓ Đã dùng 50/50' : '✂️ 50/50'; }
             document.getElementById('quizNextBtn').textContent = idx < quizData.length - 1 ? 'Câu tiếp theo →' : 'Chơi lại từ Câu 1';
         }
         document.getElementById('quizRevealBtn').addEventListener('click', () => {
@@ -6848,6 +6917,7 @@
                 qState.revealed.fill(false);
                 qState.streak = 0;
                 qState.champShown = false;
+                if (qState.fiftyUsed) qState.fiftyUsed.fill(false);
                 renderQuiz();
             });
         }
@@ -7351,6 +7421,7 @@
                     qState.revealed.fill(false);
                     qState.streak = 0;
                     qState.champShown = false;
+                    if (qState.fiftyUsed) qState.fiftyUsed.fill(false);
                     if (typeof renderQuiz === 'function') renderQuiz();
                 }
                 // Reset Slide 13 step reveals
@@ -8577,7 +8648,8 @@
                 qFifty.addEventListener('click', () => {
                     if (typeof qState === 'undefined' || typeof quizData === 'undefined') return;
                     const idx = qState.idx;
-                    if (qState.solved[idx] || qState.revealed[idx]) return;
+                    if (qState.solved[idx] || qState.revealed[idx] || qState.fiftyUsed[idx]) return;
+                    qState.fiftyUsed[idx] = true;
                     const item = quizData[idx];
                     const btns = Array.from(document.querySelectorAll('#quizOptions .quiz-opt'));
                     const wrongIdxs = [0, 1, 2, 3].filter(i => i !== item.ans && !btns[i].classList.contains('is-wrong') && !btns[i].classList.contains('is-fifty-cut'));
@@ -8592,6 +8664,8 @@
                             btns[k].disabled = true;
                         }
                     });
+                    qFifty.disabled = true;
+                    qFifty.textContent = '✓ Đã dùng 50/50';
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 });
             }
@@ -8602,7 +8676,9 @@
                 fqFifty.addEventListener('click', () => {
                     if (typeof fqState === 'undefined' || typeof finalQuizData === 'undefined') return;
                     const idx = fqState.idx;
-                    if (fqState.solved[idx] || fqState.revealed[idx]) return;
+                    if (fqState.solved[idx] || fqState.revealed[idx] || (fqState.fiftyUsed && fqState.fiftyUsed[idx])) return;
+                    if (!fqState.fiftyUsed) fqState.fiftyUsed = [false, false];
+                    fqState.fiftyUsed[idx] = true;
                     const item = finalQuizData[idx];
                     const btns = Array.from(document.querySelectorAll('#fqOpts .fq-opt'));
                     const wrongIdxs = [0, 1, 2, 3].filter(i => i !== item.ans && !btns[i].classList.contains('is-wrong') && !btns[i].classList.contains('is-fifty-cut'));
@@ -8616,6 +8692,8 @@
                             btns[k].disabled = true;
                         }
                     });
+                    fqFifty.disabled = true;
+                    fqFifty.textContent = '✓ Đã dùng 50/50';
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 });
             }
@@ -8628,6 +8706,79 @@
                     e.preventDefault();
                     document.body.classList.toggle('hide-chrome');
                 }
+            });
+        })();
+
+
+        /* ==========================================================
+           V27: HERO COIL TURBO, COPY EQUATION, OVERVIEW FILTERS,
+                FQ FIFTY RESET
+           ========================================================== */
+        (function initV27() {
+            // Init fqState.fiftyUsed safely
+            if (typeof fqState !== 'undefined' && !fqState.fiftyUsed) {
+                fqState.fiftyUsed = [false, false];
+            }
+            const fqr = document.getElementById('fqResetBtn');
+            if (fqr && typeof fqState !== 'undefined') {
+                fqr.addEventListener('click', () => {
+                    fqState.fiftyUsed = [false, false];
+                    if (typeof renderFinalQuiz === 'function') renderFinalQuiz();
+                });
+            }
+
+            // --- 1. Slide 01 Click Coil/Wave Canvas -> Turbo 100 Hz ---
+            const hc = document.getElementById('heroWaveCanvas');
+            const ht = document.getElementById('heroTurboToast');
+            let htTimer = null;
+            window.__heroTurbo = false;
+            if (hc) {
+                hc.title = 'Chạm vào nền sóng / cuộn dây để bật chế độ Turbo 100 Hz';
+                hc.addEventListener('click', () => {
+                    window.__heroTurbo = !window.__heroTurbo;
+                    if (ht) {
+                        ht.textContent = window.__heroTurbo ? '⚡ Turbo 100 Hz — Quay cực nhanh!' : '⚡ Chuẩn 50 Hz — Lưới điện VN';
+                        ht.classList.add('show');
+                        clearTimeout(htTimer);
+                        htTimer = setTimeout(() => { ht.classList.remove('show'); }, 1800);
+                    }
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 2. Slide 12 Click-to-Copy Live Equation Chip ---
+            const eqChip = document.getElementById('calcLiveEq');
+            if (eqChip) {
+                eqChip.title = 'Bấm để sao chép phương trình i(t) và u(t)';
+                eqChip.addEventListener('click', () => {
+                    const txt = eqChip.textContent + ' (đơn vị: A và V)';
+                    const flash = () => {
+                        const prev = eqChip.textContent;
+                        eqChip.textContent = '✓ Đã sao chép PT!';
+                        setTimeout(() => { eqChip.textContent = prev; }, 1300);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt).then(flash).catch(() => {});
+                    } else flash();
+                });
+            }
+
+            // --- 3. Overview (G) Category Filter Chips ---
+            const catMap = {
+                theory: [0, 1, 3, 4, 11, 14],
+                sim: [2, 5, 6, 7, 8, 9, 11],
+                quiz: [10, 12, 13]
+            };
+            document.querySelectorAll('#ovFilterBar .ov-filter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const cat = chip.dataset.cat;
+                    document.querySelectorAll('#ovFilterBar .ov-filter-chip').forEach(x => x.classList.toggle('active', x === chip));
+                    const cards = document.querySelectorAll('#overviewGrid .ov-card');
+                    cards.forEach((card, idx) => {
+                        const show = cat === 'all' || (catMap[cat] && catMap[cat].indexOf(idx) !== -1);
+                        card.classList.toggle('is-filtered-out', !show);
+                    });
+                });
             });
         })();
 
