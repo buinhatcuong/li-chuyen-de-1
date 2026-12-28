@@ -1780,8 +1780,7 @@
 
     
         /* === V11: ANSWER REACTION MEME POPUP === */
-        .meme-overlay #memeVideo1,
-        .meme-overlay #memeVideo2 {
+        .v28-removed-meme {
             width: 100%;
             height: 100%;
             max-width: 100vw;
@@ -2533,9 +2532,7 @@
             min-height: 100dvh !important;
             max-height: 100dvh !important;
         }
-        .cinema-video-box-fs #introMemeVideo,
-        .meme-overlay #memeVideo1,
-        .meme-overlay #memeVideo2 {
+        .cinema-video-box-fs #introMemeVideo {
             max-height: 100dvh !important;
         }
 
@@ -3864,6 +3861,127 @@
             filter: grayscale(0.6);
         }
 
+
+        /* === V28: SIUUU! STADIUM CELEBRATION, PHASE EQ, EX1 DOTS, OUTRO PULSE === */
+        .siuuu-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1480;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 48%, rgba(251, 191, 36, 0.42) 0%, rgba(15, 23, 42, 0.72) 68%, rgba(2, 6, 23, 0.86) 100%);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .siuuu-overlay.open { display: flex; }
+        .siuuu-ring {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            border: 8px solid rgba(253, 224, 71, 0.92);
+            box-shadow: 0 0 60px rgba(251, 191, 36, 0.75);
+            animation: siuuuRingOut 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            pointer-events: none;
+        }
+        @keyframes siuuuRingOut {
+            from { transform: scale(0.4); opacity: 1; }
+            to { transform: scale(6.5); opacity: 0; }
+        }
+        .siuuu-card {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 36px 56px;
+            border-radius: 32px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.96) 100%);
+            border: 4px solid #f59e0b;
+            box-shadow: 0 32px 90px rgba(245, 158, 11, 0.45), 0 0 0 12px rgba(253, 224, 71, 0.25);
+            animation: siuuuSlam 0.48s cubic-bezier(0.18, 1.52, 0.32, 1) forwards;
+        }
+        @keyframes siuuuSlam {
+            from { transform: scale(0.32) rotate(-8deg); opacity: 0; }
+            to { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .siuuu-word {
+            font-size: clamp(54px, 9vw, 116px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            background: linear-gradient(135deg, #d97706 0%, #e11d48 55%, #0284c7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 6px 18px rgba(217, 119, 6, 0.28));
+        }
+        .siuuu-sub {
+            margin-top: 14px;
+            font-size: clamp(18px, 2.5vw, 28px);
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .siuuu-skip-btn {
+            margin-top: 22px;
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            font-family: var(--font-mono);
+            font-size: clamp(14px, 1.8vw, 19px);
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(217, 119, 6, 0.32);
+        }
+
+        /* Slide 08: Live symbolic equation chip */
+        .phase-live-eq {
+            margin-top: 8px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(255, 251, 235, 0.95);
+            border: 1.5px solid rgba(217, 119, 6, 0.32);
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 800;
+            color: #92400e;
+        }
+
+        /* Slide 13: Step completion dots + CTA pulse when 3/3 unlocked */
+        .ex1-step-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+        .ex1-sdot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 900;
+            background: rgba(15, 55, 110, 0.12);
+            color: #64748b;
+            transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+        .ex1-sdot.is-done {
+            background: #059669;
+            color: #ffffff;
+            transform: scale(1.12);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+        }
+        @keyframes ctaReadyPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); }
+            50% { box-shadow: 0 0 0 12px rgba(5, 150, 105, 0); }
+        }
+        .is-cta-ready { animation: ctaReadyPulse 1.4s ease-in-out infinite !important; }
+
     </style>
 </head>
 <body>
@@ -4445,6 +4563,7 @@
                                 <div class="mono" style="font-size:30px;font-weight:900;color:var(--amber);margin:4px 0;">Δφ = φᵤ − φᵢ</div>
                                 <div style="font-size:19px;font-weight:700;color:#334155;" id="phaseStateText">u sớm pha π/2 so với i</div>
                                 <div class="phase-elem-badge" id="phaseElemBadge">🔌 Mạch chỉ có L (cuộn cảm thuần)</div>
+                                <div class="phase-live-eq" id="phaseLiveEq">u = U₀·cos(ωt + π/2) &nbsp;|&nbsp; i = I₀·cos(ωt)</div>
                             </div>
                         </div>
 
@@ -4827,7 +4946,7 @@
                         </div>
 
                         <div class="exercise-actions">
-                            <div class="mono" style="font-size:20px;font-weight:700;color:var(--text-secondary);" id="ex1Status">Đã mở 0 / 3 bước hướng dẫn</div>
+                            <div style="display:flex;align-items:center;"><span class="mono" style="font-size:20px;font-weight:700;color:var(--text-secondary);" id="ex1Status">Đã mở 0 / 3 bước hướng dẫn</span><span class="ex1-step-dots" id="ex1StepDots"><span class="ex1-sdot">1</span><span class="ex1-sdot">2</span><span class="ex1-sdot">3</span></span></div>
                             <div style="display:flex;gap:12px;flex-wrap:wrap;">
                                 <button type="button" class="pill-btn" id="ex1Reset">Ẩn lại</button>
                                 <button type="button" class="pill-btn active" id="ex1Next">Hiện bước tiếp →</button>
@@ -5038,20 +5157,13 @@
 
     
 
-    <!-- Full-screen Meme Reaction Popup (Slide 14 Câu 1 & Câu 2) -->
-    <div class="cinema-overlay cinema-fullscreen meme-overlay" id="memeOverlay" role="dialog" aria-modal="true" aria-label="Video meme chúc mừng đáp án đúng">
-        <div class="cinema-frame cinema-frame-fs">
-            <div class="cinema-top-bar">
-                <span class="cinema-fs-badge" id="memeBadge">🎉 Chính xác!</span>
-                <div class="cinema-fs-actions">
-                    <button type="button" class="cinema-fs-btn amber" id="memeSkipBtn">Tiếp tục →</button>
-                    <button type="button" class="cinema-fs-btn" id="memeCloseBtn">✕ Đóng</button>
-                </div>
-            </div>
-            <div class="cinema-video-box cinema-video-box-fs">
-                <video id="memeVideo1" controls playsinline webkit-playsinline preload="metadata" src="./meme1.mp4" style="display:none;"></video>
-                <video id="memeVideo2" controls playsinline webkit-playsinline preload="metadata" src="./meme2.mp4" style="display:none;"></video>
-            </div>
+    <!-- V28: Epic SIUUU! Stadium Celebration Overlay (replaces Slide 14 meme clips) -->
+    <div class="siuuu-overlay" id="siuuuOverlay" role="status" aria-live="polite">
+        <div class="siuuu-ring" aria-hidden="true"></div>
+        <div class="siuuu-card">
+            <div class="siuuu-word">⚡ SIUUU!</div>
+            <div class="siuuu-sub" id="siuuuSub">Chính xác! Tuyệt vời quá!</div>
+            <button type="button" class="siuuu-skip-btn" id="siuuuSkipBtn">Tiếp tục ngay →</button>
         </div>
     </div>
 
@@ -5281,11 +5393,6 @@
                 document.addEventListener('keydown', (e) => {
                     const editable = e.target && e.target.getAttribute && e.target.getAttribute('contenteditable') === 'true';
                     if (editable || (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) return;
-                    if (typeof memePopup !== 'undefined' && memePopup.isOpen) {
-                        if (e.key === 'Escape') { e.preventDefault(); memePopup.close(true); }
-                        else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); memePopup.togglePlay(); }
-                        return;
-                    }
                     if (typeof cinema !== 'undefined' && cinema.isOpen) {
                         if (e.key === 'Escape') { e.preventDefault(); cinema.close(false); }
                         else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); cinema.togglePlay(); }
@@ -6129,6 +6236,20 @@
                 if (x === 0) wctx.moveTo(x, y); else wctx.lineTo(x, y);
             }
             wctx.stroke();
+            if (isAC) {
+                const rmsY = pxAmp * Math.SQRT1_2;
+                wctx.save();
+                wctx.strokeStyle = 'rgba(5, 150, 105, 0.58)';
+                wctx.lineWidth = 2;
+                wctx.setLineDash([7, 6]);
+                wctx.beginPath(); wctx.moveTo(0, cy - rmsY); wctx.lineTo(W, cy - rmsY); wctx.stroke();
+                wctx.beginPath(); wctx.moveTo(0, cy + rmsY); wctx.lineTo(W, cy + rmsY); wctx.stroke();
+                wctx.setLineDash([]);
+                wctx.font = '800 15px JetBrains Mono';
+                wctx.fillStyle = '#047857';
+                wctx.fillText('I = ' + (acdc.amp * Math.SQRT1_2).toFixed(2).replace('.', ',') + ' A (hiệu dụng)', W - 260, cy - rmsY - 6);
+                wctx.restore();
+            }
             wctx.font = '800 18px JetBrains Mono'; wctx.fillStyle = '#b45309';
             wctx.fillText(isAC ? `+I₀ = +${acdc.amp.toFixed(1).replace('.', ',')} A` : `I = +${acdc.amp.toFixed(1).replace('.', ',')} A`, 18, 30);
             if (isAC) wctx.fillText(`−I₀ = −${acdc.amp.toFixed(1).replace('.', ',')} A`, 18, H - 14);
@@ -6234,6 +6355,11 @@
                 else if (Math.abs(phaseDeg) === 180) eBadge.textContent = '↔ Ngược pha hoàn toàn (|Δφ| = π)';
                 else eBadge.textContent = '🔬 Mạch RLC tổng quát (lệch pha bất kì)';
             }
+            const pEq = document.getElementById('phaseLiveEq');
+            if (pEq) {
+                const phPart = phaseDeg === 0 ? '' : (phaseDeg > 0 ? ' + ' + absR : ' − ' + absR);
+                pEq.innerHTML = 'u = U₀·cos(ωt' + phPart + ') &nbsp;|&nbsp; i = I₀·cos(ωt)';
+            }
             document.querySelectorAll('.phase-preset').forEach(b => b.classList.toggle('active-amber', parseInt(b.dataset.deg, 10) === phaseDeg));
         }
         document.getElementById('phaseSlider').addEventListener('input', e => { phaseDeg = parseInt(e.target.value, 10); updatePhaseUI(); });
@@ -6307,7 +6433,15 @@
             const sync = () => {
                 cards.forEach((c, i) => { c.classList.toggle('is-revealed', i < n); c.classList.toggle('is-hidden', i >= n); });
                 st.textContent = `Đã mở ${n} / ${cards.length} ${unit}`;
-                if (cid === 'ex1Steps') window.__ex1Step = n;
+                if (cid === 'ex1Steps') {
+                    window.__ex1Step = n;
+                    document.querySelectorAll('#ex1StepDots .ex1-sdot').forEach((d, k) => {
+                        d.classList.toggle('is-done', k < n);
+                        d.textContent = k < n ? '✓' : String(k + 1);
+                    });
+                    const goBtn = document.querySelector('#ex1Steps ~ .exercise-actions [data-goto="13"]');
+                    if (goBtn) goBtn.classList.toggle('is-cta-ready', n >= cards.length);
+                }
             };
             document.getElementById(nid).addEventListener('click', (e) => {
                 if (n < cards.length) {
@@ -6429,110 +6563,66 @@
 
 
         /* ==========================================================
-           V11: SLIDE 14 ANSWER REACTION MEME POPUP CONTROLLER
-           - Câu 1 đúng -> 1.1s celebration -> Meme 1 -> auto sang Câu 2
-           - Câu 2 đúng -> 1.1s celebration -> Meme 2 -> auto sang Slide 15 (Cảm ơn)
+           V28: SLIDE 14 SIUUU! SOUND & STADIUM CELEBRATION ENGINE
+           - Câu 1 đúng -> SIUUU! sound + stadium burst -> auto Câu 2
+           - Câu 2 đúng -> SIUUU! sound + stadium burst -> auto Slide 15
            ========================================================== */
-        const memePopup = {
-            overlay: document.getElementById('memeOverlay'),
-            vids: [document.getElementById('memeVideo1'), document.getElementById('memeVideo2')],
-            badge: document.getElementById('memeBadge'),
-            skipBtn: document.getElementById('memeSkipBtn'),
-            closeBtn: document.getElementById('memeCloseBtn'),
-            isOpen: false,
+        const siuuuShow = {
+            overlay: document.getElementById('siuuuOverlay'),
+            sub: document.getElementById('siuuuSub'),
+            skipBtn: document.getElementById('siuuuSkipBtn'),
+            autoTimer: null,
             activeIdx: 0,
-            schedTimer: null,
-            closeTimer: null,
-            endTimer: null,
+            isOpen: false,
 
-            cancelPending() {
-                if (this.schedTimer) { clearTimeout(this.schedTimer); this.schedTimer = null; }
-                if (this.endTimer) { clearTimeout(this.endTimer); this.endTimer = null; }
+            cancel() {
+                if (this.autoTimer) { clearTimeout(this.autoTimer); this.autoTimer = null; }
             },
 
-            preloadAll() {
-                this.vids.forEach((v) => {
-                    if (v && v.readyState === 0) {
-                        try { v.load(); } catch (_) {}
-                    }
-                });
-            },
-
-            schedule(idx) {
-                this.cancelPending();
-                this.preloadAll();
-                this.schedTimer = setTimeout(() => {
-                    this.schedTimer = null;
-                    siuuuSfx.stop();
-                    this.open(idx);
-                }, 1750);
-            },
-
-            open(idx) {
-                this.cancelPending();
-                if (this.closeTimer) { clearTimeout(this.closeTimer); this.closeTimer = null; }
+            fire(idx, advance) {
+                this.cancel();
                 this.activeIdx = idx;
                 this.isOpen = true;
-                this.vids.forEach((v, i) => {
-                    if (i === idx) {
-                        v.style.display = 'block';
-                        try { v.currentTime = 0; } catch (_) {}
-                    } else {
-                        v.pause();
-                        v.style.display = 'none';
-                    }
-                });
-                this.badge.textContent = idx === 0
-                    ? '🎉 Câu 1 chính xác!'
-                    : '🎉 Câu 2 chính xác · Hoàn thành!';
-                this.skipBtn.textContent = idx === 0 ? 'Sang Câu 2 →' : 'Kết thúc bài →';
-                this.overlay.classList.remove('is-closing');
-                this.overlay.classList.add('open');
-
-                const curVid = this.vids[idx];
-                const p = curVid.play();
-                if (p && typeof p.catch === 'function') p.catch(() => {});
+                if (this.sub) {
+                    this.sub.textContent = idx === 0
+                        ? '🎉 Câu 1 chính xác — Chuẩn bị sang Câu 2!'
+                        : '🏆 Câu 2 chính xác — Xuất sắc hoàn thành!';
+                }
+                if (this.skipBtn) {
+                    this.skipBtn.textContent = idx === 0 ? 'Sang Câu 2 →' : 'Kết thúc bài →';
+                    this.skipBtn.style.display = advance ? 'inline-flex' : 'none';
+                }
+                if (this.overlay) {
+                    this.overlay.classList.remove('open');
+                    void this.overlay.offsetWidth;
+                    this.overlay.classList.add('open');
+                }
+                if (typeof burstConfetti === 'function') {
+                    burstConfetti(window.innerWidth * 0.22, window.innerHeight * 0.42, 70);
+                    burstConfetti(window.innerWidth * 0.78, window.innerHeight * 0.42, 70);
+                }
+                this.autoTimer = setTimeout(() => {
+                    this.close(advance);
+                }, advance ? 2100 : 1450);
             },
 
-            togglePlay() {
+            close(advance) {
+                this.cancel();
                 if (!this.isOpen) return;
-                const v = this.vids[this.activeIdx];
-                if (v.paused) v.play().catch(() => {});
-                else v.pause();
-            },
-
-            close(advance = true) {
-                if (!this.isOpen && !this.overlay.classList.contains('open')) return;
-                const idx = this.activeIdx;
                 this.isOpen = false;
-                this.cancelPending();
-                this.vids.forEach((v) => v.pause());
-                this.overlay.classList.add('is-closing');
-                this.closeTimer = setTimeout(() => {
-                    this.overlay.classList.remove('open', 'is-closing');
-                    this.vids.forEach((v) => { try { v.currentTime = 0; } catch (_) {} });
-                    this.closeTimer = null;
-                    if (advance) {
-                        if (idx === 0) {
-                            fqState.idx = 1;
-                            renderFinalQuiz();
-                        } else {
-                            deck.showSlide(14);
-                        }
+                if (this.overlay) this.overlay.classList.remove('open');
+                if (advance) {
+                    if (this.activeIdx === 0) {
+                        fqState.idx = 1;
+                        renderFinalQuiz();
+                    } else if (typeof deck !== 'undefined') {
+                        deck.showSlide(14);
                     }
-                }, 400);
+                }
             }
         };
-
-        memePopup.skipBtn.addEventListener('click', () => memePopup.close(true));
-        memePopup.closeBtn.addEventListener('click', () => memePopup.close(false));
-        memePopup.vids.forEach((v, i) => {
-            v.addEventListener('ended', () => {
-                if (!memePopup.isOpen || memePopup.activeIdx !== i) return;
-                memePopup.endTimer = setTimeout(() => memePopup.close(true), 320);
-            });
-        });
-        // Warm-preload both memes once entering Slide 13 or Slide 14
+        if (siuuuShow.skipBtn) siuuuShow.skipBtn.addEventListener('click', (e) => { e.stopPropagation(); siuuuShow.close(true); });
+        if (siuuuShow.overlay) siuuuShow.overlay.addEventListener('click', () => siuuuShow.close(true));
         /* ==========================================================
            V12: SLIDE 15 LOOPING OUTRO MUSIC CONTROLLER
            - Auto-plays looping on entering Slide 15
@@ -6616,7 +6706,6 @@
             const prevIdx = deck.current;
             origShowSlide(index);
             if (index === 12 || index === 13) {
-                memePopup.preloadAll();
                 outroMusicCtrl.preload();
             }
             if (index === 14 && prevIdx !== 14) {
@@ -6689,7 +6778,7 @@
                         if (typeof triggerWinDrama === 'function') triggerWinDrama(e.clientX, e.clientY);
                         siuuuSfx.play();
                         if (typeof burstConfetti === 'function') burstConfetti(e.clientX, e.clientY, 90);
-                        memePopup.schedule(idx);
+                        siuuuShow.fire(idx, true);
                     } else {
                         fqState.wrong[idx].push(i);
                         siuuuSfx.stop();
@@ -6703,9 +6792,9 @@
             if (isSolved) {
                 fb.style.display = 'block';
                 fb.classList.remove('is-bad');
-                fb.innerHTML = '🎉 ' + item.okMsg + ` <button type="button" class="fq-replay-btn" id="fqReplayMemeBtn">🎬 Xem lại meme</button>`;
-                const rb = document.getElementById('fqReplayMemeBtn');
-                if (rb) rb.addEventListener('click', () => memePopup.open(idx));
+                fb.innerHTML = '🎉 ' + item.okMsg + ` <button type="button" class="fq-replay-btn" id="fqReplaySiuuuBtn">🔊 Phát lại SIUUU!</button>`;
+                const rb = document.getElementById('fqReplaySiuuuBtn');
+                if (rb) rb.addEventListener('click', () => { wrongMemeSfx.stop(); siuuuSfx.play(); siuuuShow.fire(idx, false); });
             } else if (isRevealed) {
                 fb.style.display = 'block';
                 fb.classList.add('is-bad');
@@ -6746,7 +6835,7 @@
         document.getElementById('fqNextBtn').addEventListener('click', () => { fqState.idx = fqState.idx === 0 ? 1 : 0; renderFinalQuiz(); });
         document.getElementById('fqRevealBtn').addEventListener('click', () => { fqState.revealed[fqState.idx] = true; renderFinalQuiz(); });
         document.getElementById('fqResetBtn').addEventListener('click', () => {
-            if (typeof memePopup !== 'undefined') memePopup.cancelPending();
+            if (typeof siuuuShow !== 'undefined') siuuuShow.cancel();
             fqState.idx = 0; fqState.wrong = [[], []]; fqState.solved = [false, false]; fqState.revealed = [false, false];
             renderFinalQuiz();
         });
@@ -7210,7 +7299,7 @@
             { text: 'Bấm ⏱ đếm ngược 15 giây mỗi câu! Chọn sai sẽ phát SFX vui nhộn và giữ kín đáp án cho bạn khác chọn tiếp.', tip: '⏱ ~2:00 · 5 câu Minigame' },
             { text: 'Chốt gọn 3 công thức vàng trước khi bước vào bài tập vận dụng khá cuối bài.', tip: '⏱ ~0:35 · Nhấn mạnh ghi nhớ' },
             { text: 'Ngọc Ánh & Diệu Diệu lên hướng dẫn 3 bước (mở dần từng bước). Dùng hình vectơ 90° bên phải để giải thích u sớm pha π/2.', tip: '⏱ ~1:30 · Chưa lộ đáp số!' },
-            { text: 'Cho cả lớp chọn đáp án Câu 1 rồi Câu 2. Đúng sẽ hét SIUUU! rồi tự bật meme (4s / 5s) và qua phần tiếp theo.', tip: '⏱ ~1:30 · Chốt bài + Meme' },
+            { text: 'Cho cả lớp chọn đáp án Câu 1 rồi Câu 2. Chọn đúng sẽ nổ hiệu ứng âm thanh & màn hình SIUUU! cực cháy rồi tự chuyển phần tiếp theo.', tip: '⏱ ~1:30 · Chốt bài + Meme' },
             { text: 'Nhạc nền tự chạy lặp và pháo hoa bùng nổ! Giao lưu Q&A xong bấm "⏸ Dừng nhạc" để tắt nhạc.', tip: '⏱ Kết bài & giao lưu' }
         ];
 
@@ -8166,8 +8255,7 @@
                 const cur = deck.current;
                 if (cur !== 10 && cur !== 13) return;
                 // Skip if cinema/meme/overview/qr/blackout is open
-                if ((typeof memePopup !== 'undefined' && memePopup.isOpen) ||
-                    (typeof cinema !== 'undefined' && cinema.isOpen)) return;
+                if (typeof cinema !== 'undefined' && cinema.isOpen) return;
                 const qr = document.getElementById('qrOverlay');
                 const ov = document.getElementById('overviewOverlay');
                 const bk = document.getElementById('blackoutCurtain');
