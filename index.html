@@ -3686,6 +3686,94 @@
             .tx-fx-canvas, .tx-curtain-bars, .tx-rim-flash { display: none !important; }
         }
 
+
+        /* === V25: CLICKABLE EQ TOKENS, METER SWEEP, EDGE CHEVRONS, AUTOPLAY, STATS JUMP === */
+        .eq-tok {
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 0 4px;
+            transition: transform 0.2s var(--ease-out-expo), background 0.2s ease, box-shadow 0.2s ease;
+        }
+        .eq-tok:hover {
+            transform: translateY(-4px) scale(1.06);
+            background: rgba(2, 132, 199, 0.12);
+        }
+        #meterSvgInteractive {
+            cursor: pointer;
+            transition: transform 0.2s var(--ease-out-expo);
+        }
+        #meterSvgInteractive:hover { transform: scale(1.025); }
+        #meterNeedleLine {
+            transition: transform 0.55s cubic-bezier(0.18, 1.28, 0.36, 1);
+            transform-box: fill-box;
+        }
+        #ex1PhasorCanvas { cursor: pointer; }
+        .outro-stat-pill.is-link {
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .outro-stat-pill.is-link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(2, 132, 199, 0.48);
+            box-shadow: 0 12px 26px rgba(15, 55, 110, 0.14);
+        }
+
+        /* Subtle Keynote-style edge navigation chevrons (desktop only) */
+        .edge-nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 980;
+            width: 48px;
+            height: 92px;
+            border: 1.5px solid rgba(255, 255, 255, 0.72);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            color: #0f172a;
+            font-size: 32px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.16;
+            transition: opacity 0.22s ease, background 0.22s ease, transform 0.22s var(--ease-out-expo);
+            box-shadow: 0 8px 24px rgba(15, 55, 110, 0.10);
+        }
+        .edge-nav-btn:hover {
+            opacity: 0.96;
+            background: rgba(255, 255, 255, 0.92);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .edge-nav-btn.prev { left: 12px; }
+        .edge-nav-btn.next { right: 12px; }
+        @media (max-width: 900px), (hover: none) { .edge-nav-btn { display: none !important; } }
+        @media print { .edge-nav-btn, .autoplay-chip { display: none !important; } }
+
+        /* Auto-play floating badge */
+        .autoplay-chip {
+            position: fixed;
+            bottom: 72px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1120;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(5, 150, 105, 0.45);
+            background: rgba(236, 253, 245, 0.94);
+            color: #047857;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(5, 150, 105, 0.18);
+        }
+        .autoplay-chip.open { display: inline-flex; }
+
     </style>
 </head>
 <body>
@@ -4404,15 +4492,15 @@
                     <div class="slide-body grid-3 reveal d3">
                         <div class="lab-card glow-sky tilt-card">
                             <div class="mono" style="font-size:18px;color:var(--sky);font-weight:800;margin-bottom:14px;">01 · DỤNG CỤ ĐO XOAY CHIỀU</div>
-                            <svg viewBox="0 0 380 186" width="100%" height="186" style="margin-bottom:16px;">
+                            <svg id="meterSvgInteractive" viewBox="0 0 380 186" width="100%" height="186" style="margin-bottom:16px;" role="button" tabindex="0" title="Bấm để thử đo 220V (VN) · 110V (Nhật) · 380V (3 pha)">
                                 <rect x="0" y="0" width="380" height="186" rx="16" fill="#f4f9ff" stroke="rgba(2,132,199,0.28)"/>
                                 <path d="M58 134 A132 132 0 0 1 322 134" fill="none" stroke="rgba(100,116,139,0.26)" stroke-width="8"/>
                                 <path d="M58 134 A132 132 0 0 1 258 24" fill="none" stroke="#0284c7" stroke-width="8" class="svg-draw"/>
                                 <g stroke="rgba(15,55,110,0.34)" stroke-width="2.5" stroke-linecap="round"><line x1="76" y1="134" x2="88" y2="134"/><line x1="94" y1="78" x2="104" y2="85"/><line x1="135" y1="36" x2="142" y2="46"/><line x1="190" y1="18" x2="190" y2="30"/><line x1="245" y1="36" x2="238" y2="46"/><line x1="286" y1="78" x2="276" y2="85"/><line x1="304" y1="134" x2="292" y2="134"/></g>
-                                <line class="meter-needle-osc" x1="190" y1="134" x2="256" y2="42" stroke="#d97706" stroke-width="5.5" stroke-linecap="round"/>
+                                <line id="meterNeedleLine" class="meter-needle-osc" x1="190" y1="134" x2="256" y2="42" stroke="#d97706" stroke-width="5.5" stroke-linecap="round"/>
                                 <circle cx="190" cy="134" r="11" fill="#d97706"/>
                                 <rect x="114" y="148" width="152" height="28" rx="8" fill="rgba(2,132,199,0.12)" stroke="rgba(2,132,199,0.35)"/>
-                                <text x="190" y="167" fill="#0f172a" font-family="JetBrains Mono" font-size="18" font-weight="800" text-anchor="middle">V ~  /  A ~</text>
+                                <text id="meterReadoutSvg" x="190" y="167" fill="#0f172a" font-family="JetBrains Mono" font-size="16" font-weight="800" text-anchor="middle">220 V~ (bấm đổi)</text>
                             </svg>
                             <div class="card-heading" style="color:#0f172a;">Đo giá trị HIỆU DỤNG</div>
                             <p style="font-size:22px;line-height:1.5;color:var(--text-secondary);">Số chỉ trên <strong>ampe kế xoay chiều (A~)</strong> và <strong>vôn kế xoay chiều (V~)</strong> luôn là giá trị <strong>hiệu dụng I, U</strong> (kí hiệu ~ hoặc AC).</p>
@@ -4734,8 +4822,8 @@
                         <p class="reveal d3" style="font-size:30px;color:var(--text-secondary);margin-top:4px;">Mời cô/thầy và cả lớp đặt câu hỏi giao lưu cùng tổ chúng em ✨</p>
                         <div class="outro-stats-row reveal d4" id="outroStats">
                             <span class="outro-stat-pill">⚡ Đã xem: <strong>15 / 15 slide</strong></span>
-                            <span class="outro-stat-pill amber">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
-                            <span class="outro-stat-pill emerald">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
+                            <span class="outro-stat-pill amber is-link" data-goto="10" title="Bấm để xem lại Minigame 5 câu">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
+                            <span class="outro-stat-pill emerald is-link" data-goto="13" title="Bấm để xem lại 2 câu chốt đáp án">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
                         </div>
                         <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px;">
                             <button type="button" class="pill-btn active" data-goto="0" style="padding:16px 28px;font-size:21px;border-radius:999px;">↺ Về trang bìa</button>
@@ -4774,6 +4862,9 @@
         <span>Dừng nhạc</span>
     </button>
 
+    <button type="button" class="edge-nav-btn prev" id="edgePrevBtn" aria-label="Slide trước">‹</button>
+    <button type="button" class="edge-nav-btn next" id="edgeNextBtn" aria-label="Slide sau">›</button>
+    <button type="button" class="autoplay-chip" id="autoPlayChip" title="Bấm để dừng tự chạy">⏱ Tự chạy 8s · ✕ Dừng</button>
     <div class="progress-tooltip" id="progressTooltip" aria-hidden="true"></div>
 
     <!-- Speaker Notes Drawer (N key — hidden by default, never printed) -->
@@ -4875,6 +4966,7 @@
         <div class="overview-header">
             <div class="overview-title">Mục lục nhanh · 15 slide (Bấm Esc để đóng)</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn" id="autoPlayBtn" title="Tự chuyển slide mỗi 8 giây (dùng cho màn hình trưng bày)">▶ Tự chạy 8s</button>
                 <button type="button" class="pill-btn active-amber" id="txLevelBtn" title="Đổi mức độ hiệu ứng chuyển cảnh">⚡ Hiệu ứng: Cực đại</button>
                 <button type="button" class="pill-btn" id="printDeckBtn" title="In toàn bộ 15 slide hoặc lưu thành file PDF">🖨 In / PDF</button>
                 <button type="button" class="pill-btn active" id="openQrFromOvBtn" title="Hiện mã QR quét bằng điện thoại (Q)">📲 Mã QR</button>
@@ -5988,6 +6080,27 @@
             ctx.stroke();
             ctx.fillStyle = '#b45309'; ctx.font = '800 18px JetBrains Mono';
             ctx.fillText(`f = ${selFreq} Hz  →  ${cycles} chu kì trong 0,04 s`, 46, 30);
+            // V25: Live glowing horizontal period bracket T = 1/f
+            const periodW = (W - 80) / cycles;
+            const bx1 = 40, bx2 = Math.min(W - 40, bx1 + periodW), by = 54;
+            ctx.save();
+            ctx.strokeStyle = '#d97706';
+            ctx.fillStyle = '#b45309';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(bx1, by - 7); ctx.lineTo(bx1, by + 7);
+            ctx.moveTo(bx2, by - 7); ctx.lineTo(bx2, by + 7);
+            ctx.moveTo(bx1, by); ctx.lineTo(bx2, by);
+            ctx.stroke();
+            const tLabel = 'T = ' + (1 / selFreq).toFixed(3).replace('.', ',') + ' s';
+            ctx.font = '800 15px JetBrains Mono';
+            const tw = ctx.measureText(tLabel).width;
+            const mx = (bx1 + bx2) / 2;
+            ctx.fillStyle = 'rgba(255,251,235,0.92)';
+            ctx.fillRect(mx - tw / 2 - 6, by - 11, tw + 12, 22);
+            ctx.fillStyle = '#b45309';
+            ctx.fillText(tLabel, mx - tw / 2, by + 5);
+            ctx.restore();
         }
         document.querySelectorAll('.freq-preset').forEach(btn => btn.addEventListener('click', () => {
             selFreq = parseInt(btn.dataset.f, 10);
@@ -7002,7 +7115,8 @@
             const n = slideNotes[idx] || { text: 'Không có ghi chú.', tip: '' };
             document.getElementById('notesTitle').textContent = `📝 Gợi ý thuyết trình · Slide ${String(idx + 1).padStart(2, '0')}`;
             document.getElementById('notesBody').textContent = n.text;
-            document.getElementById('notesMeta').textContent = n.tip;
+            const pct = Math.round(((idx + 1) / (typeof deck !== 'undefined' ? deck.total : 15)) * 100);
+            document.getElementById('notesMeta').textContent = n.tip + ' · Tiến độ: ' + pct + '%';
         }
         function toggleNotes(force) {
             const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
@@ -7079,7 +7193,8 @@
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             function draw(now) {
                 if (typeof deck !== 'undefined' && deck.current === 12) {
-                    const t = reduced ? 0 : now * 0.0012;
+                    if (window.__ex1Paused) { window.__ex1Frozen = window.__ex1Frozen || (now * 0.0012); }
+                    const t = reduced ? 0 : (window.__ex1Paused ? window.__ex1Frozen : now * 0.0012);
                     const cx = 105, cy = 84, rI = 52, rU = 66;
                     ctx.clearRect(0, 0, c.width, c.height);
 
@@ -7118,6 +7233,19 @@
                         ctx.fillText('ωt', cx + 26, cy - 6);
                         ctx.restore();
                     }
+                    // V25: Live dashed cosine projection onto horizontal axis (zero answers leaked)
+                    ctx.save();
+                    ctx.setLineDash([3, 3]);
+                    ctx.lineWidth = 1.4;
+                    ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
+                    ctx.beginPath(); ctx.moveTo(ix, iy); ctx.lineTo(ix, cy); ctx.stroke();
+                    ctx.fillStyle = '#0284c7';
+                    ctx.beginPath(); ctx.arc(ix, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
+                    ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux, cy); ctx.stroke();
+                    ctx.fillStyle = '#d97706';
+                    ctx.beginPath(); ctx.arc(ux, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
                     // Right-angle square marker & Step 1 +pi/2 leading arc
                     if (step >= 1) {
                         ctx.save();
@@ -8230,6 +8358,123 @@
                     if (typeof sfx !== 'undefined') sfx.play('whoosh');
                 }
             });
+        })();
+
+
+        /* ==========================================================
+           V25: CLICKABLE EQ TOKENS, INTERACTIVE VOLTMETER,
+                EX1 PAUSE, EDGE CHEVRONS, AUTOPLAY, ADAPTIVE BAR,
+                SLIDE 15 TAP-ANYWHERE FIREWORKS
+           ========================================================== */
+        (function initV25() {
+            // --- 1. Click directly on giant equation tokens (Slide 04 & 05) ---
+            document.querySelectorAll('.eq-tok[data-eq]').forEach(tok => {
+                tok.title = 'Bấm để soi chi tiết đại lượng này';
+                tok.addEventListener('click', () => {
+                    const key = tok.dataset.eq;
+                    const matchBtn = document.querySelector('.anatomy-btn[data-target="' + key + '"]');
+                    if (matchBtn) matchBtn.click();
+                });
+            });
+
+            // --- 2. Slide 10 Interactive Voltmeter Dial (220V -> 110V -> 380V) ---
+            const meterSvg = document.getElementById('meterSvgInteractive');
+            const meterNeedle = document.getElementById('meterNeedleLine');
+            const meterTxt = document.getElementById('meterReadoutSvg');
+            const meterStates = [
+                { txt: '220 V~ (bấm đổi)', x2: 256, y2: 42 },
+                { txt: '110 V~ (U₀≈156V)', x2: 148, y2: 34 },
+                { txt: '380 V~ (U₀≈537V)', x2: 294, y2: 88 }
+            ];
+            let mIdx = 0;
+            if (meterSvg && meterNeedle && meterTxt) {
+                const cycleMeter = () => {
+                    mIdx = (mIdx + 1) % meterStates.length;
+                    const st = meterStates[mIdx];
+                    meterNeedle.setAttribute('x2', String(st.x2));
+                    meterNeedle.setAttribute('y2', String(st.y2));
+                    meterTxt.textContent = st.txt;
+                    meterNeedle.classList.remove('meter-needle-osc');
+                    void meterNeedle.offsetWidth;
+                    if (mIdx === 0) meterNeedle.classList.add('meter-needle-osc');
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                };
+                meterSvg.addEventListener('click', cycleMeter);
+                meterSvg.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleMeter(); }
+                });
+            }
+
+            // --- 3. Slide 13 Click Phasor Canvas to Pause / Resume ---
+            const ex1C = document.getElementById('ex1PhasorCanvas');
+            if (ex1C) {
+                ex1C.title = 'Chạm để tạm dừng / tiếp tục vectơ quay';
+                window.__ex1Paused = false;
+                ex1C.addEventListener('click', () => {
+                    window.__ex1Paused = !window.__ex1Paused;
+                    if (!window.__ex1Paused) window.__ex1Frozen = 0;
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 4. Slide 15 Tap-Anywhere Fireworks Celebration ---
+            const slides = document.querySelectorAll('.slide');
+            const s15 = slides[14];
+            if (s15) {
+                s15.addEventListener('click', (e) => {
+                    if (e.target.closest('button, a')) return;
+                    if (typeof burstConfetti === 'function') {
+                        burstConfetti(e.clientX, e.clientY, 44);
+                    }
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 5. Desktop Edge-Peek Navigation Chevrons ---
+            const ep = document.getElementById('edgePrevBtn');
+            const en = document.getElementById('edgeNextBtn');
+            if (ep) ep.addEventListener('click', () => { if (typeof deck !== 'undefined') deck.showSlide(deck.current - 1); });
+            if (en) en.addEventListener('click', () => { if (typeof deck !== 'undefined') deck.showSlide(deck.current + 1); });
+
+            // --- 6. Auto-Play Presentation Mode (8s / slide) ---
+            let autoIv = null;
+            const apBtn = document.getElementById('autoPlayBtn');
+            const apChip = document.getElementById('autoPlayChip');
+            function stopAuto() {
+                if (autoIv) { clearInterval(autoIv); autoIv = null; }
+                if (apBtn) { apBtn.textContent = '▶ Tự chạy 8s'; apBtn.classList.remove('active-emerald'); }
+                if (apChip) apChip.classList.remove('open');
+            }
+            function startAuto() {
+                stopAuto();
+                if (typeof deck !== 'undefined') deck.toggleOverview(false);
+                if (apBtn) { apBtn.textContent = '⏸ Dừng tự chạy'; apBtn.classList.add('active-emerald'); }
+                if (apChip) apChip.classList.add('open');
+                autoIv = setInterval(() => {
+                    if (typeof deck === 'undefined') { stopAuto(); return; }
+                    const nxt = (deck.current + 1) % deck.total;
+                    deck.showSlide(nxt);
+                }, 8000);
+            }
+            if (apBtn) apBtn.addEventListener('click', () => { if (autoIv) stopAuto(); else startAuto(); });
+            if (apChip) apChip.addEventListener('click', stopAuto);
+
+            // --- 7. Adaptive Multi-Hue Progress Fill Bar ---
+            const pFill = document.getElementById('progressFill');
+            const barThemes = [
+                'linear-gradient(90deg, #0284c7, #38bdf8, #f59e0b)',
+                'linear-gradient(90deg, #0ea5e9, #10b981, #fbbf24)',
+                'linear-gradient(90deg, #f59e0b, #fb7185, #0284c7)',
+                'linear-gradient(90deg, #7c3aed, #0284c7, #10b981)',
+                'linear-gradient(90deg, #10b981, #f59e0b, #f43f5e)'
+            ];
+            function syncBarHue() {
+                if (!pFill || typeof deck === 'undefined') return;
+                pFill.style.background = barThemes[deck.current % barThemes.length];
+            }
+            window.addEventListener('keydown', () => setTimeout(syncBarHue, 40));
+            document.addEventListener('click', () => setTimeout(syncBarHue, 40));
+            syncBarHue();
         })();
 
     </script>
