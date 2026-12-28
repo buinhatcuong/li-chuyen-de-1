@@ -3822,13 +3822,14 @@
             font-weight: 800;
             padding: 8px 18px;
             border-radius: 999px;
-            border: 1.5px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.12);
-            color: #e2e8f0;
+            border: 1.5px solid rgba(15, 55, 110, 0.22);
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 4px 12px rgba(15, 55, 110, 0.08);
             cursor: pointer;
-            transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+            transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
         }
-        .ov-filter-chip:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+        .ov-filter-chip:hover { background: #f0f9ff; border-color: #0284c7; transform: translateY(-1px); }
         .ov-filter-chip.active {
             background: #f59e0b;
             border-color: #fde68a;
@@ -8727,14 +8728,14 @@
                 });
             }
 
-            // --- 1. Slide 01 Click Coil/Wave Canvas -> Turbo 100 Hz ---
-            const hc = document.getElementById('heroWaveCanvas');
+            // --- 1. Slide 01 Click Empty Space / Coil Area -> Turbo 100 Hz ---
+            const s1El = document.querySelectorAll('.slide')[0];
             const ht = document.getElementById('heroTurboToast');
             let htTimer = null;
             window.__heroTurbo = false;
-            if (hc) {
-                hc.title = 'Chạm vào nền sóng / cuộn dây để bật chế độ Turbo 100 Hz';
-                hc.addEventListener('click', () => {
+            if (s1El) {
+                s1El.addEventListener('click', (e) => {
+                    if (e.target.closest('button, a, .hero-physics-pill, kbd')) return;
                     window.__heroTurbo = !window.__heroTurbo;
                     if (ht) {
                         ht.textContent = window.__heroTurbo ? '⚡ Turbo 100 Hz — Quay cực nhanh!' : '⚡ Chuẩn 50 Hz — Lưới điện VN';
