@@ -2646,6 +2646,522 @@
                 transform-origin: bottom center !important;
             }
         }
+
+        /* === V20: LIVE EQ SCOPES, BULB JOULE SIM, QUIZ PRO, AC CALC, OUTRO STATS === */
+        /* Slide 04 & 05: Live equation-linked mini oscilloscope inside hero-equation-box */
+        .hero-equation-box.has-mini-scope {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 28px !important;
+            padding: 26px 34px !important;
+            text-align: left !important;
+        }
+        .hero-equation-box.has-mini-scope .eq-giant {
+            flex: 1;
+            min-width: 0;
+            justify-content: flex-start;
+            font-size: 62px;
+        }
+        .eq-mini-scope {
+            flex-shrink: 0;
+            width: 390px;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f8ff 100%);
+            border: 1.5px solid rgba(2, 132, 199, 0.28);
+            border-radius: 18px;
+            padding: 10px 14px 8px;
+            box-shadow: 0 10px 24px rgba(15, 55, 110, 0.08);
+        }
+        .eq-mini-scope.amber {
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+            border-color: rgba(217, 119, 6, 0.30);
+        }
+        .eq-mini-scope-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--sky);
+            margin-bottom: 4px;
+            letter-spacing: 0.02em;
+        }
+        .eq-mini-scope.amber .eq-mini-scope-head { color: var(--amber); }
+        .eq-mini-scope canvas {
+            display: block;
+            width: 360px;
+            height: 92px;
+            border-radius: 10px;
+            background: rgba(248, 250, 252, 0.92);
+        }
+
+        /* Slide 02: Winner highlight on conclusion strip */
+        .why-ac-strip.winner-lit {
+            border-color: rgba(5, 150, 105, 0.52) !important;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%) !important;
+            box-shadow: 0 14px 34px rgba(5, 150, 105, 0.16) !important;
+        }
+
+        /* Slide 09: Side-by-side U0/U bars + Live AC/DC Glowing Bulb Equivalence Sim */
+        .rms-visual-grid {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            gap: 26px;
+            width: 100%;
+            height: 100%;
+        }
+        .rms-bars-col {
+            flex: 0 0 330px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        .rms-bulb-col {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            padding: 10px 12px 8px;
+            box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.10);
+            border: 1.5px solid rgba(251, 191, 36, 0.25);
+        }
+        .rms-bulb-head {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            color: #fde68a;
+            margin-bottom: 4px;
+            letter-spacing: 0.02em;
+        }
+        #rmsBulbCanvas {
+            display: block;
+            width: 100%;
+            height: 224px;
+            border-radius: 10px;
+        }
+        .rms-bulb-cap {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-top: 4px;
+            text-align: center;
+        }
+
+        /* Slide 11: SVG Ring Timer, Streak Pill, Progress Segments, Champion Banner */
+        .timer-pill.has-ring {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px 6px 8px;
+        }
+        .quiz-ring-svg {
+            width: 30px;
+            height: 30px;
+            transform: rotate(-90deg);
+            flex-shrink: 0;
+        }
+        .quiz-ring-bg {
+            fill: none;
+            stroke: rgba(15, 23, 42, 0.12);
+            stroke-width: 3.6;
+        }
+        .quiz-ring-fg {
+            fill: none;
+            stroke: var(--emerald);
+            stroke-width: 3.6;
+            stroke-linecap: round;
+            stroke-dasharray: 87.96;
+            stroke-dashoffset: 0;
+            transition: stroke-dashoffset 0.85s linear, stroke 0.3s ease;
+        }
+        .quiz-streak-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 800;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(15, 55, 110, 0.16);
+            color: var(--text-muted);
+            transition: transform 0.25s var(--ease-out-expo), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        .quiz-streak-pill.is-hot {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+            border-color: rgba(234, 88, 12, 0.55);
+            color: #c2410c;
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.22);
+        }
+        .quiz-progress-strip {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .quiz-prog-seg {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(15, 55, 110, 0.12);
+            transition: background 0.35s ease, box-shadow 0.35s ease;
+        }
+        .quiz-prog-seg.is-current {
+            background: rgba(2, 132, 199, 0.45);
+            box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22);
+        }
+        .quiz-prog-seg.is-ok {
+            background: linear-gradient(90deg, #10b981, #059669);
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+        }
+        .quiz-prog-seg.is-bad {
+            background: linear-gradient(90deg, #fb7185, #e11d48);
+        }
+        .quiz-champ-banner {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 24px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fef3c7 0%, #ecfdf5 55%, #e0f2fe 100%);
+            border: 2px solid rgba(217, 119, 6, 0.45);
+            color: #92400e;
+            font-size: 22px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(217, 119, 6, 0.16);
+        }
+        .quiz-champ-banner.show {
+            display: block;
+            animation: popPulse 0.55s var(--ease-out-expo);
+        }
+
+        /* Slide 12: Interactive AC Quick Calculator Sandbox */
+        .ac-calc-strip {
+            margin-top: 22px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(240,249,255,0.94) 55%, rgba(255,251,235,0.94) 100%);
+            border: 1.5px solid rgba(2, 132, 199, 0.24);
+            border-radius: 22px;
+            padding: 20px 28px;
+            box-shadow: 0 14px 36px rgba(15, 55, 110, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .ac-calc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .ac-calc-title {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--sky);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ac-calc-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1.6fr;
+            gap: 24px;
+            align-items: center;
+        }
+        .ac-calc-sliders {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ac-calc-row {
+            display: grid;
+            grid-template-columns: 132px 1fr 78px;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .ac-calc-row input[type="range"] {
+            width: 100%;
+            accent-color: var(--sky);
+        }
+        .ac-calc-outputs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .ac-out-chip {
+            background: #ffffff;
+            border: 1.5px solid rgba(15, 55, 110, 0.12);
+            border-radius: 14px;
+            padding: 12px 14px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(15, 55, 110, 0.04);
+        }
+        .ac-out-chip .lbl {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .ac-out-chip .val {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 900;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+        .ac-out-chip.sky .val { color: var(--sky); }
+        .ac-out-chip.amber .val { color: var(--amber); }
+        .ac-out-chip.emerald .val { color: var(--emerald); }
+        .ac-out-chip.violet .val { color: var(--violet); }
+        .ac-drill-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 18px;
+            border-radius: 14px;
+            background: #f8fbff;
+            border: 1.5px dashed rgba(2, 132, 199, 0.3);
+            font-size: 19px;
+            color: #0f172a;
+        }
+        .ac-drill-bar .mono-eq {
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: var(--sky);
+        }
+        .ac-drill-ans {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #ecfdf5;
+            border: 1.5px solid rgba(5, 150, 105, 0.38);
+            color: #047857;
+            font-family: var(--font-mono);
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        /* Slide 15: Live Session Scorecard + Pulsing Music Glow */
+        .outro-stats-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .outro-stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1.5px solid rgba(15, 55, 110, 0.14);
+            font-family: var(--font-mono);
+            font-size: 19px;
+            font-weight: 800;
+            color: #0f172a;
+            box-shadow: 0 8px 20px rgba(15, 55, 110, 0.08);
+        }
+        .outro-stat-pill strong { color: var(--sky); }
+        .outro-stat-pill.amber strong { color: var(--amber); }
+        .outro-stat-pill.emerald strong { color: var(--emerald); }
+        @keyframes outroMusicAura {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.42), 0 12px 28px rgba(217, 119, 6, 0.25); }
+            50% { box-shadow: 0 0 0 14px rgba(217, 119, 6, 0), 0 16px 34px rgba(236, 72, 153, 0.3); }
+        }
+        .outro-music-btn.is-playing {
+            animation: outroMusicAura 1.35s ease-in-out infinite !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .outro-music-btn.is-playing { animation: none !important; }
+        }
+
+
+        /* === V21: ULTRA-FLAGSHIP INTERACTIVITY & POLISH (GITHUB PAGES) === */
+        /* Fix #musicFloatBtn overlap with .rotate-tip on mobile portrait */
+        @media (max-width: 640px) and (orientation: portrait) {
+            .music-float-pill { top: 74px !important; font-size: 13px !important; padding: 7px 14px !important; }
+        }
+
+        /* Slide 09: roomier glowing AC/DC bulb panel */
+        .rms-bars-col { flex: 0 0 280px !important; }
+        .rms-bars-col > div:first-child { gap: 30px !important; }
+        .rms-bars-col > div:last-child { gap: 30px !important; }
+        .rms-bars-col #rmsBarPeak, .rms-bars-col #rmsBarEff { width: 96px !important; }
+        .rms-bars-col > div:last-child span { width: 96px !important; }
+
+        /* Slide 01: interactive world grid pill */
+        .hero-physics-pill {
+            cursor: pointer;
+            transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .hero-physics-pill:hover {
+            transform: translateY(-2px);
+            border-color: rgba(2, 132, 199, 0.48) !important;
+            box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16) !important;
+        }
+
+        /* Slide 03: Live RMS mini badge next to I0 */
+        .sim-rms-chip {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--emerald);
+            background: rgba(5, 150, 105, 0.10);
+            border: 1px solid rgba(5, 150, 105, 0.30);
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Slide 10: Persistence-of-vision 50 Hz bulb mini lab */
+        .grid-blink-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: #0f172a;
+            border: 1.5px solid rgba(251, 191, 36, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .grid-bulb-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .grid-bulb-orb {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: radial-gradient(circle at 38% 35%, #fef9c3, #fbbf24 55%, #b45309);
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.85), 0 0 32px rgba(251, 191, 36, 0.35);
+            transition: opacity 0.04s linear, box-shadow 0.04s linear;
+        }
+        .grid-bulb-lbl {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2e8f0;
+            line-height: 1.25;
+        }
+        .grid-blink-btn {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 7px 11px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            background: rgba(251, 191, 36, 0.16);
+            color: #fde68a;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+        .grid-blink-btn:hover { background: rgba(251, 191, 36, 0.3); transform: translateY(-1px); }
+
+        /* Deck-Wide Live Whiteboard Drawing Canvas Overlay */
+        #drawCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1150;
+            pointer-events: none;
+            touch-action: none;
+        }
+        #drawCanvas.is-active {
+            pointer-events: auto;
+            cursor: crosshair;
+        }
+        .draw-toolbar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1180;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.90);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.32);
+            color: #f8fafc;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .draw-toolbar.open { display: inline-flex; }
+        .draw-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .draw-swatch.active { transform: scale(1.2); border-color: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,0.45); }
+        .draw-tool-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .draw-tool-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+        /* Deck-Wide Blackout / Discussion Pause Curtain (B key) */
+        .blackout-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: radial-gradient(circle at 50% 42%, rgba(30, 41, 59, 0.96), rgba(2, 6, 23, 0.985));
+            color: #f8fafc;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.28s ease, visibility 0.28s ease;
+            text-align: center;
+            padding: 24px;
+            cursor: pointer;
+        }
+        .blackout-curtain.open { opacity: 1; visibility: visible; pointer-events: auto; }
+        .blackout-title { font-size: clamp(26px, 4vw, 48px); font-weight: 900; letter-spacing: -0.02em; }
+        .blackout-sub { font-family: var(--font-mono); font-size: clamp(13px, 1.8vw, 19px); color: #94a3b8; }
+
     </style>
 </head>
 <body>
@@ -2727,9 +3243,10 @@
                     </div>
 
                     <div class="hero-bottom-row reveal d5">
-                        <div class="hero-physics-pill">
+                        <div class="hero-physics-pill" id="heroGridPill" role="button" tabindex="0" title="Bấm để so sánh lưới điện Việt Nam · Nhật · Mỹ · EU">
                             <span class="pulse-dot"></span>
-                            <span>Lưới điện Việt Nam: <strong>220 V</strong> · <strong>50 Hz</strong> · <strong>100 lần đổi chiều / giây</strong></span>
+                            <span id="heroGridText">Lưới điện Việt Nam: <strong>220 V</strong> · <strong>50 Hz</strong> · <strong>100 lần đổi chiều / giây</strong></span>
+                            <span style="font-size:15px;opacity:0.65;">↻</span>
                         </div>
                         <div class="hero-hint">
                             <span><kbd class="hk amber">→</kbd> tiếp</span>
@@ -2856,6 +3373,7 @@
                                 <div style="display:flex;gap:10px;">
                                     <button type="button" class="pill-btn active" id="btnSimAC">AC · Hình sin</button>
                                     <button type="button" class="pill-btn" id="btnSimDC">DC · 1 chiều</button>
+                                    <button type="button" class="pill-btn" id="btnSimPause" title="Tạm dừng để phân tích sóng và chiều electron">⏸ Dừng hình</button>
                                 </div>
                             </div>
                             <div class="scope-canvas-wrap">
@@ -2869,6 +3387,7 @@
                                     <span>Biên độ I₀:</span>
                                     <input type="range" id="simAmpSlider" min="1" max="5" step="0.5" value="3">
                                     <span id="simAmpVal" style="color:var(--amber);font-weight:800;min-width:68px;">3,0 A</span>
+                                    <span class="sim-rms-chip" id="simRmsVal">I = 2,12 A</span>
                                 </div>
                                 <div class="slider-group">
                                     <span>Tốc độ:</span>
@@ -2896,7 +3415,7 @@
                     <p class="slide-subtitle reveal d2">Bấm vào từng thẻ đại lượng bên dưới để làm nổi bật vị trí của nó trong phương trình và xem mẹo nhớ nhanh!</p>
 
                     <div class="slide-body">
-                        <div class="hero-equation-box reveal d3">
+                        <div class="hero-equation-box has-mini-scope reveal d3">
                             <div class="eq-giant">
                                 <span class="eq-tok tk-i" data-eq="i-i">i</span>
                                 <span class="tk-dim"> = </span>
@@ -2907,6 +3426,13 @@
                                 <span class="eq-tok tk-phi" data-eq="i-phi">φᵢ</span>
                                 <span class="tk-dim">)</span>
                                 <span class="eq-unit-big sky"> (A)</span>
+                            </div>
+                            <div class="eq-mini-scope">
+                                <div class="eq-mini-scope-head">
+                                    <span>SOI TRỰC QUAN</span>
+                                    <span id="eqMiniLabel-i">i(t) hình sin</span>
+                                </div>
+                                <canvas id="eqMiniWave-i" width="360" height="92"></canvas>
                             </div>
                         </div>
 
@@ -2969,7 +3495,7 @@
                     <p class="slide-subtitle reveal d2">Cấu trúc tương tự dòng điện — bấm vào từng thẻ để soi nhanh từng thành phần.</p>
 
                     <div class="slide-body">
-                        <div class="hero-equation-box amber reveal d3">
+                        <div class="hero-equation-box amber has-mini-scope reveal d3">
                             <div class="eq-giant">
                                 <span class="eq-tok tk-i" data-eq="u-u">u</span>
                                 <span class="tk-dim"> = </span>
@@ -2980,6 +3506,13 @@
                                 <span class="eq-tok tk-phi" data-eq="u-phi">φᵤ</span>
                                 <span class="tk-dim">)</span>
                                 <span class="eq-unit-big amber"> (V)</span>
+                            </div>
+                            <div class="eq-mini-scope amber">
+                                <div class="eq-mini-scope-head">
+                                    <span>SOI TRỰC QUAN</span>
+                                    <span id="eqMiniLabel-u">u(t) hình sin</span>
+                                </div>
+                                <canvas id="eqMiniWave-u" width="360" height="92"></canvas>
                             </div>
                         </div>
 
@@ -3146,7 +3679,8 @@
                             <div class="scope-topbar"><span>SO SÁNH TRONG CÙNG 0,04 GIÂY</span><span style="color:var(--sky);">CHỌN TẦN SỐ</span></div>
                             <div style="display:flex;gap:12px;">
                                 <button type="button" class="pill-btn freq-preset" data-f="25">25 Hz (Chậm)</button>
-                                <button type="button" class="pill-btn active freq-preset" data-f="50">50 Hz (Chuẩn VN)</button>
+                                <button type="button" class="pill-btn active freq-preset" data-f="50">50 Hz (VN)</button>
+                                <button type="button" class="pill-btn freq-preset" data-f="60">60 Hz (Mỹ/Nhật)</button>
                                 <button type="button" class="pill-btn freq-preset" data-f="100">100 Hz (Nhanh)</button>
                             </div>
                             <div class="scope-canvas-wrap">
@@ -3274,20 +3808,32 @@
                                 <button type="button" class="pill-btn rms-preset" data-u="120">Mỹ (120 V)</button>
                                 <button type="button" class="pill-btn active-amber rms-preset" data-u="220">Việt Nam (220 V)</button>
                             </div>
-                            <div style="background:#f8fbff;border:1.5px solid rgba(15,55,110,0.12);border-radius:18px;padding:24px 36px 20px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;">
-                                <div style="display:flex;align-items:flex-end;justify-content:center;gap:76px;height:260px;border-bottom:2.5px solid #64748b;padding-bottom:0;">
-                                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;">
-                                        <span class="mono" id="rmsU0Text" style="font-size:26px;font-weight:900;color:var(--amber);">311 V</span>
-                                        <div id="rmsBarPeak" style="width:128px;height:200px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#fbbf24,#d97706);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:28px;font-weight:900;transition:height 0.35s var(--ease-out-expo);">U₀</div>
+                            <div style="background:#f8fbff;border:1.5px solid rgba(15,55,110,0.12);border-radius:18px;padding:18px 22px 16px;flex:1;display:flex;align-items:stretch;">
+                                <div class="rms-visual-grid">
+                                    <div class="rms-bars-col">
+                                        <div style="display:flex;align-items:flex-end;justify-content:center;gap:46px;height:252px;border-bottom:2.5px solid #64748b;padding-bottom:0;">
+                                            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;">
+                                                <span class="mono" id="rmsU0Text" style="font-size:24px;font-weight:900;color:var(--amber);">311 V</span>
+                                                <div id="rmsBarPeak" style="width:112px;height:200px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#fbbf24,#d97706);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:26px;font-weight:900;transition:height 0.35s var(--ease-out-expo);">U₀</div>
+                                            </div>
+                                            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;">
+                                                <span class="mono" id="rmsUText" style="font-size:24px;font-weight:900;color:var(--sky);">220 V</span>
+                                                <div id="rmsBarEff" style="width:112px;height:141px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#38bdf8,#0284c7);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:24px;font-weight:900;transition:height 0.35s var(--ease-out-expo);">U</div>
+                                            </div>
+                                        </div>
+                                        <div style="display:flex;justify-content:center;gap:46px;margin-top:8px;font-size:19px;font-weight:800;">
+                                            <span style="width:112px;text-align:center;color:var(--amber);">Cực đại</span>
+                                            <span style="width:112px;text-align:center;color:var(--sky);">Hiệu dụng</span>
+                                        </div>
                                     </div>
-                                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;">
-                                        <span class="mono" id="rmsUText" style="font-size:26px;font-weight:900;color:var(--sky);">220 V</span>
-                                        <div id="rmsBarEff" style="width:128px;height:141px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#38bdf8,#0284c7);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-size:24px;font-weight:900;transition:height 0.35s var(--ease-out-expo);">U</div>
+                                    <div class="rms-bulb-col">
+                                        <div class="rms-bulb-head">
+                                            <span>SO SÁNH ĐỘ SÁNG &amp; NHIỆT</span>
+                                            <span id="rmsPowerRatio">P = 100%</span>
+                                        </div>
+                                        <canvas id="rmsBulbCanvas" width="380" height="224"></canvas>
+                                        <div class="rms-bulb-cap" id="rmsBulbCap">Cùng công suất Q = U²t / R</div>
                                     </div>
-                                </div>
-                                <div style="display:flex;justify-content:center;gap:76px;margin-top:10px;font-size:22px;font-weight:800;">
-                                    <span style="width:128px;text-align:center;color:var(--amber);">Cực đại (100%)</span>
-                                    <span style="width:128px;text-align:center;color:var(--sky);">Hiệu dụng (70,7%)</span>
                                 </div>
                             </div>
                             <div class="slider-group amber-slider" style="width:100%;">
@@ -3338,8 +3884,15 @@
                             <ul class="bullet-list amber">
                                 <li style="font-size:22px;"><strong>U = 220 V</strong> → cực đại ≈ <strong>311 V</strong>.</li>
                                 <li style="font-size:22px;"><strong>f = 50 Hz</strong> → chu kì <strong>T = 0,02 s</strong>.</li>
-                                <li style="font-size:22px;">Đổi chiều <strong>100 lần/giây</strong> (mắt không thấy nháy nhờ lưu ảnh võng mạc).</li>
+                                <li style="font-size:21px;">Đổi chiều <strong>100 lần/giây</strong> (mắt không thấy nháy nhờ lưu ảnh võng mạc).</li>
                             </ul>
+                            <div class="grid-blink-box">
+                                <div class="grid-bulb-wrap">
+                                    <div class="grid-bulb-orb" id="gridBulbOrb" aria-hidden="true"></div>
+                                    <div class="grid-bulb-lbl" id="gridBulbLbl">Thực tế 50 Hz:<br><span style="color:#fde68a;">Sáng ổn định</span></div>
+                                </div>
+                                <button type="button" class="grid-blink-btn" id="gridBlinkToggleBtn">🐢 Quay chậm 50×</button>
+                            </div>
                         </div>
 
                         <div class="lab-card glow-coral">
@@ -3380,19 +3933,31 @@
                         <div class="quiz-top-bar">
                             <div class="quiz-tabs" id="quizTabs"></div>
                             <div class="quiz-right-meta">
-                                <button type="button" class="timer-pill" id="quizTimerBtn" title="Bấm để bắt đầu / đặt lại đếm ngược 15 giây">⏱ <span id="quizTimerVal">15s</span></button>
+                                <div class="quiz-streak-pill" id="quizStreak" title="Số câu đúng liên tiếp ngay lần chọn đầu">🔥 ×0</div>
+                                <button type="button" class="timer-pill has-ring" id="quizTimerBtn" title="Bấm để bắt đầu / đặt lại đếm ngược 15 giây">
+                                    <svg class="quiz-ring-svg" viewBox="0 0 36 36" aria-hidden="true">
+                                        <circle class="quiz-ring-bg" cx="18" cy="18" r="14"/>
+                                        <circle class="quiz-ring-fg" id="quizRingFg" cx="18" cy="18" r="14"/>
+                                    </svg>
+                                    <span id="quizTimerVal">15s</span>
+                                </button>
                                 <div class="quiz-score-pill" id="quizScore">Điểm: 0 / 5</div>
                             </div>
+                        </div>
+                        <div class="quiz-progress-strip" id="quizProgressStrip" aria-hidden="true">
+                            <div class="quiz-prog-seg"></div><div class="quiz-prog-seg"></div><div class="quiz-prog-seg"></div><div class="quiz-prog-seg"></div><div class="quiz-prog-seg"></div>
                         </div>
                         <div class="quiz-question-card" id="quizQuestion"></div>
                         <div class="quiz-options-grid" id="quizOptions"></div>
                         <div class="quiz-explain" id="quizExplain">
                             <span>Bấm ⏱ để đếm ngược 15 giây, sau đó chọn A, B, C hoặc D!</span>
                             <div style="display:flex;gap:10px;flex-shrink:0;">
+                                <button type="button" class="pill-btn" id="quizResetBtn" title="Chơi lại từ đầu">↺ Chơi lại</button>
                                 <button type="button" class="pill-btn" id="quizRevealBtn">Hiện đáp án</button>
                                 <button type="button" class="pill-btn active" id="quizNextBtn">Câu tiếp theo →</button>
                             </div>
                         </div>
+                        <div class="quiz-champ-banner" id="quizChampBanner">🏆 Xuất sắc! 5 / 5 câu đúng — Cả lớp làm chủ trọn bộ kiến thức Chuyên đề 1!</div>
                     </div>
                     <div class="slide-footer"><span>VẬT LÍ · CHUYÊN ĐỀ 1 · DÒNG XOAY CHIỀU</span><span class="footer-page">11 / 15</span></div>
                 </div>
@@ -3411,27 +3976,73 @@
                     <h2 class="slide-title reveal d2"><span class="hl-amber">3 công thức vàng</span> của dòng điện xoay chiều</h2>
                     <p class="slide-subtitle reveal d2">Chỉ cần nhớ chắc 3 khung này là tự tin giải mọi bài tập cơ bản Chuyên đề 1.</p>
 
-                    <div class="slide-body grid-3 reveal d3" style="align-items:stretch;">
-                        <div class="lab-card glow-sky tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:40px 34px;">
-                            <div>
-                                <div class="mono" style="font-size:21px;color:var(--sky);font-weight:800;margin-bottom:18px;">01 · PHƯƠNG TRÌNH</div>
-                                <div class="mono" style="font-size:35px;font-weight:800;color:#0f172a;line-height:1.55;margin-bottom:22px;">i = I₀·cos(ωt + φᵢ)<br>u = U₀·cos(ωt + φᵤ)</div>
+                    <div class="slide-body reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;">
+                        <div class="grid-3" style="align-items:stretch;">
+                            <div class="lab-card glow-sky tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                                <div>
+                                    <div class="mono" style="font-size:19px;color:var(--sky);font-weight:800;margin-bottom:12px;">01 · PHƯƠNG TRÌNH</div>
+                                    <div class="mono" style="font-size:32px;font-weight:800;color:#0f172a;line-height:1.45;margin-bottom:14px;">i = I₀·cos(ωt + φᵢ)<br>u = U₀·cos(ωt + φᵤ)</div>
+                                </div>
+                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Phân biệt chữ thường (<strong>tức thời</strong>) và chữ hoa số 0 (<strong>cực đại</strong>). Độ lệch pha: <strong>Δφ = φᵤ − φᵢ</strong>.</p>
                             </div>
-                            <p style="font-size:22px;color:var(--text-secondary);line-height:1.5;">Phân biệt chữ thường (<strong>tức thời</strong>) và chữ hoa số 0 (<strong>cực đại</strong>). Độ lệch pha: <strong>Δφ = φᵤ − φᵢ</strong>.</p>
+                            <div class="lab-card glow-amber tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                                <div>
+                                    <div class="mono" style="font-size:19px;color:var(--amber);font-weight:800;margin-bottom:12px;">02 · CHU KÌ &amp; TẦN SỐ</div>
+                                    <div class="mono" style="font-size:34px;font-weight:800;color:var(--amber);line-height:1.42;margin-bottom:14px;">ω = 2πf = 2π / T<br>f = 1 / T</div>
+                                </div>
+                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Lưới điện Việt Nam: <strong>f = 50 Hz</strong>, <strong>T = 0,02 s</strong>, đổi chiều <strong>100 lần/giây</strong>.</p>
+                            </div>
+                            <div class="lab-card glow-emerald tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                                <div>
+                                    <div class="mono" style="font-size:19px;color:var(--emerald);font-weight:800;margin-bottom:12px;">03 · GIÁ TRỊ HIỆU DỤNG</div>
+                                    <div class="mono" style="font-size:38px;font-weight:800;color:var(--emerald);line-height:1.38;margin-bottom:14px;">I = I₀ / √2<br>U = U₀ / √2</div>
+                                </div>
+                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Dụng cụ đo xoay chiều hiển thị <strong>giá trị hiệu dụng</strong>. Nhiệt lượng: <strong>Q = I²·R·t</strong>.</p>
+                            </div>
                         </div>
-                        <div class="lab-card glow-amber tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:40px 34px;">
-                            <div>
-                                <div class="mono" style="font-size:21px;color:var(--amber);font-weight:800;margin-bottom:18px;">02 · CHU KÌ &amp; TẦN SỐ</div>
-                                <div class="mono" style="font-size:38px;font-weight:800;color:var(--amber);line-height:1.5;margin-bottom:22px;">ω = 2πf = 2π / T<br>f = 1 / T</div>
+
+                        <div class="ac-calc-strip">
+                            <div class="ac-calc-top">
+                                <div class="ac-calc-title">⚡ MÁY TÍNH NHANH AC · THỬ SỐ TRỰC TIẾP</div>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    <button type="button" class="pill-btn active calc-preset" data-u0="311" data-i0="4" data-f="50">Việt Nam (220V · 50Hz)</button>
+                                    <button type="button" class="pill-btn calc-preset" data-u0="156" data-i0="2" data-f="60">Nhật (110V · 60Hz)</button>
+                                    <button type="button" class="pill-btn calc-preset" data-u0="311" data-i0="5.66" data-f="50">Mẫu 4√2 A</button>
+                                    <button type="button" class="pill-btn active-amber" id="acDrillNewBtn">🎲 Đề nhanh</button>
+                                </div>
                             </div>
-                            <p style="font-size:22px;color:var(--text-secondary);line-height:1.5;">Lưới điện Việt Nam: <strong style="font-size:25px;">f = 50 Hz</strong>, <strong style="font-size:25px;">T = 0,02 s</strong>, đổi chiều <strong style="font-size:25px;">100 lần/giây</strong>.</p>
-                        </div>
-                        <div class="lab-card glow-emerald tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:40px 34px;">
-                            <div>
-                                <div class="mono" style="font-size:21px;color:var(--emerald);font-weight:800;margin-bottom:18px;">03 · GIÁ TRỊ HIỆU DỤNG</div>
-                                <div class="mono" style="font-size:42px;font-weight:800;color:var(--emerald);line-height:1.45;margin-bottom:22px;">I = I₀ / √2<br>U = U₀ / √2</div>
+                            <div class="ac-calc-grid">
+                                <div class="ac-calc-sliders">
+                                    <div class="ac-calc-row">
+                                        <span>U₀ cực đại</span>
+                                        <input type="range" id="calcU0" min="100" max="440" step="1" value="311">
+                                        <span id="calcU0Lbl" style="text-align:right;color:var(--amber);">311 V</span>
+                                    </div>
+                                    <div class="ac-calc-row">
+                                        <span>I₀ cực đại</span>
+                                        <input type="range" id="calcI0" min="1" max="10" step="0.01" value="4">
+                                        <span id="calcI0Lbl" style="text-align:right;color:var(--sky);">4,0 A</span>
+                                    </div>
+                                    <div class="ac-calc-row">
+                                        <span>Tần số f</span>
+                                        <input type="range" id="calcF" min="25" max="100" step="5" value="50">
+                                        <span id="calcFLbl" style="text-align:right;color:var(--emerald);">50 Hz</span>
+                                    </div>
+                                </div>
+                                <div class="ac-calc-outputs">
+                                    <div class="ac-out-chip amber"><div class="lbl">U HIỆU DỤNG</div><div class="val" id="calcOutU">220 V</div></div>
+                                    <div class="ac-out-chip sky"><div class="lbl">I HIỆU DỤNG</div><div class="val" id="calcOutI">2,83 A</div></div>
+                                    <div class="ac-out-chip emerald"><div class="lbl">ω &amp; CHU KÌ T</div><div class="val" id="calcOutW" style="font-size:21px;">100π · 0,02s</div></div>
+                                    <div class="ac-out-chip violet"><div class="lbl">ĐỔI CHIỀU / s</div><div class="val" id="calcOutFlip">100 lần</div></div>
+                                </div>
                             </div>
-                            <p style="font-size:22px;color:var(--text-secondary);line-height:1.5;">Dụng cụ đo xoay chiều hiển thị <strong>giá trị hiệu dụng</strong>. Nhiệt lượng: <strong>Q = I²·R·t</strong>.</p>
+                            <div class="ac-drill-bar">
+                                <span id="acDrillQ"><span class="mono-eq">Đề nhanh:</span> i = 6√2·cos(100πt) (A) → Cường độ hiệu dụng I = ?</span>
+                                <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+                                    <span class="ac-drill-ans" id="acDrillAns" style="display:none;">I = 6 A</span>
+                                    <button type="button" class="pill-btn" id="acDrillRevealBtn" style="padding:7px 14px;font-size:15px;">Hiện đáp án</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="slide-footer"><span>TỔNG KẾT · CHUYÊN ĐỀ 1</span><span class="footer-page">12 / 15</span></div>
@@ -3567,8 +4178,13 @@
                         <h2 class="reveal d2" style="font-size:96px;font-weight:900;line-height:1.1;color:#0f172a;margin:0;">
                             Cảm ơn cô/thầy và các bạn<br><span class="hero-accent-underline">đã chú ý lắng nghe!</span>
                         </h2>
-                        <p class="reveal d3" style="font-size:30px;color:var(--text-secondary);margin-top:8px;">Mời cô/thầy và cả lớp đặt câu hỏi giao lưu cùng tổ chúng em ✨</p>
-                        <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px;">
+                        <p class="reveal d3" style="font-size:30px;color:var(--text-secondary);margin-top:4px;">Mời cô/thầy và cả lớp đặt câu hỏi giao lưu cùng tổ chúng em ✨</p>
+                        <div class="outro-stats-row reveal d4" id="outroStats">
+                            <span class="outro-stat-pill">⚡ Đã xem: <strong>15 / 15 slide</strong></span>
+                            <span class="outro-stat-pill amber">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
+                            <span class="outro-stat-pill emerald">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
+                        </div>
+                        <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px;">
                             <button type="button" class="pill-btn active" data-goto="0" style="padding:16px 28px;font-size:21px;border-radius:999px;">↺ Về trang bìa</button>
                             <button type="button" class="pill-btn active-emerald" id="outroCheerBtn" style="padding:16px 28px;font-size:21px;border-radius:999px;">🎉 Pháo hoa tri ân!</button>
                             <button type="button" class="pill-btn outro-music-btn" id="outroMusicBtn" style="padding:16px 28px;font-size:21px;border-radius:999px;">
@@ -3591,6 +4207,7 @@
         <button type="button" class="ctrl-btn" id="nextBtn" title="Slide sau (→ / Space)">Sau →</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="soundBtn" title="Bật/tắt âm thanh hiệu ứng (M)">🔇</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="laserBtn" title="Bật/tắt bút laser chỉ điểm (L)">◎</button>
+        <button type="button" class="ctrl-btn ctrl-hide-sm" id="drawBtn" title="Bút vẽ ghi chú lên slide (D)">✎</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="spinnerBtn" title="Quay số gọi bạn ngẫu nhiên (R)">🎲</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="confettiBtn" title="Bắn pháo giấy cổ vũ (C)">✨</button>
         <button type="button" class="ctrl-btn" id="overviewBtn" title="Mục lục slide (G)">▦</button>
@@ -3635,7 +4252,9 @@
                 <div><kbd>L</kbd></div><span>Bật/tắt bút Laser vệt sáng sao chổi</span>
                 <div><kbd>R</kbd></div><span>Quay số gọi ngẫu nhiên bạn trả lời</span>
                 <div><kbd>C</kbd></div><span>Bắn 3 cụm pháo giấy cổ vũ</span>
-                <div><kbd>G</kbd></div><span>Mục lục xem nhanh 15 slide</span>
+                <div><kbd>D</kbd></div><span>Bật/tắt bút vẽ ghi chú trực tiếp lên slide</span>
+                <div><kbd>B</kbd></div><span>Màn hình tạm nghỉ / thảo luận lớp</span>
+                <div><kbd>G</kbd></div><span>Mục lục 15 slide &amp; sao chép link chia sẻ</span>
                 <div><kbd>M</kbd></div><span>Bật/tắt âm thanh phụ (chuyển slide, đếm giờ)</span>
                 <div><kbd>E</kbd></div><span>Chỉnh sửa chữ trực tiếp trên slide</span>
                 <div><kbd>F</kbd></div><span>Toàn màn hình trình duyệt</span>
@@ -3702,12 +4321,32 @@
     <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="Mục lục slide">
         <div class="overview-header">
             <div class="overview-title">Mục lục nhanh · 15 slide (Bấm Esc để đóng)</div>
-            <div style="display:flex;gap:10px;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn" id="copyShareLinkBtn" title="Sao chép đường dẫn bài thuyết trình để gửi bạn bè">🔗 Sao chép link</button>
                 <button type="button" class="pill-btn" id="resetDeckBtn" title="Xoá hết phiếu bình chọn, điểm trắc nghiệm và về Slide 01">↺ Đặt lại toàn bộ bài</button>
                 <button type="button" class="pill-btn" id="closeOverviewBtn">✕ Đóng</button>
             </div>
         </div>
         <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- V21 Live Annotation Whiteboard Overlay (D key) -->
+    <canvas id="drawCanvas"></canvas>
+    <div class="draw-toolbar" id="drawToolbar" role="toolbar" aria-label="Thanh bút vẽ ghi chú">
+        <span>✎ Vẽ:</span>
+        <button type="button" class="draw-swatch active" data-color="#f59e0b" style="background:#f59e0b;" title="Vàng hổ phách"></button>
+        <button type="button" class="draw-swatch" data-color="#0284c7" style="background:#0284c7;" title="Xanh lam"></button>
+        <button type="button" class="draw-swatch" data-color="#e11d48" style="background:#e11d48;" title="Đỏ san hô"></button>
+        <button type="button" class="draw-tool-btn" id="drawUndoBtn">↶ Hoàn tác</button>
+        <button type="button" class="draw-tool-btn" id="drawClearBtn">⌫ Xóa</button>
+        <button type="button" class="draw-tool-btn" id="drawCloseBtn">✕ Thoát</button>
+    </div>
+
+    <!-- V21 Blackout / Discussion Pause Curtain (B key) -->
+    <div class="blackout-curtain" id="blackoutCurtain" role="dialog" aria-modal="true" aria-label="Tạm nghỉ thảo luận lớp">
+        <div style="font-size:52px;">⚡</div>
+        <div class="blackout-title">Tạm nghỉ · Thảo luận lớp</div>
+        <div class="blackout-sub">Bấm phím <strong>B</strong>, <strong>Esc</strong> hoặc chạm vào màn hình để tiếp tục bài thuyết trình</div>
     </div>
 
     <!-- Random Student Seat Spinner Modal -->
@@ -3818,7 +4457,24 @@
                 this.setupStageScale();
                 this.setupNavigation();
                 this.buildOverview();
-                this.showSlide(0);
+                let startIdx = 0;
+                try {
+                    const hm = (window.location.hash || '').match(/slide=(\d+)/);
+                    if (hm) {
+                        const t = parseInt(hm[1], 10) - 1;
+                        if (t >= 0 && t < this.total) startIdx = t;
+                    }
+                } catch (_) {}
+                this.showSlide(startIdx);
+                window.addEventListener('hashchange', () => {
+                    try {
+                        const hm = (window.location.hash || '').match(/slide=(\d+)/);
+                        if (hm) {
+                            const t = parseInt(hm[1], 10) - 1;
+                            if (t >= 0 && t < this.total && t !== this.current) this.showSlide(t);
+                        }
+                    } catch (_) {}
+                });
             }
 
             setupStageScale() {
@@ -3973,6 +4629,14 @@
                 if (next !== prev) sfx.play('whoosh');
                 this.counter.textContent = `${String(next + 1).padStart(2, '0')} / ${String(this.total).padStart(2, '0')}`;
                 this.progressFill.style.width = `${((next + 1) / this.total) * 100}%`;
+                try {
+                    if (window.location && window.location.protocol !== 'file:') {
+                        history.replaceState(null, '', '#slide=' + (next + 1));
+                    }
+                } catch (_) {}
+                if (typeof window.__syncOutroStats === 'function' && next === this.total - 1) {
+                    window.__syncOutroStats();
+                }
                 if (next === this.total - 1) {
                     setTimeout(() => {
                         burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.35, 50);
@@ -4151,8 +4815,10 @@
         document.getElementById('voteACBtn').addEventListener('click', () => { votesAC++; updatePoll(); });
         document.getElementById('voteResetBtn').addEventListener('click', () => { votesDC = 0; votesAC = 0; updatePoll(); });
         document.getElementById('revealConclusionBtn').addEventListener('click', () => {
-            document.getElementById('acConclusionText').innerHTML = '<strong style="color:var(--emerald);">Đáp án chuẩn — CHỌN AC!</strong> Nhờ máy biến áp dễ tăng/hạ áp, điện xoay chiều truyền xa rất ít hao phí và kinh tế hơn DC.';
-            burstConfetti(undefined, window.innerHeight * 0.72, 42);
+            const strip = document.querySelector('.why-ac-strip');
+            if (strip) strip.classList.add('winner-lit');
+            document.getElementById('acConclusionText').innerHTML = '<strong style="color:var(--emerald);">🏆 Đáp án chuẩn — CHỌN AC!</strong> Nhờ máy biến áp dễ tăng/hạ áp, điện xoay chiều truyền xa rất ít hao phí và kinh tế hơn DC.';
+            burstConfetti(undefined, window.innerHeight * 0.72, 48);
         });
 
         /* ==========================================================
@@ -4677,6 +5343,8 @@
         document.getElementById('simAmpSlider').addEventListener('input', e => {
             acdc.amp = parseFloat(e.target.value);
             document.getElementById('simAmpVal').textContent = `${acdc.amp.toFixed(1).replace('.', ',')} A`;
+            const rv = document.getElementById('simRmsVal');
+            if (rv) rv.textContent = `I = ${(acdc.amp * Math.SQRT1_2).toFixed(2).replace('.', ',')} A`;
         });
         document.getElementById('simFreqSlider').addEventListener('input', e => {
             acdc.speed = parseFloat(e.target.value);
@@ -4831,7 +5499,7 @@
             if (!reducedMotion) simT += dt;
             try {
                 if (deck.current === 0) drawHeroShowpiece(simT, reducedMotion ? 0 : dt);
-                if (deck.current === 2) { drawACDCSim(simT, reducedMotion ? 0 : dt); drawGenRotorMini(simT); }
+                if (deck.current === 2) { const p = window.__simPaused === true; drawACDCSim(p ? (window.__simFrozenT || simT) : simT, (reducedMotion || p) ? 0 : dt); drawGenRotorMini(p ? (window.__simFrozenT || simT) : simT); }
                 if (deck.current === 6) drawFreqWave(simT);
                 if (deck.current === 7) drawPhaseLab(simT);
                 if (deck.current === 14) drawOutroFinale(simT, reducedMotion ? 0 : dt);
@@ -4851,6 +5519,7 @@
             const sync = () => {
                 cards.forEach((c, i) => { c.classList.toggle('is-revealed', i < n); c.classList.toggle('is-hidden', i >= n); });
                 st.textContent = `Đã mở ${n} / ${cards.length} ${unit}`;
+                if (cid === 'ex1Steps') window.__ex1Step = n;
             };
             document.getElementById(nid).addEventListener('click', (e) => {
                 if (n < cards.length) {
@@ -5298,22 +5967,34 @@
             idx: 0,
             wrong: quizData.map(() => []),
             solved: new Array(quizData.length).fill(false),
-            revealed: new Array(quizData.length).fill(false)
+            revealed: new Array(quizData.length).fill(false),
+            streak: 0,
+            champShown: false
         };
+        const QUIZ_RING_LEN = 2 * Math.PI * 14;
         let timerSec = 15, timerId = null;
         const timerBtn = document.getElementById('quizTimerBtn');
         const timerVal = document.getElementById('quizTimerVal');
+        const ringFg = document.getElementById('quizRingFg');
 
+        function syncTimerRing() {
+            if (!ringFg) return;
+            const frac = Math.max(0, Math.min(1, timerSec / 15));
+            ringFg.style.strokeDashoffset = String(QUIZ_RING_LEN * (1 - frac));
+            ringFg.style.stroke = timerSec <= 5 ? '#e11d48' : (timerSec <= 9 ? '#d97706' : '#059669');
+        }
         function resetTimer() {
             clearInterval(timerId); timerId = null; timerSec = 15;
             timerVal.textContent = '15s'; timerBtn.classList.remove('urgent');
+            syncTimerRing();
         }
         timerBtn.addEventListener('click', () => {
             if (timerId) { resetTimer(); return; }
-            timerSec = 15; timerVal.textContent = '15s';
+            timerSec = 15; timerVal.textContent = '15s'; syncTimerRing();
             timerId = setInterval(() => {
                 timerSec--; timerVal.textContent = timerSec > 0 ? `${timerSec}s` : 'Hết giờ!';
                 timerBtn.classList.toggle('urgent', timerSec <= 5);
+                syncTimerRing();
                 if (timerSec <= 3 && timerSec > 0) sfx.play('beep');
                 if (timerSec <= 0) { clearInterval(timerId); timerId = null; sfx.play('wrong'); }
             }, 1000);
@@ -5340,6 +6021,29 @@
             });
             const score = qState.solved.filter(Boolean).length;
             document.getElementById('quizScore').textContent = `Điểm: ${score} / ${quizData.length}`;
+            const streakEl = document.getElementById('quizStreak');
+            if (streakEl) {
+                streakEl.textContent = `🔥 ×${qState.streak}`;
+                streakEl.classList.toggle('is-hot', qState.streak >= 2);
+                if (qState.streak >= 2) {
+                    streakEl.classList.remove('pop-pulse'); void streakEl.offsetWidth; streakEl.classList.add('pop-pulse');
+                }
+            }
+            const segs = document.querySelectorAll('#quizProgressStrip .quiz-prog-seg');
+            segs.forEach((sg, i) => {
+                sg.classList.toggle('is-ok', !!qState.solved[i]);
+                sg.classList.toggle('is-bad', !qState.solved[i] && !!qState.revealed[i]);
+                sg.classList.toggle('is-current', i === idx && !qState.solved[i] && !qState.revealed[i]);
+            });
+            const champ = document.getElementById('quizChampBanner');
+            if (champ) {
+                const allOk = score === quizData.length;
+                champ.classList.toggle('show', allOk);
+                if (allOk && !qState.champShown) {
+                    qState.champShown = true;
+                    setTimeout(() => { burstConfetti(window.innerWidth * 0.25, window.innerHeight * 0.32, 70); burstConfetti(window.innerWidth * 0.75, window.innerHeight * 0.32, 70); }, 280);
+                }
+            }
             document.getElementById('quizQuestion').textContent = `Câu ${idx + 1}: ${item.q}`;
 
             const optBox = document.getElementById('quizOptions'); optBox.innerHTML = '';
@@ -5361,12 +6065,15 @@
                     if (i === item.ans) {
                         resetTimer();
                         qState.solved[idx] = true;
+                        if (wrongs.length === 0) qState.streak++;
+                        else qState.streak = 0;
                         wrongMemeSfx.stop();
                         if (typeof triggerWinDrama === 'function') triggerWinDrama(e.clientX, e.clientY);
-                        burstConfetti(e.clientX, e.clientY, 75);
+                        burstConfetti(e.clientX, e.clientY, qState.solved.every(Boolean) ? 140 : 75);
                         siuuuSfx.play();
                     } else {
                         qState.wrong[idx].push(i);
+                        qState.streak = 0;
                         siuuuSfx.stop();
                         wrongMemeSfx.play();
                     }
@@ -5396,8 +6103,22 @@
         document.getElementById('quizRevealBtn').addEventListener('click', () => {
             resetTimer();
             qState.revealed[qState.idx] = true;
+            qState.streak = 0;
             renderQuiz();
         });
+        const qResetBtn = document.getElementById('quizResetBtn');
+        if (qResetBtn) {
+            qResetBtn.addEventListener('click', () => {
+                resetTimer();
+                qState.idx = 0;
+                qState.wrong = quizData.map(() => []);
+                qState.solved.fill(false);
+                qState.revealed.fill(false);
+                qState.streak = 0;
+                qState.champShown = false;
+                renderQuiz();
+            });
+        }
         document.getElementById('quizNextBtn').addEventListener('click', () => {
             resetTimer();
             if (qState.idx < quizData.length - 1) qState.idx++;
@@ -5836,7 +6557,39 @@
                     const ix = cx + Math.cos(angI) * rI, iy = cy - Math.sin(angI) * rI;
                     const ux = cx + Math.cos(angU) * rU, uy = cy - Math.sin(angU) * rU;
 
-                    // Right-angle square marker between i and u
+                    const step = window.__ex1Step || 0;
+                    // Step 2: Highlight U0 = U*sqrt(2) amber dashed envelope circle
+                    if (step >= 2) {
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(217, 119, 6, ' + (0.48 + 0.25 * Math.sin(t * 4)) + ')';
+                        ctx.lineWidth = 2.6;
+                        ctx.setLineDash([5, 4]);
+                        ctx.beginPath(); ctx.arc(cx, cy, rU, 0, Math.PI * 2); ctx.stroke();
+                        ctx.restore();
+                    }
+                    // Step 3: Highlight sweeping angular displacement marker (omega*t)
+                    if (step >= 3) {
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(5, 150, 105, 0.78)';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath(); ctx.arc(cx, cy, 24, 0, -angI, angI < 0); ctx.stroke();
+                        ctx.fillStyle = '#047857';
+                        ctx.font = 'bold 11px JetBrains Mono, monospace';
+                        ctx.fillText('ωt', cx + 26, cy - 6);
+                        ctx.restore();
+                    }
+                    // Right-angle square marker & Step 1 +pi/2 leading arc
+                    if (step >= 1) {
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(124, 58, 237, 0.85)';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath(); ctx.arc(cx, cy, 32, -angI, -angU, true); ctx.stroke();
+                        ctx.fillStyle = '#6d28d9';
+                        ctx.font = 'bold 11px JetBrains Mono, monospace';
+                        const ma = (angI + angU) / 2;
+                        ctx.fillText('+π/2', cx + Math.cos(ma) * 44 - 14, cy - Math.sin(ma) * 44 + 4);
+                        ctx.restore();
+                    }
                     const s = 12;
                     const p1x = cx + Math.cos(angI) * s, p1y = cy - Math.sin(angI) * s;
                     const p2x = p1x + Math.cos(angU) * s, p2y = p1y - Math.sin(angU) * s;
@@ -5881,6 +6634,9 @@
                 // Reset poll
                 votesDC = 0; votesAC = 0;
                 if (typeof updatePoll === 'function') updatePoll();
+                // Reset Slide 02 winner highlight
+                const wStrip = document.querySelector('.why-ac-strip');
+                if (wStrip) wStrip.classList.remove('winner-lit');
                 // Reset T/F safety flip cards
                 document.querySelectorAll('.tf-card.revealed').forEach(c => c.classList.remove('revealed'));
                 // Reset Slide 11 Minigame
@@ -5890,6 +6646,8 @@
                     qState.wrong = quizData.map(() => []);
                     qState.solved.fill(false);
                     qState.revealed.fill(false);
+                    qState.streak = 0;
+                    qState.champShown = false;
                     if (typeof renderQuiz === 'function') renderQuiz();
                 }
                 // Reset Slide 13 step reveals
@@ -5934,6 +6692,500 @@
                     }
                 });
             }
+        })();
+
+
+        /* ==========================================================
+           V20: LIVE EQUATION SCOPES, DUAL BULB JOULE SIM,
+                AC QUICK CALCULATOR, SHARE LINK & HASH DEEP-LINK
+           ========================================================== */
+        (function initV20() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // --- A. Slide 04 & Slide 05 Live Equation-Linked Mini Oscilloscopes ---
+            const eqMode = { i: 'all', u: 'all' };
+            const eqLabels = {
+                'i-i': 'i (tức thời)', 'i-I0': '±I₀ (biên độ)', 'i-w': 'ω (tần số góc)', 'i-t': 't (thời gian)', 'i-phi': 'φᵢ (pha ban đầu)',
+                'u-u': 'u (tức thời)', 'u-U0': '±U₀ (biên độ)', 'u-w': 'ω (tần số góc)', 'u-t': 't (thời gian)', 'u-phi': 'φᵤ (pha ban đầu)'
+            };
+            document.querySelectorAll('.anatomy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.target || '';
+                    const g = target.charAt(0);
+                    if (g === 'i' || g === 'u') {
+                        eqMode[g] = target.slice(2);
+                        const lbl = document.getElementById('eqMiniLabel-' + g);
+                        if (lbl) lbl.textContent = eqLabels[target] || (g + '(t) hình sin');
+                    }
+                });
+            });
+
+            function drawEqMini(group, now) {
+                const c = document.getElementById('eqMiniWave-' + group);
+                if (!c) return;
+                const ctx = c.getContext('2d');
+                const w = c.width, h = c.height, mid = h / 2;
+                const isU = group === 'u';
+                const accent = isU ? '#d97706' : '#0284c7';
+                const mode = eqMode[group];
+                const t = reduced ? 0.6 : now * 0.0022;
+
+                ctx.clearRect(0, 0, w, h);
+                // Grid lines
+                ctx.strokeStyle = 'rgba(15,55,110,0.08)';
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(28, 6); ctx.lineTo(28, h - 6); ctx.stroke();
+
+                const amp = (mode === 'I0' || mode === 'U0') ? (26 + 9 * Math.sin(t * 2.1)) : 30;
+                const freq = mode === 'w' ? (2.1 + 1.15 * Math.sin(t * 1.4)) : 2.2;
+                const phi = mode === 'phi' ? (Math.sin(t * 1.5) * 1.4) : (isU ? 0.0 : -0.4);
+                const drift = (mode === 'i' || mode === 'u') ? t * 1.4 : 0;
+
+                // Amplitude envelope lines
+                if (mode === 'I0' || mode === 'U0') {
+                    ctx.save();
+                    ctx.strokeStyle = accent;
+                    ctx.setLineDash([5, 4]);
+                    ctx.lineWidth = 1.6;
+                    ctx.beginPath(); ctx.moveTo(28, mid - amp); ctx.lineTo(w - 8, mid - amp); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(28, mid + amp); ctx.lineTo(w - 8, mid + amp); ctx.stroke();
+                    ctx.restore();
+                }
+
+                // Sine/Cosine curve
+                ctx.strokeStyle = accent;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let px = 28; px <= w - 8; px += 2) {
+                    const u = (px - 28) / (w - 36);
+                    const y = mid - Math.cos(u * Math.PI * 2 * freq + phi - drift) * amp;
+                    if (px === 28) ctx.moveTo(px, y); else ctx.lineTo(px, y);
+                }
+                ctx.stroke();
+
+                // Highlight specific token visual
+                if (mode === 'i' || mode === 'u' || mode === 'all') {
+                    const xDot = 28 + 0.36 * (w - 36);
+                    const yDot = mid - Math.cos(0.36 * Math.PI * 2 * freq + phi - drift) * amp;
+                    ctx.fillStyle = '#e11d48';
+                    ctx.beginPath(); ctx.arc(xDot, yDot, 5.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(225,29,72,0.45)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.moveTo(xDot, mid); ctx.lineTo(xDot, yDot); ctx.stroke();
+                } else if (mode === 't') {
+                    const tx = 28 + ((t * 0.16) % 1) * (w - 36);
+                    const ty = mid - Math.cos(((tx - 28) / (w - 36)) * Math.PI * 2 * freq + phi) * amp;
+                    ctx.strokeStyle = '#334155';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(tx, 6); ctx.lineTo(tx, h - 6); ctx.stroke();
+                    ctx.fillStyle = '#0f172a';
+                    ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, Math.PI * 2); ctx.fill();
+                } else if (mode === 'phi') {
+                    const y0 = mid - Math.cos(phi) * amp;
+                    ctx.fillStyle = '#7c3aed';
+                    ctx.beginPath(); ctx.arc(28, y0, 6.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.strokeStyle = 'rgba(124,58,237,0.45)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(28, y0, 12, 0, Math.PI * 2); ctx.stroke();
+                } else if (mode === 'I0' || mode === 'U0') {
+                    ctx.fillStyle = accent;
+                    ctx.font = 'bold 11px JetBrains Mono, monospace';
+                    ctx.fillText('+' + (isU ? 'U₀' : 'I₀'), 6, mid - amp + 4);
+                    ctx.fillText('-' + (isU ? 'U₀' : 'I₀'), 6, mid + amp + 4);
+                }
+            }
+
+            // --- B. Slide 09 Live Dual Bulb Joule Equivalence Visualizer ---
+            const rmsSliderEl = document.getElementById('rmsSlider');
+            function drawBulbUnit(ctx, cx, cy, glowLevel, isAC, now, uVal) {
+                const rad = 34;
+                // Thermal heat rays radiating softly
+                const rayAlpha = 0.08 + glowLevel * 0.42;
+                const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, rad * (1.55 + glowLevel * 0.95));
+                grad.addColorStop(0, 'rgba(254, 240, 138, ' + (0.28 + glowLevel * 0.68) + ')');
+                grad.addColorStop(0.45, 'rgba(251, 191, 36, ' + (glowLevel * 0.45) + ')');
+                grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath(); ctx.arc(cx, cy, rad * (1.55 + glowLevel * 0.95), 0, Math.PI * 2); ctx.fill();
+
+                // Glass bulb
+                ctx.fillStyle = 'rgba(254, 249, 195, ' + (0.12 + glowLevel * 0.62) + ')';
+                ctx.strokeStyle = glowLevel > 0.2 ? 'rgba(253, 224, 71, 0.85)' : 'rgba(148, 163, 184, 0.55)';
+                ctx.lineWidth = 2.4;
+                ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+                // Filament (AC gently pulses to show sinusoidal energy, DC stays steady)
+                const pulse = isAC && !reduced ? (0.82 + 0.18 * Math.abs(Math.sin(now * 0.008))) : 1.0;
+                ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.35 + glowLevel * 0.65 * pulse) + ')';
+                ctx.lineWidth = 2.2 + glowLevel * 1.4;
+                ctx.beginPath();
+                ctx.moveTo(cx - 10, cy + 28);
+                ctx.lineTo(cx - 10, cy + 2);
+                ctx.lineTo(cx - 4, cy - 8);
+                ctx.lineTo(cx, cy - 2);
+                ctx.lineTo(cx + 4, cy - 8);
+                ctx.lineTo(cx + 10, cy + 2);
+                ctx.lineTo(cx + 10, cy + 28);
+                ctx.stroke();
+
+                // Socket base
+                ctx.fillStyle = '#64748b';
+                ctx.fillRect(cx - 14, cy + 30, 28, 14);
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(cx - 12, cy + 44, 24, 8);
+
+                // Label underneath
+                ctx.fillStyle = isAC ? '#fbbf24' : '#38bdf8';
+                ctx.font = 'bold 14px JetBrains Mono, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(isAC ? 'AC ~' : 'DC =', cx, cy + 72);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.font = 'bold 12px JetBrains Mono, monospace';
+                const u0 = Math.round(uVal * Math.SQRT2);
+                ctx.fillText(isAC ? ('đỉnh ' + u0 + ' V') : ('U = ' + Math.round(uVal) + ' V'), cx, cy + 90);
+            }
+
+            function drawRmsBulbs(now) {
+                const c = document.getElementById('rmsBulbCanvas');
+                if (!c || !rmsSliderEl) return;
+                const ctx = c.getContext('2d');
+                const w = c.width, h = c.height;
+                const uVal = parseFloat(rmsSliderEl.value) || 220;
+                const glow = Math.min(1, Math.max(0.06, Math.pow(uVal / 260, 1.65)));
+                const pRatio = Math.round(Math.pow(uVal / 220, 2) * 100);
+                const prEl = document.getElementById('rmsPowerRatio');
+                if (prEl) prEl.textContent = 'P = ' + pRatio + '%';
+                const capEl = document.getElementById('rmsBulbCap');
+                if (capEl) capEl.textContent = 'Cùng độ sáng & nhiệt Q = I²Rt (U = ' + Math.round(uVal) + ' V)';
+
+                ctx.clearRect(0, 0, w, h);
+                drawBulbUnit(ctx, 95, 86, glow, true, now, uVal);
+                drawBulbUnit(ctx, w - 95, 86, glow, false, now, uVal);
+
+                // Center equivalence badge
+                ctx.fillStyle = '#fde68a';
+                ctx.font = '900 32px JetBrains Mono, monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText('≈', w / 2, 96);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = 'bold 11px JetBrains Mono, monospace';
+                ctx.fillText('Q như nhau', w / 2, 118);
+
+                // Small bottom thermal bar
+                const bx = 46, bw = w - 92, by = h - 22;
+                ctx.fillStyle = 'rgba(255,255,255,0.12)';
+                ctx.fillRect(bx, by, bw, 8);
+                const hg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+                hg.addColorStop(0, '#38bdf8');
+                hg.addColorStop(0.5, '#fbbf24');
+                hg.addColorStop(1, '#f43f5e');
+                ctx.fillStyle = hg;
+                ctx.fillRect(bx, by, bw * Math.min(1, pRatio / 140), 8);
+            }
+
+            // Shared lightweight RAF loop only drawing visible slides
+            function v20Loop(now) {
+                if (typeof deck !== 'undefined' && deck) {
+                    if (deck.current === 3) drawEqMini('i', now);
+                    else if (deck.current === 4) drawEqMini('u', now);
+                    else if (deck.current === 8) drawRmsBulbs(now);
+                }
+                requestAnimationFrame(v20Loop);
+            }
+            requestAnimationFrame(v20Loop);
+
+            // --- C. Slide 12 Interactive AC Quick Calculator & Random Drill ---
+            const cU0 = document.getElementById('calcU0');
+            const cI0 = document.getElementById('calcI0');
+            const cF = document.getElementById('calcF');
+            function vnNum(x, digits) {
+                return Number(x).toFixed(digits).replace('.', ',');
+            }
+            function updateAcCalc() {
+                if (!cU0 || !cI0 || !cF) return;
+                const u0 = parseFloat(cU0.value);
+                const i0 = parseFloat(cI0.value);
+                const f = parseInt(cF.value, 10);
+                const u = u0 * Math.SQRT1_2;
+                const i = i0 * Math.SQRT1_2;
+                const T = 1 / f;
+                document.getElementById('calcU0Lbl').textContent = Math.round(u0) + ' V';
+                document.getElementById('calcI0Lbl').textContent = vnNum(i0, 2) + ' A';
+                document.getElementById('calcFLbl').textContent = f + ' Hz';
+                document.getElementById('calcOutU').textContent = Math.round(u) + ' V';
+                document.getElementById('calcOutI').textContent = vnNum(i, 2) + ' A';
+                const piMult = 2 * f;
+                document.getElementById('calcOutW').textContent = piMult + 'π · ' + vnNum(T, 3) + 's';
+                document.getElementById('calcOutFlip').textContent = (2 * f) + ' lần';
+            }
+            if (cU0 && cI0 && cF) {
+                [cU0, cI0, cF].forEach(el => el.addEventListener('input', updateAcCalc));
+                document.querySelectorAll('.calc-preset').forEach(b => {
+                    b.addEventListener('click', () => {
+                        cU0.value = b.dataset.u0;
+                        cI0.value = b.dataset.i0;
+                        cF.value = b.dataset.f;
+                        document.querySelectorAll('.calc-preset').forEach(x => x.classList.toggle('active', x === b));
+                        updateAcCalc();
+                        if (typeof sfx !== 'undefined') sfx.play('beep');
+                    });
+                });
+                updateAcCalc();
+            }
+
+            const drills = [
+                { q: 'i = 6√2·cos(100πt) (A) → Cường độ hiệu dụng I = ?', a: 'I = 6 A' },
+                { q: 'u = 110√2·cos(120πt) (V) → Tần số f & chu kì T = ?', a: 'f = 60 Hz; T = 1/60 s' },
+                { q: 'Lưới điện f = 50 Hz đổi chiều bao nhiêu lần trong 2 giây?', a: '200 lần (2 × 50 × 2)' },
+                { q: 'i = 4·cos(100πt − π/4) (A) → Pha ban đầu φᵢ = ?', a: 'φᵢ = −π/4 rad' },
+                { q: 'Điện áp hiệu dụng U = 100 V → Cực đại U₀ = ?', a: 'U₀ = 100√2 ≈ 141 V' },
+                { q: 'i = 2·cos(100πt), u = 220·cos(100πt + π/3) → u sớm hay trễ?', a: 'u sớm pha π/3 rad' }
+            ];
+            let drillIdx = 0;
+            const dq = document.getElementById('acDrillQ');
+            const da = document.getElementById('acDrillAns');
+            const drb = document.getElementById('acDrillRevealBtn');
+            const dnb = document.getElementById('acDrillNewBtn');
+            function showDrill() {
+                if (!dq || !da || !drb) return;
+                dq.innerHTML = '<span class="mono-eq">Đề nhanh:</span> ' + drills[drillIdx].q;
+                da.textContent = drills[drillIdx].a;
+                da.style.display = 'none';
+                drb.textContent = 'Hiện đáp án';
+            }
+            if (drb && da) {
+                drb.addEventListener('click', () => {
+                    const show = da.style.display === 'none';
+                    da.style.display = show ? 'inline-block' : 'none';
+                    drb.textContent = show ? 'Ẩn đáp án' : 'Hiện đáp án';
+                    if (show && typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+            if (dnb) {
+                dnb.addEventListener('click', () => {
+                    drillIdx = (drillIdx + 1) % drills.length;
+                    showDrill();
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+            showDrill();
+
+            // --- D. Slide 15 Live Session Scorecard Sync ---
+            window.__syncOutroStats = function() {
+                const qEl = document.getElementById('outroStatQuiz');
+                const fEl = document.getElementById('outroStatFinal');
+                if (qEl && typeof qState !== 'undefined') {
+                    qEl.textContent = qState.solved.filter(Boolean).length + ' / ' + quizData.length;
+                }
+                if (fEl && typeof fqState !== 'undefined') {
+                    fEl.textContent = fqState.solved.filter(Boolean).length + ' / ' + finalQuizData.length;
+                }
+            };
+
+            // --- E. Overview Share Link Button ---
+            const shareBtn = document.getElementById('copyShareLinkBtn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', () => {
+                    const url = (window.location && /^https?:/.test(window.location.protocol))
+                        ? (window.location.origin + window.location.pathname)
+                        : 'https://buinhatcuong.github.io/li-chuyen-de-1/';
+                    const done = () => {
+                        const prev = shareBtn.textContent;
+                        shareBtn.textContent = '✓ Đã chép link!';
+                        setTimeout(() => { shareBtn.textContent = prev; }, 1600);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(done).catch(() => { prompt('Sao chép đường dẫn:', url); });
+                    } else {
+                        prompt('Sao chép đường dẫn:', url);
+                    }
+                });
+            }
+
+            // --- F. URL Hash Deep-Linking handled in SlidePresentation constructor (V21) ---
+        })();
+
+
+        /* ==========================================================
+           V21: GLOBAL GRID PILL, SIM PAUSE, 50Hz BLINK LAB,
+                WHITEBOARD DRAW PEN (D), BLACKOUT CURTAIN (B)
+           ========================================================== */
+        (function initV21() {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // --- 1. Slide 01 Interactive Global Grid Pill ---
+            const grids = [
+                'Lưới điện Việt Nam: <strong>220 V</strong> · <strong>50 Hz</strong> · <strong>100 lần đổi chiều / giây</strong>',
+                'Lưới điện Nhật Bản: <strong>100 V</strong> · <strong>50 / 60 Hz</strong> · <strong>100–120 lần / giây</strong>',
+                'Lưới điện Hoa Kỳ: <strong>120 V</strong> · <strong>60 Hz</strong> · <strong>120 lần đổi chiều / giây</strong>',
+                'Châu Âu (EU): <strong>230 V</strong> · <strong>50 Hz</strong> · <strong>100 lần đổi chiều / giây</strong>'
+            ];
+            let gridIdx = 0;
+            const gPill = document.getElementById('heroGridPill');
+            const gText = document.getElementById('heroGridText');
+            if (gPill && gText) {
+                const cycleGrid = () => {
+                    gridIdx = (gridIdx + 1) % grids.length;
+                    gText.innerHTML = grids[gridIdx];
+                    gPill.classList.remove('pop-pulse'); void gPill.offsetWidth; gPill.classList.add('pop-pulse');
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                };
+                gPill.addEventListener('click', cycleGrid);
+                gPill.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleGrid(); }
+                });
+            }
+
+            // --- 2. Slide 03 Pause / Freeze Button ---
+            window.__simPaused = false;
+            window.__simFrozenT = 0;
+            const pBtn = document.getElementById('btnSimPause');
+            if (pBtn) {
+                pBtn.addEventListener('click', () => {
+                    window.__simPaused = !window.__simPaused;
+                    if (window.__simPaused) {
+                        window.__simFrozenT = (typeof simT !== 'undefined') ? simT : 0;
+                        pBtn.textContent = '▶ Tiếp tục';
+                        pBtn.classList.add('active-amber');
+                    } else {
+                        pBtn.textContent = '⏸ Dừng hình';
+                        pBtn.classList.remove('active-amber');
+                    }
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 3. Slide 10 Persistence-of-Vision 50Hz Blinking Bulb ---
+            let slowMo = false;
+            const bBtn = document.getElementById('gridBlinkToggleBtn');
+            const bOrb = document.getElementById('gridBulbOrb');
+            const bLbl = document.getElementById('gridBulbLbl');
+            if (bBtn && bOrb && bLbl) {
+                bBtn.addEventListener('click', () => {
+                    slowMo = !slowMo;
+                    bBtn.textContent = slowMo ? '👁 Thực tế 50 Hz' : '🐢 Quay chậm 50×';
+                    bLbl.innerHTML = slowMo
+                        ? 'Quay chậm 50×:<br><span style="color:#fbbf24;">Chớp 2 lần / chu kì!</span>'
+                        : 'Thực tế 50 Hz:<br><span style="color:#fde68a;">Sáng ổn định</span>';
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+                function tickBulb(now) {
+                    if (typeof deck !== 'undefined' && deck.current === 9) {
+                        if (slowMo && !reduced) {
+                            const s = Math.sin(now * 0.00628);
+                            const power = s * s; // sin^2(wt): 2 bright flashes per AC cycle!
+                            bOrb.style.opacity = String(0.10 + power * 0.90);
+                            bOrb.style.boxShadow = '0 0 ' + Math.round(4 + power * 26) + 'px rgba(251,191,36,' + (0.12 + power * 0.85) + ')';
+                        } else {
+                            bOrb.style.opacity = '1';
+                            bOrb.style.boxShadow = '0 0 18px rgba(251,191,36,0.85), 0 0 32px rgba(251,191,36,0.35)';
+                        }
+                    }
+                    requestAnimationFrame(tickBulb);
+                }
+                requestAnimationFrame(tickBulb);
+            }
+
+            // --- 4. Deck-Wide Live Whiteboard Annotation Pen (D key) ---
+            const dCanvas = document.getElementById('drawCanvas');
+            const dBar = document.getElementById('drawToolbar');
+            const dBtn = document.getElementById('drawBtn');
+            const dCtx = dCanvas ? dCanvas.getContext('2d') : null;
+            let drawOn = false, drawing = false, drawColor = '#f59e0b', strokes = [], curStroke = null;
+
+            function resizeDraw() {
+                if (!dCanvas) return;
+                const dpr = Math.min(2, window.devicePixelRatio || 1);
+                dCanvas.width = window.innerWidth * dpr;
+                dCanvas.height = window.innerHeight * dpr;
+                dCanvas.style.width = window.innerWidth + 'px';
+                dCanvas.style.height = window.innerHeight + 'px';
+                if (dCtx) dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                redrawStrokes();
+            }
+            function redrawStrokes() {
+                if (!dCtx) return;
+                dCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                dCtx.lineCap = 'round';
+                dCtx.lineJoin = 'round';
+                for (let i = 0; i < strokes.length; i++) {
+                    const st = strokes[i];
+                    if (st.pts.length < 2) continue;
+                    dCtx.strokeStyle = st.color;
+                    dCtx.lineWidth = 4.2;
+                    dCtx.shadowColor = st.color;
+                    dCtx.shadowBlur = 6;
+                    dCtx.beginPath();
+                    dCtx.moveTo(st.pts[0].x, st.pts[0].y);
+                    for (let j = 1; j < st.pts.length; j++) dCtx.lineTo(st.pts[j].x, st.pts[j].y);
+                    dCtx.stroke();
+                }
+                dCtx.shadowBlur = 0;
+            }
+            function setDrawMode(on) {
+                drawOn = on;
+                if (dCanvas) dCanvas.classList.toggle('is-active', on);
+                if (dBar) dBar.classList.toggle('open', on);
+                if (dBtn) dBtn.classList.toggle('is-active', on);
+            }
+            if (dCanvas && dCtx) {
+                resizeDraw();
+                window.addEventListener('resize', resizeDraw);
+                dCanvas.addEventListener('pointerdown', (e) => {
+                    if (!drawOn) return;
+                    drawing = true;
+                    curStroke = { color: drawColor, pts: [{ x: e.clientX, y: e.clientY }] };
+                    strokes.push(curStroke);
+                    try { dCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+                });
+                dCanvas.addEventListener('pointermove', (e) => {
+                    if (!drawing || !curStroke) return;
+                    curStroke.pts.push({ x: e.clientX, y: e.clientY });
+                    redrawStrokes();
+                });
+                const endDraw = () => { drawing = false; curStroke = null; };
+                dCanvas.addEventListener('pointerup', endDraw);
+                dCanvas.addEventListener('pointercancel', endDraw);
+            }
+            if (dBtn) dBtn.addEventListener('click', () => setDrawMode(!drawOn));
+            document.querySelectorAll('.draw-swatch').forEach(sw => {
+                sw.addEventListener('click', () => {
+                    drawColor = sw.dataset.color || '#f59e0b';
+                    document.querySelectorAll('.draw-swatch').forEach(x => x.classList.toggle('active', x === sw));
+                });
+            });
+            const du = document.getElementById('drawUndoBtn');
+            if (du) du.addEventListener('click', () => { strokes.pop(); redrawStrokes(); });
+            const dc = document.getElementById('drawClearBtn');
+            if (dc) dc.addEventListener('click', () => { strokes = []; redrawStrokes(); });
+            const dx = document.getElementById('drawCloseBtn');
+            if (dx) dx.addEventListener('click', () => setDrawMode(false));
+
+            // --- 5. Deck-Wide Blackout / Discussion Pause Curtain (B key) ---
+            const bCurtain = document.getElementById('blackoutCurtain');
+            function toggleBlackout(force) {
+                if (!bCurtain) return;
+                const next = typeof force === 'boolean' ? force : !bCurtain.classList.contains('open');
+                bCurtain.classList.toggle('open', next);
+            }
+            if (bCurtain) bCurtain.addEventListener('click', () => toggleBlackout(false));
+
+            // Global hotkeys D (draw), B (blackout), Escape
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (e.key === 'd' || e.key === 'D') {
+                    e.preventDefault();
+                    setDrawMode(!drawOn);
+                } else if (e.key === 'b' || e.key === 'B') {
+                    e.preventDefault();
+                    toggleBlackout();
+                } else if (e.key === 'Escape') {
+                    if (bCurtain && bCurtain.classList.contains('open')) toggleBlackout(false);
+                    else if (drawOn) setDrawMode(false);
+                }
+            });
         })();
 
     </script>
