@@ -3372,6 +3372,117 @@
         }
         .spotlight-hint.open { opacity: 1; visibility: visible; }
 
+
+        /* === V23: PRINT-TO-PDF HANDOUT, COMPARE PILLS, TF COUNTER, 1-4 QUIZ KEYS === */
+        .tf-head-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .tf-progress-badge {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(225, 29, 72, 0.10);
+            color: #be123c;
+            border: 1px solid rgba(225, 29, 72, 0.25);
+            white-space: nowrap;
+        }
+        .tf-progress-badge.is-all {
+            background: rgba(5, 150, 105, 0.14);
+            color: #047857;
+            border-color: rgba(5, 150, 105, 0.35);
+        }
+        .tf-reset-mini {
+            border: 1px solid rgba(15, 55, 110, 0.18);
+            background: #fff;
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 2px 8px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .tf-reset-mini:hover { background: #f1f5f9; }
+        .quiz-key-hint {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(15, 55, 110, 0.14);
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+        .ac-live-eq-inline {
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 800;
+            color: #0369a1;
+            background: rgba(2, 132, 199, 0.09);
+            border: 1px solid rgba(2, 132, 199, 0.22);
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        #acdcWaveCanvas { cursor: pointer; }
+
+        /* Clean 16:9 landscape Print / Save-as-PDF support */
+        @media print {
+            @page { size: landscape; margin: 0; }
+            html, body {
+                width: 1920px !important;
+                height: auto !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+            }
+            .deck-controls, .top-progress-track, .rotate-tip, .music-float-pill,
+            .spotlight-overlay, .spotlight-hint, .qr-overlay, .overview-overlay,
+            .spinner-overlay, .notes-drawer, .shortcuts-overlay, .cinema-overlay,
+            .meme-overlay, .blackout-curtain, #drawCanvas, .draw-toolbar,
+            #laserDot, #laserCanvas, #confettiCanvas, #cursorGlow, #stageSweep,
+            #stagePrism, #slideShockwave, #txSineArc, #screenVignette, #victoryBadge,
+            #wrongSfxToast, #editHotzone {
+                display: none !important;
+            }
+            .deck-viewport {
+                display: block !important;
+                width: 1920px !important;
+                height: auto !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .deck-stage {
+                position: relative !important;
+                transform: none !important;
+                width: 1920px !important;
+                height: auto !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            .slide {
+                position: relative !important;
+                inset: auto !important;
+                width: 1920px !important;
+                height: 1080px !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                transform: none !important;
+                filter: none !important;
+                pointer-events: auto !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                overflow: hidden !important;
+            }
+            .slide .reveal { opacity: 1 !important; transform: none !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -3629,6 +3740,7 @@
                 <div class="slide-inner">
                     <div class="slide-header reveal d1">
                         <div class="section-tag"><span class="dot"></span>PHẦN 03 · PHƯƠNG TRÌNH DÒNG ĐIỆN</div>
+                        <button type="button" class="pill-btn active-amber" data-goto="4" style="font-size:17px;padding:9px 18px;">⇄ So sánh với u(t)</button>
                     </div>
                     <h2 class="slide-title reveal d2">Biểu thức <span class="hl-sky">cường độ dòng điện</span> tức thời</h2>
                     <p class="slide-subtitle reveal d2">Bấm vào từng thẻ đại lượng bên dưới để làm nổi bật vị trí của nó trong phương trình và xem mẹo nhớ nhanh!</p>
@@ -3709,6 +3821,7 @@
                 <div class="slide-inner">
                     <div class="slide-header reveal d1">
                         <div class="section-tag amber"><span class="dot"></span>PHẦN 04 · PHƯƠNG TRÌNH ĐIỆN ÁP</div>
+                        <button type="button" class="pill-btn active" data-goto="3" style="font-size:17px;padding:9px 18px;">⇄ So sánh với i(t)</button>
                     </div>
                     <h2 class="slide-title reveal d2">Biểu thức <span class="hl-amber">điện áp tức thời</span> u(t)</h2>
                     <p class="slide-subtitle reveal d2">Cấu trúc tương tự dòng điện — bấm vào từng thẻ để soi nhanh từng thành phần.</p>
@@ -4119,7 +4232,13 @@
                         </div>
 
                         <div class="lab-card glow-coral">
-                            <div class="mono" style="font-size:18px;color:var(--coral);font-weight:800;margin-bottom:10px;">03 · ĐỐ LỚP: ĐÚNG HAY SAI? (BẤM ĐỂ LẬT)</div>
+                            <div class="tf-head-row">
+                                <div class="mono" style="font-size:16px;color:var(--coral);font-weight:800;">03 · ĐỐ LỚP: ĐÚNG / SAI</div>
+                                <div style="display:flex;align-items:center;gap:6px;">
+                                    <span class="tf-progress-badge" id="tfProgressBadge">Đã lật: 0 / 3</span>
+                                    <button type="button" class="tf-reset-mini" id="tfResetBtn" title="Úp lại 3 thẻ an toàn">↺</button>
+                                </div>
+                            </div>
                             <div style="display:flex;flex-direction:column;gap:12px;">
                                 <button type="button" class="tf-card" data-verdict="false">
                                     <div class="tf-q">1. Tay còn ướt vẫn có thể rút phích cắm nếu kéo nhanh?</div>
@@ -4149,6 +4268,7 @@
                 <div class="slide-inner">
                     <div class="slide-header reveal d1">
                         <div class="section-tag amber"><span class="dot"></span>PHẦN 10 · MINIGAME TƯƠNG TÁC</div>
+                        <div class="quiz-key-hint">⌨ Phím <kbd>1–4</kbd> chọn A–D · <kbd>Enter</kbd> câu tiếp</div>
                     </div>
                     <h2 class="slide-title reveal d2">Thử thách nhanh: <span class="hl-amber">5 câu trắc nghiệm</span> ôn tập</h2>
 
@@ -4226,7 +4346,7 @@
 
                         <div class="ac-calc-strip">
                             <div class="ac-calc-top">
-                                <div class="ac-calc-title">⚡ MÁY TÍNH NHANH AC · THỬ SỐ TRỰC TIẾP</div>
+                                <div class="ac-calc-title">⚡ MÁY TÍNH NHANH AC <span class="ac-live-eq-inline" id="calcLiveEq">i = 4,00·cos(100πt) · u = 311·cos(100πt)</span></div>
                                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                                     <button type="button" class="pill-btn active calc-preset" data-u0="311" data-i0="4" data-f="50">Việt Nam (220V · 50Hz)</button>
                                     <button type="button" class="pill-btn calc-preset" data-u0="156" data-i0="2" data-f="60">Nhật (110V · 60Hz)</button>
@@ -4481,6 +4601,7 @@
                 <div><kbd>C</kbd></div><span>Bắn 3 cụm pháo giấy cổ vũ</span>
                 <div><kbd>D</kbd></div><span>Bật/tắt bút vẽ ghi chú trực tiếp lên slide</span>
                 <div><kbd>B</kbd></div><span>Màn hình tạm nghỉ / thảo luận lớp</span>
+                <div><kbd>1–4</kbd></div><span>Chọn nhanh đáp án A–D trên Slide 11 &amp; 14</span>
                 <div><kbd>S</kbd></div><span>Đèn Spotlight rọi tiêu điểm theo chuột</span>
                 <div><kbd>Q</kbd></div><span>Mở mã QR quét bài bằng điện thoại</span>
                 <div><kbd>G</kbd></div><span>Mục lục 15 slide, tiến độ &amp; chia sẻ</span>
@@ -4551,6 +4672,7 @@
         <div class="overview-header">
             <div class="overview-title">Mục lục nhanh · 15 slide (Bấm Esc để đóng)</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn" id="printDeckBtn" title="In toàn bộ 15 slide hoặc lưu thành file PDF">🖨 In / PDF</button>
                 <button type="button" class="pill-btn active" id="openQrFromOvBtn" title="Hiện mã QR quét bằng điện thoại (Q)">📲 Mã QR</button>
                 <button type="button" class="pill-btn" id="copyShareLinkBtn" title="Sao chép đường dẫn bài thuyết trình để gửi bạn bè">🔗 Sao chép link</button>
                 <button type="button" class="pill-btn" id="resetDeckBtn" title="Xoá hết phiếu bình chọn, điểm trắc nghiệm và về Slide 01">↺ Đặt lại toàn bộ bài</button>
@@ -7654,6 +7776,117 @@
                     if (spOn) toggleSpot(false);
                 }
             });
+        })();
+
+
+        /* ==========================================================
+           V23: CLICK-TO-PAUSE WAVE, TF COUNTER & CONFETTI,
+                1-4 QUIZ KEYS + ENTER, LIVE AC EQUATION, PRINT PDF
+           ========================================================== */
+        (function initV23() {
+            // --- 1. Click anywhere on Slide 03 AC/DC wave to toggle Pause/Play ---
+            const wc = document.getElementById('acdcWaveCanvas');
+            const pBtn = document.getElementById('btnSimPause');
+            if (wc && pBtn) {
+                wc.title = 'Chạm vào đồ thị để tạm dừng / tiếp tục';
+                wc.addEventListener('click', () => pBtn.click());
+            }
+
+            // --- 2. Slide 10 Safety T/F Progress Counter, Celebration & Mini Reset ---
+            const tfCards = Array.from(document.querySelectorAll('.tf-card'));
+            const tfBadge = document.getElementById('tfProgressBadge');
+            const tfReset = document.getElementById('tfResetBtn');
+            let tfCelebrated = false;
+            function syncTfCount() {
+                const n = tfCards.filter(c => c.classList.contains('revealed')).length;
+                if (tfBadge) {
+                    tfBadge.textContent = 'Đã lật: ' + n + ' / ' + tfCards.length;
+                    tfBadge.classList.toggle('is-all', n === tfCards.length);
+                }
+                if (n === tfCards.length && !tfCelebrated) {
+                    tfCelebrated = true;
+                    if (typeof burstConfetti === 'function') burstConfetti(window.innerWidth * 0.78, window.innerHeight * 0.42, 60);
+                    if (typeof sfx !== 'undefined') sfx.play('correct');
+                }
+            }
+            tfCards.forEach(c => c.addEventListener('click', () => setTimeout(syncTfCount, 15)));
+            if (tfReset) {
+                tfReset.addEventListener('click', () => {
+                    tfCards.forEach(c => c.classList.remove('revealed', 'is-true', 'is-false'));
+                    tfCelebrated = false;
+                    syncTfCount();
+                });
+            }
+            const globalReset = document.getElementById('resetDeckBtn');
+            if (globalReset) {
+                globalReset.addEventListener('click', () => {
+                    tfCelebrated = false;
+                    setTimeout(syncTfCount, 25);
+                });
+            }
+
+            // --- 3. Slide 12 Live Generated Equation Chip Sync ---
+            const cU0 = document.getElementById('calcU0');
+            const cI0 = document.getElementById('calcI0');
+            const cF = document.getElementById('calcF');
+            const eqChip = document.getElementById('calcLiveEq');
+            function syncLiveEq() {
+                if (!cU0 || !cI0 || !cF || !eqChip) return;
+                const u0 = Math.round(parseFloat(cU0.value) || 311);
+                const i0 = (parseFloat(cI0.value) || 4).toFixed(2).replace('.', ',');
+                const piM = (parseInt(cF.value, 10) || 50) * 2;
+                eqChip.textContent = 'i = ' + i0 + '·cos(' + piM + 'πt) · u = ' + u0 + '·cos(' + piM + 'πt)';
+            }
+            if (cU0 && cI0 && cF) {
+                [cU0, cI0, cF].forEach(el => el.addEventListener('input', syncLiveEq));
+                document.querySelectorAll('.calc-preset').forEach(b => b.addEventListener('click', () => setTimeout(syncLiveEq, 15)));
+                syncLiveEq();
+            }
+
+            // --- 4. Keyboard 1-4 Answering + Enter Next on Slide 11 & Slide 14 ---
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (typeof deck === 'undefined') return;
+                const cur = deck.current;
+                if (cur !== 10 && cur !== 13) return;
+                // Skip if cinema/meme/overview/qr/blackout is open
+                if ((typeof memePopup !== 'undefined' && memePopup.isOpen) ||
+                    (typeof cinema !== 'undefined' && cinema.isOpen)) return;
+                const qr = document.getElementById('qrOverlay');
+                const ov = document.getElementById('overviewOverlay');
+                const bk = document.getElementById('blackoutCurtain');
+                if ((qr && qr.classList.contains('open')) ||
+                    (ov && ov.classList.contains('open')) ||
+                    (bk && bk.classList.contains('open'))) return;
+
+                if (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4') {
+                    const idx = parseInt(e.key, 10) - 1;
+                    const box = document.getElementById(cur === 10 ? 'quizOptions' : 'fqOpts');
+                    if (box) {
+                        const btns = box.querySelectorAll('button');
+                        if (btns[idx] && !btns[idx].disabled) {
+                            e.preventDefault();
+                            btns[idx].click();
+                        }
+                    }
+                } else if (e.key === 'Enter') {
+                    const nxt = document.getElementById(cur === 10 ? 'quizNextBtn' : 'fqNextBtn');
+                    if (nxt) {
+                        e.preventDefault();
+                        nxt.click();
+                    }
+                }
+            });
+
+            // --- 5. Overview Print / Save-as-PDF Button ---
+            const printBtn = document.getElementById('printDeckBtn');
+            if (printBtn) {
+                printBtn.addEventListener('click', () => {
+                    if (typeof deck !== 'undefined') deck.toggleOverview(false);
+                    setTimeout(() => { window.print(); }, 180);
+                });
+            }
         })();
 
     </script>
