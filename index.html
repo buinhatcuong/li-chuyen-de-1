@@ -3774,6 +3774,38 @@
         }
         .autoplay-chip.open { display: inline-flex; }
 
+
+        /* === V26: 50/50 LIFELINES, COS<->SIN CONVERTER, AUDIENCE MODE (H) === */
+        body.hide-chrome .deck-controls,
+        body.hide-chrome .edge-nav-btn,
+        body.hide-chrome .top-progress-track {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transition: opacity 0.28s ease;
+        }
+        .quiz-opt.is-fifty-cut,
+        .fq-opt.is-fifty-cut {
+            opacity: 0.22 !important;
+            filter: grayscale(1);
+            text-decoration: line-through;
+            pointer-events: none !important;
+        }
+        .cos-sin-btn {
+            font-family: var(--font-mono);
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(2, 132, 199, 0.35);
+            background: rgba(2, 132, 199, 0.09);
+            color: #0369a1;
+            cursor: pointer;
+            margin-left: 10px;
+            vertical-align: middle;
+            transition: background 0.18s ease, transform 0.15s ease;
+        }
+        .cos-sin-btn:hover { background: rgba(2, 132, 199, 0.18); transform: translateY(-1px); }
+
     </style>
 </head>
 <body>
@@ -3900,7 +3932,7 @@
                             </div>
                             <div class="poll-widget">
                                 <button type="button" class="pill-btn active-coral" id="voteDCBtn">+1 DC (<span id="voteDCCount">0</span>)</button>
-                                <button type="button" class="pill-btn active" id="voteACBtn">+1 AC (<span id="voteACCount">0</span>)</button>
+                                <button type="button" class="pill-btn active" id="voteACBtn" title="Bấm +1 · Giữ Shift +5">+1 AC (<span id="voteACCount">0</span>)</button>
                                 <button type="button" class="pill-btn" id="voteResetBtn" style="padding:11px 14px;" title="Đặt lại phiếu">↺</button>
                             </div>
                         </div>
@@ -4225,7 +4257,7 @@
 
                             <div class="lab-card glow-sky" style="padding:22px 28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
                                 <div>
-                                    <div class="mono" style="font-size:18px;color:var(--sky);font-weight:800;margin-bottom:6px;">THỬ ĐỐ CẢ LỚP: i = 4·cos(100πt + π/3) (A)</div>
+                                    <div class="mono" style="font-size:18px;color:var(--sky);font-weight:800;margin-bottom:6px;"><span id="scrubEqTitle">THỬ ĐỐ: i = 4·cos(100πt + π/3) (A)</span><button type="button" class="cos-sin-btn" id="scrubModeBtn" title="Quy đổi cos(α) = sin(α + π/2)">⇄ Đổi sang sin</button></div>
                                     <div class="telemetry-row" style="margin-top:12px;">
                                         <div class="telemetry-box">
                                             <div class="telemetry-label">THỜI ĐIỂM t</div>
@@ -4590,6 +4622,7 @@
                         <div class="quiz-explain" id="quizExplain">
                             <span>Bấm ⏱ để đếm ngược 15 giây, sau đó chọn A, B, C hoặc D!</span>
                             <div style="display:flex;gap:10px;flex-shrink:0;">
+                                <button type="button" class="pill-btn active-amber" id="quizFiftyBtn" title="Loại bỏ 2 phương án sai">✂️ 50/50</button>
                                 <button type="button" class="pill-btn" id="quizResetBtn" title="Chơi lại từ đầu">↺ Chơi lại</button>
                                 <button type="button" class="pill-btn" id="quizRevealBtn">Hiện đáp án</button>
                                 <button type="button" class="pill-btn active" id="quizNextBtn">Câu tiếp theo →</button>
@@ -4777,6 +4810,7 @@
                                 <button type="button" class="fq-tab" data-fq="1" id="fqTab1">Câu 2 · Giá trị i và u tại t = 1/300 (s)</button>
                             </div>
                             <div style="display:flex;gap:10px;">
+                                <button type="button" class="pill-btn active-amber" id="fqFiftyBtn" title="Loại bỏ 2 phương án sai">✂️ 50/50</button>
                                 <button type="button" class="pill-btn active-amber" id="fqHintBtn">💡 Gợi ý</button>
                                 <button type="button" class="pill-btn" id="fqRevealBtn">Hiện đáp án</button>
                                 <button type="button" class="pill-btn" id="fqResetBtn">Làm lại</button>
@@ -4899,6 +4933,7 @@
                 <div><kbd>1–4</kbd></div><span>Chọn nhanh đáp án A–D trên Slide 11 &amp; 14</span>
                 <div><kbd>S</kbd></div><span>Đèn Spotlight rọi tiêu điểm theo chuột</span>
                 <div><kbd>Q</kbd></div><span>Mở mã QR quét bài bằng điện thoại</span>
+                <div><kbd>H</kbd></div><span>Ẩn/hiện thanh công cụ (chế độ khán giả)</span>
                 <div><kbd>G</kbd></div><span>Mục lục 15 slide, tiến độ &amp; chia sẻ</span>
                 <div><kbd>M</kbd></div><span>Bật/tắt âm thanh phụ (chuyển slide, đếm giờ)</span>
                 <div><kbd>E</kbd></div><span>Chỉnh sửa chữ trực tiếp trên slide</span>
@@ -5461,8 +5496,8 @@
                 ? 'Chưa có phiếu — bấm +1 DC hoặc +1 AC để bình chọn!'
                 : `DC: ${votesDC} phiếu (${dcPct}%)  ·  AC: ${votesAC} phiếu (${100 - dcPct}%)`;
         }
-        document.getElementById('voteDCBtn').addEventListener('click', () => { votesDC++; updatePoll(); });
-        document.getElementById('voteACBtn').addEventListener('click', () => { votesAC++; updatePoll(); });
+        document.getElementById('voteDCBtn').addEventListener('click', (e) => { votesDC += e.shiftKey ? 5 : 1; updatePoll(); });
+        document.getElementById('voteACBtn').addEventListener('click', (e) => { votesAC += e.shiftKey ? 5 : 1; updatePoll(); });
         document.getElementById('voteResetBtn').addEventListener('click', () => { votesDC = 0; votesAC = 0; updatePoll(); });
         document.getElementById('revealConclusionBtn').addEventListener('click', () => {
             const strip = document.querySelector('.why-ac-strip');
@@ -5566,7 +5601,7 @@
             if (fBox) {
                 const tSec = (scrubMs / 1000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
                 const iStr = `${curVal >= 0 ? '+' : '−'}${Math.abs(curVal).toFixed(2).replace('.', ',')}`;
-                fBox.textContent = `i(${tSec} s) = 4·cos(100π·${tSec} + π/3) = ${iStr} A`;
+                fBox.textContent = window.__scrubSinMode ? `i(${tSec} s) = 4·sin(100π·${tSec} + 5π/6) = ${iStr} A` : `i(${tSec} s) = 4·cos(100π·${tSec} + π/3) = ${iStr} A`;
             }
         }
         scrubSlider.addEventListener('input', () => {
@@ -7168,7 +7203,7 @@
             progTrack.addEventListener('pointermove', (e) => {
                 const i = idxFromX(e.clientX);
                 const t = (deck.slides[i] && deck.slides[i].dataset && deck.slides[i].dataset.title) || `Slide ${i + 1}`;
-                progTip.textContent = `Slide ${String(i + 1).padStart(2, '0')} · ${t}`;
+                const txIconMap = { portal: '🌀', shutter: '⚡', cube3d: '🧊', elevator: '🚀' }; const txi = txIconMap[deck.slides[i].dataset.tx] || '✨'; progTip.textContent = `${txi} Slide ${String(i + 1).padStart(2, '0')} · ${t}`;
                 progTip.style.left = `${Math.max(110, Math.min(window.innerWidth - 110, e.clientX))}px`;
                 progTip.classList.add('is-show');
             });
@@ -7539,6 +7574,28 @@
                 ctx.fillStyle = '#94a3b8';
                 ctx.font = 'bold 11px JetBrains Mono, monospace';
                 ctx.fillText('Q như nhau', w / 2, 118);
+
+                // V26: Live mini instantaneous power p(t) wave under AC vs steady P under DC
+                ctx.save();
+                const wy = h - 38;
+                ctx.strokeStyle = 'rgba(251, 191, 36, 0.72)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                for (let px = 34; px <= 156; px += 3) {
+                    const u = (px - 34) / 122;
+                    const s = Math.sin(u * Math.PI * 4 - (reduced ? 0 : now * 0.004));
+                    const py = wy + 10 - (s * s) * (14 * glow + 4);
+                    if (px === 34) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                const dy = wy + 10 - 0.5 * (14 * glow + 4);
+                ctx.moveTo(w - 156, dy);
+                ctx.lineTo(w - 34, dy);
+                ctx.stroke();
+                ctx.restore();
 
                 // Small bottom thermal bar
                 const bx = 46, bw = w - 92, by = h - 22;
@@ -8475,6 +8532,103 @@
             window.addEventListener('keydown', () => setTimeout(syncBarHue, 40));
             document.addEventListener('click', () => setTimeout(syncBarHue, 40));
             syncBarHue();
+        })();
+
+
+        /* ==========================================================
+           V26: COS<->SIN CONVERTER, 50/50 LIFELINES (SLIDE 11 & 14),
+                CROWN POLL BADGE, AUDIENCE HIDE-CHROME MODE (H)
+           ========================================================== */
+        (function initV26() {
+            // --- 1. Slide 06 Exact cos <-> sin Toggle (cos(α) = sin(α + π/2)) ---
+            window.__scrubSinMode = false;
+            const smBtn = document.getElementById('scrubModeBtn');
+            const smTitle = document.getElementById('scrubEqTitle');
+            if (smBtn && smTitle) {
+                smBtn.addEventListener('click', () => {
+                    window.__scrubSinMode = !window.__scrubSinMode;
+                    smBtn.textContent = window.__scrubSinMode ? '⇄ Đổi về cos' : '⇄ Đổi sang sin';
+                    smTitle.textContent = window.__scrubSinMode
+                        ? 'DẠNG SIN: i = 4·sin(100πt + 5π/6) (A)'
+                        : 'THỬ ĐỐ: i = 4·cos(100πt + π/3) (A)';
+                    if (typeof drawScrubGraph === 'function') drawScrubGraph();
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 2. Slide 02 Poll Leader Crown ---
+            const pctEl = document.getElementById('pollPctText');
+            function syncCrown() {
+                if (!pctEl || typeof votesDC === 'undefined' || typeof votesAC === 'undefined') return;
+                if (votesDC === 0 && votesAC === 0) return;
+                const base = pctEl.textContent.replace(/^👑\s*/, '').replace(/\s*👑$/, '');
+                if (votesDC > votesAC) pctEl.textContent = '👑 ' + base;
+                else if (votesAC > votesDC) pctEl.textContent = base + ' 👑';
+                else pctEl.textContent = base;
+            }
+            ['voteDCBtn', 'voteACBtn', 'voteResetBtn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('click', () => setTimeout(syncCrown, 15));
+            });
+
+            // --- 3. Slide 11 Game-Show 50/50 Lifeline ---
+            const qFifty = document.getElementById('quizFiftyBtn');
+            if (qFifty) {
+                qFifty.addEventListener('click', () => {
+                    if (typeof qState === 'undefined' || typeof quizData === 'undefined') return;
+                    const idx = qState.idx;
+                    if (qState.solved[idx] || qState.revealed[idx]) return;
+                    const item = quizData[idx];
+                    const btns = Array.from(document.querySelectorAll('#quizOptions .quiz-opt'));
+                    const wrongIdxs = [0, 1, 2, 3].filter(i => i !== item.ans && !btns[i].classList.contains('is-wrong') && !btns[i].classList.contains('is-fifty-cut'));
+                    // Shuffle and cut up to 2 remaining wrong answers
+                    for (let i = wrongIdxs.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        const tmp = wrongIdxs[i]; wrongIdxs[i] = wrongIdxs[j]; wrongIdxs[j] = tmp;
+                    }
+                    wrongIdxs.slice(0, 2).forEach(k => {
+                        if (btns[k]) {
+                            btns[k].classList.add('is-fifty-cut');
+                            btns[k].disabled = true;
+                        }
+                    });
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 4. Slide 14 Game-Show 50/50 Lifeline ---
+            const fqFifty = document.getElementById('fqFiftyBtn');
+            if (fqFifty) {
+                fqFifty.addEventListener('click', () => {
+                    if (typeof fqState === 'undefined' || typeof finalQuizData === 'undefined') return;
+                    const idx = fqState.idx;
+                    if (fqState.solved[idx] || fqState.revealed[idx]) return;
+                    const item = finalQuizData[idx];
+                    const btns = Array.from(document.querySelectorAll('#fqOpts .fq-opt'));
+                    const wrongIdxs = [0, 1, 2, 3].filter(i => i !== item.ans && !btns[i].classList.contains('is-wrong') && !btns[i].classList.contains('is-fifty-cut'));
+                    for (let i = wrongIdxs.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        const tmp = wrongIdxs[i]; wrongIdxs[i] = wrongIdxs[j]; wrongIdxs[j] = tmp;
+                    }
+                    wrongIdxs.slice(0, 2).forEach(k => {
+                        if (btns[k]) {
+                            btns[k].classList.add('is-fifty-cut');
+                            btns[k].disabled = true;
+                        }
+                    });
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 5. Audience Hide-Chrome Mode (H key) ---
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (e.key === 'h' || e.key === 'H') {
+                    e.preventDefault();
+                    document.body.classList.toggle('hide-chrome');
+                }
+            });
         })();
 
     </script>
