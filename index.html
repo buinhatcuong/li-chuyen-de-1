@@ -6,6 +6,7 @@
     <title>Vật lí – Chuyên đề 1: Đặc trưng của dòng điện xoay chiều</title>
     <meta name="description" content="Bài thuyết trình tương tác Vật lí – Chuyên đề 1: Đặc trưng của dòng điện xoay chiều (mô phỏng trực tiếp, Minigame, bài tập vận dụng có hướng dẫn & tổng kết).">
     <meta name="theme-color" content="#0284c7">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230284c7'/%3E%3Cpath d='M102 28 50 98h36l-8 54 52-70H94z' fill='%23fde047'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Vật lí – Chuyên đề 1: Đặc trưng của dòng điện xoay chiều">
     <meta property="og:description" content="15 slide tương tác hiện đại: mô phỏng AC/DC, vectơ quay, Minigame trắc nghiệm, bài tập vận dụng khá & hiệu ứng sống động.">
@@ -3408,7 +3409,6 @@
         /* 1. True dual-slide 3D & clip-path choreography (fwd & bwd) */
         .deck-stage {
             perspective: 2200px;
-            transform-style: preserve-3d;
         }
         @keyframes stagePunch {
             0% { filter: brightness(1); }
@@ -3420,8 +3420,7 @@
         }
 
         .slide {
-            will-change: transform, opacity, clip-path;
-            backface-visibility: hidden;
+            will-change: auto;
             transition: opacity 0.62s cubic-bezier(0.16, 1, 0.3, 1),
                         transform 0.78s cubic-bezier(0.16, 1, 0.3, 1),
                         clip-path 0.78s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3529,6 +3528,7 @@
             filter: blur(7px);
         }
 
+        .slide.is-leaving { will-change: transform, opacity; }
         /* Active settled state wins cleanly with higher specificity for ALL modes */
         body.tx-dir-fwd .slide.active,
         body.tx-dir-bwd .slide.active,
@@ -3981,6 +3981,82 @@
             50% { box-shadow: 0 0 0 12px rgba(5, 150, 105, 0); }
         }
         .is-cta-ready { animation: ctaReadyPulse 1.4s ease-in-out infinite !important; }
+
+
+        /* === V29: iOS WEBKIT ZERO-CRASH GPU MEMORY RELIEF === */
+        /* Never keep 14 hidden 1920x1080 layers, blurs, or backdrop-filters in iOS GPU RAM */
+        @media (max-width: 900px), (hover: none) {
+            .deck-stage { perspective: none !important; }
+            .slide {
+                will-change: auto !important;
+                backface-visibility: visible !important;
+                filter: none !important;
+                clip-path: none !important;
+                transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.34s !important;
+            }
+            .slide:not(.active):not(.is-leaving) {
+                visibility: hidden !important;
+                opacity: 0 !important;
+                transform: none !important;
+                clip-path: none !important;
+                filter: none !important;
+                content-visibility: hidden;
+            }
+            body.tx-dir-fwd .slide[data-tx]:not(.active):not(.is-leaving),
+            body.tx-dir-bwd .slide[data-tx]:not(.active):not(.is-leaving) {
+                transform: none !important;
+                clip-path: none !important;
+                filter: none !important;
+            }
+            .slide[data-tx="shutter"].active,
+            .slide[data-tx="portal"].active,
+            body.tx-dir-fwd .slide[data-tx="portal"].active,
+            body.tx-dir-bwd .slide[data-tx="portal"].active,
+            body.tx-dir-fwd .slide[data-tx="shutter"].active,
+            body.tx-dir-bwd .slide[data-tx="shutter"].active {
+                clip-path: none !important;
+            }
+            .slide.active,
+            .slide.visible,
+            .slide.is-leaving {
+                content-visibility: visible !important;
+            }
+            .slide.is-leaving {
+                opacity: 0 !important;
+                transform: scale(0.96) !important;
+                filter: none !important;
+                clip-path: none !important;
+            }
+            /* Disable expensive offscreen blur / backdrop-filter passes on mobile Safari/Chrome */
+            .ambient-fx-canvas,
+            .tx-fx-canvas,
+            .stage-prism,
+            .tx-rim-flash,
+            .tx-sine-arc,
+            .slide-shockwave,
+            .aurora-ribbons,
+            .ambient-orb,
+            .cursor-glow {
+                display: none !important;
+            }
+            .deck-controls, .rotate-tip, .music-float-pill,
+            .notes-drawer, .qr-overlay, .overview-overlay,
+            .cinema-caption-bar, .cinema-overlay, .spinner-overlay,
+            .shortcuts-overlay, .edge-nav-btn, .slide-card {
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+            .outro-halo { display: none !important; }
+            .deck-stage.is-tx-punch { animation: none !important; }
+            .tx-curtain-bars { opacity: 0.72 !important; }
+            .reveal {
+                transform: translateY(16px) !important;
+                transition: opacity 0.34s ease, transform 0.38s ease !important;
+            }
+            .slide.visible .reveal {
+                transform: translateY(0) !important;
+            }
+        }
 
     </style>
 </head>
@@ -5145,7 +5221,7 @@
                     <div class="cinema-loader-sub" id="cinemaLoaderSub">Sẵn sàng phát ngay khi tải xong</div>
                 </div>
 
-                <video id="introMemeVideo" controls playsinline webkit-playsinline preload="auto" src="./intro.mp4"></video>
+                <video id="introMemeVideo" controls playsinline webkit-playsinline preload="none" src="./intro.mp4"></video>
 
                 <button type="button" class="cinema-big-play" id="cinemaBigPlayBtn" aria-label="Phát clip mở đầu">
                     <span class="cinema-play-circle">▶</span>
@@ -6151,7 +6227,7 @@
         };
 
         // Preload quietly in background while on Slide 01
-        window.addEventListener('load', () => setTimeout(() => cinema.preload(), 400), { once: true });
+        if (!window.matchMedia('(max-width: 900px), (hover: none)').matches) { window.addEventListener('load', () => setTimeout(() => cinema.preload(), 600), { once: true }); }
         document.getElementById('openIntroClipBtn').addEventListener('pointerenter', () => cinema.preload(), { once: true });
         document.getElementById('openIntroClipBtn').addEventListener('click', () => cinema.open());
         document.getElementById('cinemaBigPlayBtn').addEventListener('click', () => cinema.playNow());
@@ -6482,7 +6558,7 @@
             init() {
                 this.items.forEach((it) => {
                     const a = new Audio(it.src);
-                    a.preload = 'auto';
+                    a.preload = window.matchMedia('(max-width: 900px), (hover: none)').matches ? 'none' : 'metadata';
                     a.volume = 0.95;
                     this.audios[it.key] = a;
                 });
@@ -6546,7 +6622,7 @@
         const siuuuSfx = {
             audio: new Audio('./sfx_siuuu.mp3'),
             init() {
-                this.audio.preload = 'auto';
+                this.audio.preload = window.matchMedia('(max-width: 900px), (hover: none)').matches ? 'none' : 'metadata';
                 this.audio.volume = 0.95;
             },
             stop() {
@@ -8555,7 +8631,8 @@
                     bars.classList.add('is-firing', curDir === 'fwd' ? 'dir-fwd' : 'dir-bwd');
                 }
 
-                // Trigger Canvas AC Lightning + Dual Wave + Sparks + Shockwave
+                // Trigger Canvas AC Lightning + Dual Wave + Sparks + Shockwave (desktop only for iOS RAM safety)
+                if (window.matchMedia('(max-width: 900px), (hover: none)').matches) return;
                 if (animId) cancelAnimationFrame(animId);
                 genBolt();
                 spawnSparks(curDir);
@@ -8803,6 +8880,14 @@
            V27: HERO COIL TURBO, COPY EQUATION, OVERVIEW FILTERS,
                 FQ FIFTY RESET
            ========================================================== */
+        // V29: Release GPU backing stores for hidden-on-mobile FX canvases ONLY (zero drawing coordinate changes!)
+        (function v29SlimMobileCanvases() {
+            if (!window.matchMedia('(max-width: 900px), (hover: none)').matches) return;
+            ['txFxCanvas', 'ambientFxCanvas'].forEach(id => {
+                const c = document.getElementById(id);
+                if (c) { c.width = 1; c.height = 1; }
+            });
+        })();
         (function initV27() {
             // Init fqState.fiftyUsed safely
             if (typeof fqState !== 'undefined' && !fqState.fiftyUsed) {
