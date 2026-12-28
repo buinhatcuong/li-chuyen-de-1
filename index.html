@@ -3162,6 +3162,215 @@
         .blackout-title { font-size: clamp(26px, 4vw, 48px); font-weight: 900; letter-spacing: -0.02em; }
         .blackout-sub { font-family: var(--font-mono); font-size: clamp(13px, 1.8vw, 19px); color: #94a3b8; }
 
+
+        /* === V22: TRANSFORMER LOSS PROOF, AUTO-SCAN, R/L/C BADGE, HINT, QR, SPOTLIGHT === */
+        /* Slide 02: compact transformer loss proof strip */
+        .tx-loss-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+            border: 1.5px solid rgba(225, 29, 72, 0.32);
+            margin-top: 12px;
+            font-size: 19px;
+            color: #0f172a;
+            transition: background 0.35s ease, border-color 0.35s ease;
+        }
+        .tx-loss-strip.is-hv {
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+            border-color: rgba(5, 150, 105, 0.45);
+        }
+        .tx-loss-readout {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            font-size: 19px;
+            flex-wrap: wrap;
+        }
+        .tx-loss-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(225, 29, 72, 0.14);
+            color: #be123c;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .tx-loss-strip.is-hv .tx-loss-badge {
+            background: rgba(5, 150, 105, 0.15);
+            color: #047857;
+        }
+
+        /* Slide 06: live direction/sign chip */
+        .scrub-dir-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 800;
+            background: #f0f9ff;
+            border: 1.5px solid rgba(2, 132, 199, 0.32);
+            color: #0369a1;
+        }
+        .scrub-dir-chip.is-zero {
+            background: #fef3c7;
+            border-color: rgba(217, 119, 6, 0.5);
+            color: #92400e;
+        }
+        .scrub-dir-chip.is-neg {
+            background: #fff1f2;
+            border-color: rgba(225, 29, 72, 0.35);
+            color: #be123c;
+        }
+
+        /* Slide 08: R / L / C circuit element badge */
+        .phase-elem-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 15px;
+            font-weight: 800;
+            background: rgba(124, 58, 237, 0.12);
+            color: #6d28d9;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+
+        /* Slide 14: formula-only hint box + 2/2 champ banner */
+        .fq-hint-box {
+            display: none;
+            margin-bottom: 12px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: #fffbeb;
+            border: 1.5px dashed rgba(217, 119, 6, 0.5);
+            color: #78350f;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .fq-hint-box.show { display: block; animation: popPulse 0.35s var(--ease-out-expo); }
+        .fq-champ-banner {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fef3c7 0%, #ecfdf5 60%, #e0f2fe 100%);
+            border: 2px solid rgba(217, 119, 6, 0.45);
+            color: #92400e;
+            font-size: 21px;
+            font-weight: 800;
+            text-align: center;
+        }
+        .fq-champ-banner.show { display: block; animation: popPulse 0.5s var(--ease-out-expo); }
+
+        /* Overview clickable slideCounter + solved badge */
+        #slideCounter { cursor: pointer; }
+        #slideCounter:hover { color: var(--amber); }
+        .ov-card { position: relative; }
+        .ov-done-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #059669;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+        }
+
+        /* QR Code Share Modal (Q key / Slide 15 / Overview) */
+        .qr-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1450;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(8px);
+            padding: 20px;
+        }
+        .qr-overlay.open { display: flex; }
+        .qr-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+            border: 2px solid rgba(2, 132, 199, 0.28);
+            border-radius: 26px;
+            padding: 28px 32px;
+            max-width: 390px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 26px 64px rgba(15, 23, 42, 0.35);
+        }
+        .qr-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            padding: 18px;
+            border-radius: 20px;
+            border: 1.5px solid rgba(15, 55, 110, 0.14);
+            margin: 14px auto 14px;
+            box-shadow: 0 8px 20px rgba(15, 55, 110, 0.08);
+        }
+        .qr-box svg { display: block; max-width: 100%; height: auto; }
+        .qr-url {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--sky);
+            word-break: break-all;
+            margin-bottom: 16px;
+        }
+
+        /* Projector Spotlight Beam Overlay (S key) */
+        .spotlight-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1140;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.22s ease, visibility 0.22s ease;
+            background: radial-gradient(circle 165px at var(--sx, 50%) var(--sy, 50%), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 76%, rgba(2, 6, 23, 0.72) 100%);
+        }
+        .spotlight-overlay.open { opacity: 1; visibility: visible; }
+        .spotlight-hint {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1145;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.88);
+            color: #fde68a;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .spotlight-hint.open { opacity: 1; visibility: visible; }
+
     </style>
 </head>
 <body>
@@ -3324,7 +3533,16 @@
                             </div>
                         </div>
 
-                        <div class="why-ac-strip reveal d5">
+                        <div class="tx-loss-strip reveal d5" id="txLossStrip">
+                            <div class="tx-loss-readout">
+                                <span>⚡ Truyền tải 22 kW (R = 5 Ω):</span>
+                                <span id="txLossStats">U = 220 V → I = 100 A · Hao phí ΔP = 50 000 W</span>
+                                <span class="tx-loss-badge" id="txLossBadge">🔥 Mất điện cực lớn!</span>
+                            </div>
+                            <button type="button" class="pill-btn active-amber" id="txLossToggleBtn" style="white-space:nowrap;">Tăng áp AC lên 22 000 V →</button>
+                        </div>
+
+                        <div class="why-ac-strip reveal d5" style="margin-top:10px;">
                             <span id="acConclusionText"><strong style="color:var(--amber);">Gợi ý:</strong> Bấm nút bên phải sau khi cả lớp bình chọn xong để mở đáp án!</span>
                             <button type="button" class="pill-btn active-amber" id="revealConclusionBtn">Mở kết luận nhanh →</button>
                         </div>
@@ -3613,7 +3831,8 @@
                                             <div class="telemetry-val coral" id="scrubIVal">+2,00 A</div>
                                         </div>
                                     </div>
-                                    <div id="scrubFormulaBox" class="mono" style="margin-top:18px;padding:18px 22px;border-radius:16px;background:#fffbeb;border:1.5px dashed rgba(217,119,6,0.45);font-size:21px;font-weight:700;color:#78350f;text-align:center;">
+                                    <div class="scrub-dir-chip" id="scrubDirBadge">➕ Đang theo chiều dương</div>
+                                    <div id="scrubFormulaBox" class="mono" style="margin-top:12px;padding:16px 22px;border-radius:16px;background:#fffbeb;border:1.5px dashed rgba(217,119,6,0.45);font-size:21px;font-weight:700;color:#78350f;text-align:center;">
                                         i(0 s) = 4·cos(100π·0 + π/3) = +2,00 A
                                     </div>
                                 </div>
@@ -3622,6 +3841,7 @@
                                     <button type="button" class="pill-btn scrub-preset" data-ms="5">t = 5 ms</button>
                                     <button type="button" class="pill-btn scrub-preset" data-ms="10">t = 10 ms</button>
                                     <button type="button" class="pill-btn scrub-preset" data-ms="15">t = 15 ms</button>
+                                    <button type="button" class="pill-btn active-emerald" id="scrubAutoBtn">▶ Tự quét</button>
                                 </div>
                             </div>
                         </div>
@@ -3725,6 +3945,7 @@
                                 <div class="mono" style="font-size:18px;color:var(--amber);font-weight:800;">ĐỘ LỆCH PHA (u so với i)</div>
                                 <div class="mono" style="font-size:30px;font-weight:900;color:var(--amber);margin:4px 0;">Δφ = φᵤ − φᵢ</div>
                                 <div style="font-size:19px;font-weight:700;color:#334155;" id="phaseStateText">u sớm pha π/2 so với i</div>
+                                <div class="phase-elem-badge" id="phaseElemBadge">🔌 Mạch chỉ có L (cuộn cảm thuần)</div>
                             </div>
                         </div>
 
@@ -3736,6 +3957,7 @@
                                     <button type="button" class="pill-btn active-amber phase-preset" data-deg="90">u sớm π/2</button>
                                     <button type="button" class="pill-btn phase-preset" data-deg="-90">u trễ π/2</button>
                                     <button type="button" class="pill-btn phase-preset" data-deg="180">Ngược pha (π)</button>
+                                    <button type="button" class="pill-btn active-emerald" id="phaseAutoBtn">▶ Tự quay</button>
                                 </div>
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 310px;gap:22px;align-items:center;">
@@ -4139,6 +4361,7 @@
                                 <button type="button" class="fq-tab" data-fq="1" id="fqTab1">Câu 2 · Giá trị i và u tại t = 1/300 (s)</button>
                             </div>
                             <div style="display:flex;gap:10px;">
+                                <button type="button" class="pill-btn active-amber" id="fqHintBtn">💡 Gợi ý</button>
                                 <button type="button" class="pill-btn" id="fqRevealBtn">Hiện đáp án</button>
                                 <button type="button" class="pill-btn" id="fqResetBtn">Làm lại</button>
                             </div>
@@ -4146,8 +4369,10 @@
 
                         <div class="fq-card">
                             <div class="fq-question" id="fqQuestion">Câu 1: Biểu thức điện áp tức thời u(t) giữa hai đầu mạch là:</div>
+                            <div class="fq-hint-box" id="fqHintBox"></div>
                             <div class="fq-opts" id="fqOpts"></div>
                             <div class="fq-feedback" id="fqFeedback" style="display:none;"></div>
+                            <div class="fq-champ-banner" id="fqChampBanner">🏆 Tuyệt đỉnh! Cả lớp đã chốt chuẩn 2 / 2 câu vận dụng khó!</div>
                         </div>
 
                         <div class="exercise-actions" style="margin-top:4px;">
@@ -4187,6 +4412,7 @@
                         <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px;">
                             <button type="button" class="pill-btn active" data-goto="0" style="padding:16px 28px;font-size:21px;border-radius:999px;">↺ Về trang bìa</button>
                             <button type="button" class="pill-btn active-emerald" id="outroCheerBtn" style="padding:16px 28px;font-size:21px;border-radius:999px;">🎉 Pháo hoa tri ân!</button>
+                            <button type="button" class="pill-btn" id="outroQrBtn" style="padding:16px 26px;font-size:21px;border-radius:999px;">📲 Mã QR</button>
                             <button type="button" class="pill-btn outro-music-btn" id="outroMusicBtn" style="padding:16px 28px;font-size:21px;border-radius:999px;">
                                 <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
                                 <span id="outroMusicLabel">▶ Phát nhạc</span>
@@ -4254,7 +4480,9 @@
                 <div><kbd>C</kbd></div><span>Bắn 3 cụm pháo giấy cổ vũ</span>
                 <div><kbd>D</kbd></div><span>Bật/tắt bút vẽ ghi chú trực tiếp lên slide</span>
                 <div><kbd>B</kbd></div><span>Màn hình tạm nghỉ / thảo luận lớp</span>
-                <div><kbd>G</kbd></div><span>Mục lục 15 slide &amp; sao chép link chia sẻ</span>
+                <div><kbd>S</kbd></div><span>Đèn Spotlight rọi tiêu điểm theo chuột</span>
+                <div><kbd>Q</kbd></div><span>Mở mã QR quét bài bằng điện thoại</span>
+                <div><kbd>G</kbd></div><span>Mục lục 15 slide, tiến độ &amp; chia sẻ</span>
                 <div><kbd>M</kbd></div><span>Bật/tắt âm thanh phụ (chuyển slide, đếm giờ)</span>
                 <div><kbd>E</kbd></div><span>Chỉnh sửa chữ trực tiếp trên slide</span>
                 <div><kbd>F</kbd></div><span>Toàn màn hình trình duyệt</span>
@@ -4322,12 +4550,39 @@
         <div class="overview-header">
             <div class="overview-title">Mục lục nhanh · 15 slide (Bấm Esc để đóng)</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="pill-btn active" id="openQrFromOvBtn" title="Hiện mã QR quét bằng điện thoại (Q)">📲 Mã QR</button>
                 <button type="button" class="pill-btn" id="copyShareLinkBtn" title="Sao chép đường dẫn bài thuyết trình để gửi bạn bè">🔗 Sao chép link</button>
                 <button type="button" class="pill-btn" id="resetDeckBtn" title="Xoá hết phiếu bình chọn, điểm trắc nghiệm và về Slide 01">↺ Đặt lại toàn bộ bài</button>
                 <button type="button" class="pill-btn" id="closeOverviewBtn">✕ Đóng</button>
             </div>
         </div>
         <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+
+    <!-- V22 Projector Spotlight Overlay (S key) -->
+    <div class="spotlight-overlay" id="spotlightOverlay" aria-hidden="true"></div>
+    <div class="spotlight-hint" id="spotlightHint" aria-hidden="true">🔦 Spotlight đang bật — bấm S hoặc Esc để tắt</div>
+
+    <!-- V22 Scannable Inline Vector QR Modal (Q key) -->
+    <div class="qr-overlay" id="qrOverlay" role="dialog" aria-modal="true" aria-label="Mã QR mở bài thuyết trình trên điện thoại">
+        <div class="qr-card">
+            <div style="font-size:22px;font-weight:900;color:#0f172a;">📲 Quét mã mở trên điện thoại</div>
+            <div style="font-size:14.5px;color:var(--text-secondary);margin-top:4px;">Dùng camera iPhone / Android hoặc Zalo quét trực tiếp</div>
+            <div class="qr-box"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="248" height="248" viewBox="0 0 29 29">
+	<!-- Created with https://api.qrserver.com (QR Code API, see goQR.me/api for information) -->
+	<title>QR Code</title>
+	<desc>https://buinhatcuong.github.io/li-chuyen-de-1/</desc>
+	<rect style="fill:rgb(255, 255, 255);fill-opacity:1" x="0" y="0" width="29" height="29" />
+	<g id="elements">
+		<path style="fill:rgb(0, 0, 0)" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 12,0 l 1,0 0,1 -1,0 z M 14,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 17,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 24,0 l 1,0 0,1 -1,0 z M 25,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 27,0 l 1,0 0,1 -1,0 z M 28,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 14,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 22,1 l 1,0 0,1 -1,0 z M 28,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 15,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 20,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 25,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 13,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 24,3 l 1,0 0,1 -1,0 z M 25,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 28,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 13,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 19,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 25,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 11,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 16,5 l 1,0 0,1 -1,0 z M 22,5 l 1,0 0,1 -1,0 z M 28,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 23,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 25,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 27,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 14,7 l 1,0 0,1 -1,0 z M 18,7 l 1,0 0,1 -1,0 z M 19,7 l 1,0 0,1 -1,0 z M 20,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 13,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 15,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 21,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 27,8 l 1,0 0,1 -1,0 z M 1,9 l 1,0 0,1 -1,0 z M 2,9 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 10,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 16,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 18,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 21,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 24,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 5,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 8,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 14,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 18,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 22,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 3,11 l 1,0 0,1 -1,0 z M 4,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 12,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 15,11 l 1,0 0,1 -1,0 z M 16,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 20,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 23,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 27,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 3,12 l 1,0 0,1 -1,0 z M 4,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 25,12 l 1,0 0,1 -1,0 z M 26,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 5,13 l 1,0 0,1 -1,0 z M 9,13 l 1,0 0,1 -1,0 z M 13,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 20,13 l 1,0 0,1 -1,0 z M 21,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 24,13 l 1,0 0,1 -1,0 z M 28,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 1,14 l 1,0 0,1 -1,0 z M 3,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 10,14 l 1,0 0,1 -1,0 z M 11,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 21,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 24,14 l 1,0 0,1 -1,0 z M 25,14 l 1,0 0,1 -1,0 z M 26,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 7,15 l 1,0 0,1 -1,0 z M 8,15 l 1,0 0,1 -1,0 z M 9,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 15,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 27,15 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 3,16 l 1,0 0,1 -1,0 z M 4,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 8,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 25,16 l 1,0 0,1 -1,0 z M 26,16 l 1,0 0,1 -1,0 z M 0,17 l 1,0 0,1 -1,0 z M 1,17 l 1,0 0,1 -1,0 z M 2,17 l 1,0 0,1 -1,0 z M 7,17 l 1,0 0,1 -1,0 z M 8,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 12,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 18,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 22,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 24,17 l 1,0 0,1 -1,0 z M 26,17 l 1,0 0,1 -1,0 z M 28,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 7,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 9,18 l 1,0 0,1 -1,0 z M 10,18 l 1,0 0,1 -1,0 z M 14,18 l 1,0 0,1 -1,0 z M 15,18 l 1,0 0,1 -1,0 z M 17,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 24,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 5,19 l 1,0 0,1 -1,0 z M 7,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 15,19 l 1,0 0,1 -1,0 z M 16,19 l 1,0 0,1 -1,0 z M 18,19 l 1,0 0,1 -1,0 z M 19,19 l 1,0 0,1 -1,0 z M 20,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 27,19 l 1,0 0,1 -1,0 z M 0,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 5,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 7,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 10,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 12,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 14,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 18,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 20,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 22,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 24,20 l 1,0 0,1 -1,0 z M 26,20 l 1,0 0,1 -1,0 z M 27,20 l 1,0 0,1 -1,0 z M 28,20 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 18,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 25,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 27,21 l 1,0 0,1 -1,0 z M 28,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 1,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 17,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 25,22 l 1,0 0,1 -1,0 z M 26,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 6,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 20,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 27,23 l 1,0 0,1 -1,0 z M 28,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 21,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 0,25 l 1,0 0,1 -1,0 z M 2,25 l 1,0 0,1 -1,0 z M 3,25 l 1,0 0,1 -1,0 z M 4,25 l 1,0 0,1 -1,0 z M 6,25 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 9,25 l 1,0 0,1 -1,0 z M 10,25 l 1,0 0,1 -1,0 z M 11,25 l 1,0 0,1 -1,0 z M 12,25 l 1,0 0,1 -1,0 z M 17,25 l 1,0 0,1 -1,0 z M 18,25 l 1,0 0,1 -1,0 z M 19,25 l 1,0 0,1 -1,0 z M 23,25 l 1,0 0,1 -1,0 z M 25,25 l 1,0 0,1 -1,0 z M 26,25 l 1,0 0,1 -1,0 z M 27,25 l 1,0 0,1 -1,0 z M 28,25 l 1,0 0,1 -1,0 z M 0,26 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 9,26 l 1,0 0,1 -1,0 z M 14,26 l 1,0 0,1 -1,0 z M 15,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 18,26 l 1,0 0,1 -1,0 z M 19,26 l 1,0 0,1 -1,0 z M 21,26 l 1,0 0,1 -1,0 z M 22,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 25,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 27,26 l 1,0 0,1 -1,0 z M 0,27 l 1,0 0,1 -1,0 z M 6,27 l 1,0 0,1 -1,0 z M 8,27 l 1,0 0,1 -1,0 z M 10,27 l 1,0 0,1 -1,0 z M 14,27 l 1,0 0,1 -1,0 z M 16,27 l 1,0 0,1 -1,0 z M 19,27 l 1,0 0,1 -1,0 z M 20,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 25,27 l 1,0 0,1 -1,0 z M 27,27 l 1,0 0,1 -1,0 z M 0,28 l 1,0 0,1 -1,0 z M 1,28 l 1,0 0,1 -1,0 z M 2,28 l 1,0 0,1 -1,0 z M 3,28 l 1,0 0,1 -1,0 z M 4,28 l 1,0 0,1 -1,0 z M 5,28 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 8,28 l 1,0 0,1 -1,0 z M 9,28 l 1,0 0,1 -1,0 z M 11,28 l 1,0 0,1 -1,0 z M 12,28 l 1,0 0,1 -1,0 z M 13,28 l 1,0 0,1 -1,0 z M 17,28 l 1,0 0,1 -1,0 z M 19,28 l 1,0 0,1 -1,0 z M 22,28 l 1,0 0,1 -1,0 z M 24,28 l 1,0 0,1 -1,0 z M 26,28 l 1,0 0,1 -1,0 z " />
+	</g>
+</svg></div>
+            <div class="qr-url">https://buinhatcuong.github.io/li-chuyen-de-1/</div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+                <button type="button" class="pill-btn active" id="qrCopyBtn">🔗 Chép link</button>
+                <button type="button" class="pill-btn" id="qrCloseBtn">✕ Đóng</button>
+            </div>
+        </div>
     </div>
 
     <!-- V21 Live Annotation Whiteboard Overlay (D key) -->
@@ -4903,6 +5158,15 @@
 
             scrubTVal.textContent = `${scrubMs % 1 === 0 ? scrubMs : scrubMs.toFixed(1).replace('.', ',')} ms`;
             scrubIVal.textContent = `${curVal >= 0 ? '+' : '−'}${Math.abs(curVal).toFixed(2).replace('.', ',')} A`;
+            const dBadge = document.getElementById('scrubDirBadge');
+            if (dBadge) {
+                dBadge.classList.remove('is-zero', 'is-neg');
+                if (curVal >= 3.92) dBadge.textContent = '⬆ Cực đại dương (+I₀ = +4 A)';
+                else if (curVal <= -3.92) { dBadge.textContent = '⬇ Cực đại âm (−I₀ = −4 A)'; dBadge.classList.add('is-neg'); }
+                else if (Math.abs(curVal) < 0.25) { dBadge.textContent = '🔄 Đúng lúc đổi chiều (i = 0)!'; dBadge.classList.add('is-zero'); }
+                else if (curVal > 0) dBadge.textContent = '➕ Đang chạy theo chiều dương';
+                else { dBadge.textContent = '➖ Đang chạy theo chiều âm'; dBadge.classList.add('is-neg'); }
+            }
             const fBox = document.getElementById('scrubFormulaBox');
             if (fBox) {
                 const tSec = (scrubMs / 1000).toFixed(4).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
@@ -5446,6 +5710,14 @@
             else if (Math.abs(phaseDeg) === 180) st.textContent = 'u và i ngược pha (|Δφ| = π)';
             else if (phaseDeg > 0) st.textContent = `u sớm pha ${absR} so với i`;
             else st.textContent = `u trễ pha ${absR} so với i`;
+            const eBadge = document.getElementById('phaseElemBadge');
+            if (eBadge) {
+                if (phaseDeg === 0) eBadge.textContent = '⚡ Mạch chỉ có điện trở thuần R (cùng pha)';
+                else if (phaseDeg === 90) eBadge.textContent = '🧲 Mạch chỉ có cuộn cảm thuần L (u sớm π/2)';
+                else if (phaseDeg === -90) eBadge.textContent = '🔋 Mạch chỉ có tụ điện C (u trễ π/2)';
+                else if (Math.abs(phaseDeg) === 180) eBadge.textContent = '↔ Ngược pha hoàn toàn (|Δφ| = π)';
+                else eBadge.textContent = '🔬 Mạch RLC tổng quát (lệch pha bất kì)';
+            }
             document.querySelectorAll('.phase-preset').forEach(b => b.classList.toggle('active-amber', parseInt(b.dataset.deg, 10) === phaseDeg));
         }
         document.getElementById('phaseSlider').addEventListener('input', e => { phaseDeg = parseInt(e.target.value, 10); updatePhaseUI(); });
@@ -5931,6 +6203,15 @@
             }
             const score = fqState.solved.filter(Boolean).length;
             document.getElementById('fqScorePill').innerHTML = `Điểm đúng: <strong>${score} / ${finalQuizData.length}</strong>`;
+            const fqc = document.getElementById('fqChampBanner');
+            if (fqc) fqc.classList.toggle('show', score === finalQuizData.length);
+            const fqh = document.getElementById('fqHintBox');
+            if (fqh && fqState.showHint !== undefined) {
+                fqh.classList.toggle('show', !!fqState.showHint[idx] && !locked);
+                fqh.textContent = idx === 0
+                    ? '💡 Gợi ý công thức: Tìm U₀ = U·√2 và φᵤ = φᵢ + π/2 (giữ nguyên ω = 100π rad/s).'
+                    : '💡 Gợi ý công thức: Thế t = 1/300 s vào hàm cos của i(t) và u(t) (máy để chế độ RAD!).';
+            }
             finalQuizData.forEach((it, i) => {
                 const t = document.getElementById(`fqTab${i}`);
                 if (!t) return;
@@ -7184,6 +7465,192 @@
                 } else if (e.key === 'Escape') {
                     if (bCurtain && bCurtain.classList.contains('open')) toggleBlackout(false);
                     else if (drawOn) setDrawMode(false);
+                }
+            });
+        })();
+
+
+        /* ==========================================================
+           V22: TRANSFORMER LOSS PROOF, AUTO-SCAN, AUTO-PHASE,
+                HINT TOGGLE, QR MODAL (Q), SPOTLIGHT (S), OV BADGES
+           ========================================================== */
+        (function initV22() {
+            // --- 1. Slide 02 Transformer Loss Proof (P = 22 kW, R = 5 Ω) ---
+            let txHV = false;
+            const txStrip = document.getElementById('txLossStrip');
+            const txStats = document.getElementById('txLossStats');
+            const txBadge = document.getElementById('txLossBadge');
+            const txBtn = document.getElementById('txLossToggleBtn');
+            if (txBtn && txStrip && txStats && txBadge) {
+                txBtn.addEventListener('click', () => {
+                    txHV = !txHV;
+                    txStrip.classList.toggle('is-hv', txHV);
+                    if (txHV) {
+                        txStats.textContent = 'U = 22 000 V → I = 1 A · Hao phí ΔP = 5 W';
+                        txBadge.textContent = '✓ Giảm đúng 10 000 lần!';
+                        txBtn.textContent = '← Hạ về 220 V so sánh';
+                        txBtn.classList.remove('active-amber');
+                        txBtn.classList.add('active-emerald');
+                    } else {
+                        txStats.textContent = 'U = 220 V → I = 100 A · Hao phí ΔP = 50 000 W';
+                        txBadge.textContent = '🔥 Mất điện cực lớn!';
+                        txBtn.textContent = 'Tăng áp AC lên 22 000 V →';
+                        txBtn.classList.add('active-amber');
+                        txBtn.classList.remove('active-emerald');
+                    }
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 2. Slide 06 Auto-Scan Playback (0 -> 20 ms) ---
+            const scrubAutoBtn = document.getElementById('scrubAutoBtn');
+            let scrubIv = null;
+            function stopScrubAuto() {
+                if (scrubIv) { clearInterval(scrubIv); scrubIv = null; }
+                if (scrubAutoBtn) scrubAutoBtn.textContent = '▶ Tự quét';
+            }
+            if (scrubAutoBtn && typeof scrubSlider !== 'undefined' && scrubSlider) {
+                scrubAutoBtn.addEventListener('click', () => {
+                    if (scrubIv) { stopScrubAuto(); return; }
+                    scrubAutoBtn.textContent = '⏸ Dừng';
+                    scrubIv = setInterval(() => {
+                        if (typeof deck !== 'undefined' && deck.current !== 5) { stopScrubAuto(); return; }
+                        let v = parseFloat(scrubSlider.value) + 0.5;
+                        if (v > 20) v = 0;
+                        scrubSlider.value = String(v);
+                        scrubMs = v;
+                        if (typeof drawScrubGraph === 'function') drawScrubGraph();
+                    }, 90);
+                });
+            }
+
+            // --- 3. Slide 08 Auto Phase Sweep (-180 -> +180 deg) ---
+            const phaseAutoBtn = document.getElementById('phaseAutoBtn');
+            let phaseIv = null, phaseDir = 1;
+            function stopPhaseAuto() {
+                if (phaseIv) { clearInterval(phaseIv); phaseIv = null; }
+                if (phaseAutoBtn) phaseAutoBtn.textContent = '▶ Tự quay';
+            }
+            if (phaseAutoBtn) {
+                phaseAutoBtn.addEventListener('click', () => {
+                    if (phaseIv) { stopPhaseAuto(); return; }
+                    phaseAutoBtn.textContent = '⏸ Dừng';
+                    phaseIv = setInterval(() => {
+                        if (typeof deck !== 'undefined' && deck.current !== 7) { stopPhaseAuto(); return; }
+                        phaseDeg += 15 * phaseDir;
+                        if (phaseDeg >= 180) { phaseDeg = 180; phaseDir = -1; }
+                        if (phaseDeg <= -180) { phaseDeg = -180; phaseDir = 1; }
+                        if (typeof updatePhaseUI === 'function') updatePhaseUI();
+                    }, 280);
+                });
+            }
+
+            // --- 4. Slide 14 Formula-Only Hint Toggle ---
+            if (typeof fqState !== 'undefined') fqState.showHint = [false, false];
+            const fqHintBtn = document.getElementById('fqHintBtn');
+            if (fqHintBtn && typeof fqState !== 'undefined') {
+                fqHintBtn.addEventListener('click', () => {
+                    fqState.showHint[fqState.idx] = !fqState.showHint[fqState.idx];
+                    if (typeof renderFinalQuiz === 'function') renderFinalQuiz();
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+            const fqResetOrig = document.getElementById('fqResetBtn');
+            if (fqResetOrig && typeof fqState !== 'undefined') {
+                fqResetOrig.addEventListener('click', () => { fqState.showHint = [false, false]; });
+            }
+
+            // --- 5. Clickable Slide Counter -> Open Overview ---
+            const scEl = document.getElementById('slideCounter');
+            if (scEl) scEl.addEventListener('click', () => { if (typeof deck !== 'undefined') deck.toggleOverview(true); });
+
+            // --- 6. Overview Card Solved ✓ Badges (Slide 11 & Slide 14) ---
+            const ovBtn = document.getElementById('overviewBtn');
+            function syncOvBadges() {
+                const cards = document.querySelectorAll('#overviewGrid .ov-card');
+                if (cards.length < 15) return;
+                const pairs = [
+                    [10, typeof qState !== 'undefined' && qState.solved.every(Boolean)],
+                    [13, typeof fqState !== 'undefined' && fqState.solved.every(Boolean)]
+                ];
+                pairs.forEach(pair => {
+                    const card = cards[pair[0]];
+                    if (!card) return;
+                    let b = card.querySelector('.ov-done-badge');
+                    if (pair[1] && !b) {
+                        b = document.createElement('span');
+                        b.className = 'ov-done-badge';
+                        b.textContent = '✓';
+                        card.appendChild(b);
+                    } else if (!pair[1] && b) {
+                        b.remove();
+                    }
+                });
+            }
+            if (ovBtn) ovBtn.addEventListener('click', () => setTimeout(syncOvBadges, 20));
+            if (scEl) scEl.addEventListener('click', () => setTimeout(syncOvBadges, 20));
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'g' || e.key === 'G') setTimeout(syncOvBadges, 30);
+            });
+
+            // --- 7. QR Code Modal (Q key / Slide 15 / Overview) ---
+            const qrOv = document.getElementById('qrOverlay');
+            function toggleQr(force) {
+                if (!qrOv) return;
+                const next = typeof force === 'boolean' ? force : !qrOv.classList.contains('open');
+                qrOv.classList.toggle('open', next);
+            }
+            const oQr = document.getElementById('outroQrBtn');
+            if (oQr) oQr.addEventListener('click', () => toggleQr(true));
+            const ovQr = document.getElementById('openQrFromOvBtn');
+            if (ovQr) ovQr.addEventListener('click', () => {
+                if (typeof deck !== 'undefined') deck.toggleOverview(false);
+                toggleQr(true);
+            });
+            const qrClose = document.getElementById('qrCloseBtn');
+            if (qrClose) qrClose.addEventListener('click', () => toggleQr(false));
+            if (qrOv) qrOv.addEventListener('click', (e) => { if (e.target === qrOv) toggleQr(false); });
+            const qrCopy = document.getElementById('qrCopyBtn');
+            if (qrCopy) {
+                qrCopy.addEventListener('click', () => {
+                    const url = 'https://buinhatcuong.github.io/li-chuyen-de-1/';
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(() => {
+                            const prev = qrCopy.textContent;
+                            qrCopy.textContent = '✓ Đã chép!';
+                            setTimeout(() => { qrCopy.textContent = prev; }, 1500);
+                        }).catch(() => prompt('Sao chép đường dẫn:', url));
+                    } else prompt('Sao chép đường dẫn:', url);
+                });
+            }
+
+            // --- 8. Projector Spotlight Beam (S key) ---
+            const spOv = document.getElementById('spotlightOverlay');
+            const spHint = document.getElementById('spotlightHint');
+            let spOn = false;
+            function toggleSpot(force) {
+                spOn = typeof force === 'boolean' ? force : !spOn;
+                if (spOv) spOv.classList.toggle('open', spOn);
+                if (spHint) spHint.classList.toggle('open', spOn);
+            }
+            window.addEventListener('pointermove', (e) => {
+                if (!spOn || !spOv) return;
+                spOv.style.setProperty('--sx', e.clientX + 'px');
+                spOv.style.setProperty('--sy', e.clientY + 'px');
+            }, { passive: true });
+
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (e.key === 's' || e.key === 'S') {
+                    e.preventDefault();
+                    toggleSpot();
+                } else if (e.key === 'q' || e.key === 'Q') {
+                    e.preventDefault();
+                    toggleQr();
+                } else if (e.key === 'Escape') {
+                    if (qrOv && qrOv.classList.contains('open')) toggleQr(false);
+                    if (spOn) toggleSpot(false);
                 }
             });
         })();
