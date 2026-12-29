@@ -5576,6 +5576,7 @@
                         if (typeof toggleNotes === 'function') toggleNotes(false);
                         if (typeof toggleShortcuts === 'function') toggleShortcuts(false);
                         cinema.close(false);
+                        if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
                         return;
                     }
                     if (e.key === 'g' || e.key === 'G') { this.toggleOverview(); return; }
@@ -8073,10 +8074,19 @@
                 const qEl = document.getElementById('outroStatQuiz');
                 const fEl = document.getElementById('outroStatFinal');
                 if (qEl && typeof qState !== 'undefined') {
-                    qEl.textContent = qState.solved.filter(Boolean).length + ' / ' + quizData.length;
+                    const qn = qState.solved.filter(Boolean).length;
+                    const qDone = qn >= quizData.length;
+                    qEl.textContent = qn + ' / ' + quizData.length + (qDone ? ' ✓' : '');
+                    const qPill = qEl.closest ? qEl.closest('.outro-stat-pill') : null;
+                    if (qPill) {
+                        qPill.classList.toggle('emerald', qDone);
+                        qPill.classList.toggle('amber', !qDone);
+                    }
                 }
                 if (fEl && typeof fqState !== 'undefined') {
-                    fEl.textContent = fqState.solved.filter(Boolean).length + ' / ' + finalQuizData.length;
+                    const fn = fqState.solved.filter(Boolean).length;
+                    const fDone = fn >= finalQuizData.length;
+                    fEl.textContent = fn + ' / ' + finalQuizData.length + (fDone ? ' ✓' : '');
                 }
                 const tp = document.getElementById('outroStatTimePill');
                 const tv = document.getElementById('outroStatTime');
@@ -9637,6 +9647,19 @@
             tp.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTimer(); }
             });
+        })();
+
+
+        /* ==========================================================
+           V41: CLEAR LINGERING FOCUS ON ESC & SYNC S15 ✓ BADGES
+           ========================================================== */
+        (function initV41() {
+            const rb = document.getElementById('resetDeckBtn');
+            if (rb) {
+                rb.addEventListener('click', () => {
+                    if (typeof window.__syncOutroStats === 'function') window.__syncOutroStats();
+                });
+            }
         })();
 
     </script>
