@@ -5678,7 +5678,7 @@
                 if (!window.__visitedSlides) window.__visitedSlides = new Set([next]);
                 window.__visitedSlides.add(next);
                 if (typeof window.__syncNotesNav === 'function') window.__syncNotesNav(next, this.total);
-                if (next !== 10 && typeof resetTimer === 'function') resetTimer();
+                if (next !== 10 && typeof window.__safeResetQuizTimer === 'function') window.__safeResetQuizTimer();
                 if (typeof window.__syncOutroStats === 'function' && next === this.total - 1) {
                     window.__syncOutroStats();
                 }
@@ -7055,6 +7055,7 @@
             timerVal.textContent = '15s'; timerBtn.classList.remove('urgent');
             syncTimerRing();
         }
+        window.__safeResetQuizTimer = resetTimer;
         timerBtn.addEventListener('click', () => {
             if (timerId) { resetTimer(); return; }
             timerSec = 15; timerVal.textContent = '15s'; syncTimerRing();
