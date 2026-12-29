@@ -4136,6 +4136,8 @@
             -webkit-tap-highlight-color: transparent;
         }
         #ex1Steps .step-card { cursor: pointer; pointer-events: auto !important; }
+        #scrubCanvas { cursor: ew-resize; touch-action: none; }
+        #freqCanvas { cursor: pointer; }
 
     </style>
 </head>
@@ -8005,6 +8007,7 @@
                 da.textContent = drills[drillIdx].a;
                 da.style.display = 'none';
                 drb.textContent = 'Hiện đáp án';
+                if (dnb) dnb.textContent = '🎲 Đề nhanh (' + (drillIdx + 1) + '/' + drills.length + ')';
             }
             if (drb && da) {
                 drb.addEventListener('click', () => {
@@ -9254,6 +9257,82 @@
                     }
                 });
             });
+        })();
+
+
+        /* ==========================================================
+           V33: DIRECT GRAPH SCRUB (SLIDE 6), CLICK-CYCLE FREQ (SLIDE 7),
+                COMPLETE RESET COVERAGE FOR V30-V32 STATES
+           ========================================================== */
+        (function initV33() {
+            // --- 1. Slide 06 Direct Click / Drag on #scrubCanvas ---
+            const sc = document.getElementById('scrubCanvas');
+            if (sc && typeof scrubSlider !== 'undefined' && scrubSlider) {
+                let dragging = false;
+                const scrubFromEvent = (e) => {
+                    const rect = sc.getBoundingClientRect();
+                    if (rect.width <= 0) return;
+                    const cx = ((e.clientX - rect.left) / rect.width) * sc.width;
+                    const padL = 62, padR = 26;
+                    const ratio = Math.max(0, Math.min(1, (cx - padL) / (sc.width - padL - padR)));
+                    const snapped = Math.round(ratio * 40) / 2; // 0..20 ms in 0.5 ms steps
+                    scrubSlider.value = String(snapped);
+                    scrubMs = snapped;
+                    if (typeof scrubPresets !== 'undefined') {
+                        scrubPresets.forEach(b => b.classList.toggle('active', parseFloat(b.dataset.ms) === snapped));
+                    }
+                    if (typeof drawScrubGraph === 'function') drawScrubGraph();
+                };
+                sc.title = 'Chạm hoặc kéo trực tiếp trên đồ thị để dò thời điểm t (0 → 20 ms)';
+                sc.addEventListener('pointerdown', (e) => {
+                    dragging = true;
+                    try { sc.setPointerCapture(e.pointerId); } catch (_) {}
+                    scrubFromEvent(e);
+                });
+                sc.addEventListener('pointermove', (e) => {
+                    if (!dragging) return;
+                    scrubFromEvent(e);
+                });
+                const stopDrag = () => { dragging = false; };
+                sc.addEventListener('pointerup', stopDrag);
+                sc.addEventListener('pointercancel', stopDrag);
+            }
+
+            // --- 2. Slide 07 Click #freqCanvas to Cycle 25 -> 50 -> 60 -> 100 Hz ---
+            const fc = document.getElementById('freqCanvas');
+            if (fc) {
+                fc.title = 'Chạm vào đồ thị để chuyển nhanh 25 → 50 → 60 → 100 Hz';
+                fc.addEventListener('click', () => {
+                    const btns = Array.from(document.querySelectorAll('.freq-preset'));
+                    if (btns.length === 0) return;
+                    const curIdx = btns.findIndex(b => b.classList.contains('active'));
+                    const nxt = btns[(curIdx + 1) % btns.length];
+                    if (nxt) nxt.click();
+                });
+            }
+
+            // --- 3. Extend Global Reset Button to Cover V30-V32 Interactive States ---
+            const rb = document.getElementById('resetDeckBtn');
+            if (rb) {
+                rb.addEventListener('click', () => {
+                    // Slide 03 & Slide 13 pause states
+                    if (window.__simPaused) {
+                        const pb = document.getElementById('btnSimPause');
+                        if (pb) pb.click();
+                    }
+                    window.__ex1Paused = false;
+                    window.__ex1Frozen = 0;
+                    // Slide 09 resistor back to 100 Ω
+                    window.__rmsResistor = 100;
+                    // Slide 10 safety T/F reset
+                    const tfr = document.getElementById('tfResetBtn');
+                    if (tfr) tfr.click();
+                    // Slide 12 exam-trap cards back to base text
+                    document.querySelectorAll('.s12-trap-card.is-trap-shown').forEach(c => c.click());
+                    // Slide 14 checked fact chips
+                    document.querySelectorAll('.fq-r-chip.is-checked').forEach(c => c.classList.remove('is-checked'));
+                });
+            }
         })();
 
     </script>
