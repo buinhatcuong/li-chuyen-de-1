@@ -1161,7 +1161,8 @@
         }
         .overview-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
         @media (max-width: 768px) {
-            .overview-overlay { padding: 18px 16px 32px; }
+            .overview-overlay { padding: 18px 16px 32px; background: #eef6ff !important; z-index: 1500; }
+            .notes-drawer { max-height: 46vh; overflow-y: auto; bottom: 84px; }
             .overview-header { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 14px; }
             .overview-title { font-size: 17px; line-height: 1.35; }
             .overview-header > div:last-child { gap: 7px !important; }
@@ -8125,6 +8126,7 @@
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 };
                 gPill.addEventListener('click', cycleGrid);
+                window.__resetHeroGrid = function() { gridIdx = 0; gText.innerHTML = grids[0]; };
                 gPill.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleGrid(); }
                 });
@@ -9495,6 +9497,34 @@
                     c.classList.toggle('current', i === 0);
                     c.classList.toggle('is-visited', vs.has(i));
                 });
+            });
+        })();
+
+
+        /* ==========================================================
+           V36: COMPLETE 100% GLOBAL RESET (SLIDE 01 GRID & SLIDE 03 AC)
+           ========================================================== */
+        (function initV36() {
+            const rb = document.getElementById('resetDeckBtn');
+            if (!rb) return;
+            rb.addEventListener('click', () => {
+                // Slide 01 international grid pill back to Vietnam (silent)
+                if (typeof window.__resetHeroGrid === 'function') window.__resetHeroGrid();
+                // Slide 03 simulation back to AC, I0 = 3.0 A, f = 1.0x
+                if (typeof acdc !== 'undefined' && acdc.mode !== 'AC') {
+                    const acBtn = document.getElementById('btnSimAC');
+                    if (acBtn) acBtn.click();
+                }
+                const ampEl = document.getElementById('simAmpSlider');
+                if (ampEl && ampEl.value !== '3') {
+                    ampEl.value = '3';
+                    ampEl.dispatchEvent(new Event('input'));
+                }
+                const frqEl = document.getElementById('simFreqSlider');
+                if (frqEl && frqEl.value !== '1') {
+                    frqEl.value = '1';
+                    frqEl.dispatchEvent(new Event('input'));
+                }
             });
         })();
 
