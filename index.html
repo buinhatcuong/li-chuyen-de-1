@@ -1168,15 +1168,17 @@
         .overview-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
         @media (max-width: 768px) {
             .overview-overlay { padding: 18px 16px 32px; background: #eef6ff !important; z-index: 2000; }
-            .qr-overlay { padding: 16px; }
+            .qr-overlay { padding: 16px !important; }
             .qr-card { padding: 22px 14px !important; }
             .qr-card > div:first-child { font-size: 18px !important; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
             .qr-card .qr-url { font-size: 10.6px !important; white-space: nowrap; word-break: normal; letter-spacing: -0.02em; }
             .qr-card .pill-btn { white-space: nowrap; font-size: 14px; padding: 9px 18px; }
-            .shortcuts-overlay { padding: 14px; }
+            .shortcuts-overlay { padding: 14px !important; }
             .shortcuts-card { padding: 18px 16px !important; max-height: 82vh; overflow-y: auto; }
-            .shortcuts-grid { grid-template-columns: 108px 1fr; gap: 8px 10px; font-size: 13px; }
-            .notes-drawer { max-height: 46vh; overflow-y: auto; bottom: 84px; }
+            .shortcuts-grid { grid-template-columns: 108px 1fr !important; gap: 8px 10px !important; font-size: 13px !important; }
+            .spinner-overlay { padding: 16px !important; }
+            .spinner-card { padding: 24px 20px !important; }
+            .notes-drawer { max-height: 46vh; overflow-y: auto; bottom: 84px !important; }
             .overview-header { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 14px; }
             .overview-title { font-size: 17px; line-height: 1.35; }
             .overview-header > div:last-child { gap: 7px !important; }
