@@ -5341,7 +5341,7 @@
     <!-- Overview Modal -->
     <div class="overview-overlay" id="overviewOverlay" role="dialog" aria-modal="true" aria-label="Mục lục slide">
         <div class="overview-header">
-            <div class="overview-title">Mục lục nhanh · 15 slide · <span id="ovVisitedBadge" style="color:var(--emerald);font-family:var(--font-mono);font-size:0.9em;">Đã xem: 1 / 15</span> (Bấm Esc để đóng)</div>
+            <div class="overview-title">Mục lục nhanh · 15 slide · <span id="ovVisitedBadge" style="color:var(--emerald);font-family:var(--font-mono);font-size:0.9em;">Đã xem: 1 / 15</span><span id="ovScoreBadge" style="display:none;color:var(--amber);font-family:var(--font-mono);font-size:0.86em;"></span> (Bấm Esc để đóng)</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="button" class="pill-btn" id="autoPlayBtn" title="Tự chuyển slide mỗi 8 giây (dùng cho màn hình trưng bày)">▶ Tự chạy 8s</button>
                 <button type="button" class="pill-btn active-amber" id="txLevelBtn" title="Đổi mức độ hiệu ứng chuyển cảnh">⚡ Hiệu ứng: Cực đại</button>
@@ -5644,6 +5644,7 @@
                     });
                     const ovb = document.getElementById('ovVisitedBadge');
                     if (ovb) ovb.textContent = 'Đã xem: ' + vs.size + ' / ' + this.total;
+                    if (typeof window.__syncOvScore === 'function') window.__syncOvScore();
                 }
             }
 
@@ -8157,6 +8158,7 @@
             const bOrb = document.getElementById('gridBulbOrb');
             const bLbl = document.getElementById('gridBulbLbl');
             if (bBtn && bOrb && bLbl) {
+                window.__resetS10Blink = function() { if (slowMo) bBtn.click(); };
                 bBtn.addEventListener('click', () => {
                     slowMo = !slowMo;
                     bBtn.textContent = slowMo ? '👁 Thực tế 50 Hz' : '🐢 Quay chậm 50×';
@@ -8822,6 +8824,13 @@
             ];
             let mIdx = 0;
             if (meterSvg && meterNeedle && meterTxt) {
+                window.__resetS10Meter = function() {
+                    mIdx = 0;
+                    const st = meterStates[0];
+                    meterNeedle.setAttribute('x2', String(st.x2));
+                    meterNeedle.setAttribute('y2', String(st.y2));
+                    meterTxt.textContent = st.txt;
+                };
                 const cycleMeter = () => {
                     mIdx = (mIdx + 1) % meterStates.length;
                     const st = meterStates[mIdx];
@@ -9526,6 +9535,37 @@
                     frqEl.dispatchEvent(new Event('input'));
                 }
             });
+        })();
+
+
+        /* ==========================================================
+           V37: OVERVIEW LIVE SCORE BADGE & SLIDE 10 METER/BLINK RESET
+           ========================================================== */
+        (function initV37() {
+            window.__syncOvScore = function() {
+                const sb = document.getElementById('ovScoreBadge');
+                if (!sb) return;
+                const qSolved = (typeof qState !== 'undefined' && qState.solved) ? qState.solved.filter(Boolean).length : 0;
+                const fSolved = (typeof fqState !== 'undefined' && fqState.solved) ? fqState.solved.filter(Boolean).length : 0;
+                const qTotal = (typeof quizData !== 'undefined') ? quizData.length : 5;
+                const fTotal = (typeof finalQuizData !== 'undefined') ? finalQuizData.length : 2;
+                if (qSolved === 0 && fSolved === 0) {
+                    sb.style.display = 'none';
+                    sb.textContent = '';
+                } else {
+                    sb.style.display = 'inline';
+                    sb.textContent = ' · Quiz ' + qSolved + '/' + qTotal + ' · Chốt ' + fSolved + '/' + fTotal;
+                }
+            };
+
+            const rb = document.getElementById('resetDeckBtn');
+            if (rb) {
+                rb.addEventListener('click', () => {
+                    if (typeof window.__resetS10Meter === 'function') window.__resetS10Meter();
+                    if (typeof window.__resetS10Blink === 'function') window.__resetS10Blink();
+                    if (typeof window.__syncOvScore === 'function') window.__syncOvScore();
+                });
+            }
         })();
 
     </script>
