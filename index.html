@@ -4137,7 +4137,9 @@
         }
         #ex1Steps .step-card { cursor: pointer; pointer-events: auto !important; }
         #scrubCanvas { cursor: ew-resize; touch-action: none; }
-        #freqCanvas { cursor: pointer; }
+        #freqCanvas, #phasorCanvas, #rmsBulbCanvas { cursor: pointer; }
+        #notesPrevBtn, #notesNextBtn { user-select: none; touch-action: manipulation; padding: 4px 9px; }
+        #notesPrevBtn:disabled, #notesNextBtn:disabled { opacity: 0.35; cursor: default; }
 
     </style>
 </head>
@@ -5189,7 +5191,7 @@
                         </h2>
                         <p class="reveal d3" style="font-size:30px;color:var(--text-secondary);margin-top:4px;">Mời cô/thầy và cả lớp đặt câu hỏi giao lưu cùng tổ chúng em ✨</p>
                         <div class="outro-stats-row reveal d4" id="outroStats">
-                            <span class="outro-stat-pill">⚡ Đã xem: <strong>15 / 15 slide</strong></span>
+                            <span class="outro-stat-pill is-link" id="outroStatVisitedPill" role="button" tabindex="0" title="Bấm để mở mục lục 15 slide (G)">⚡ Đã xem: <strong id="outroStatVisited">1 / 15 slide</strong></span>
                             <span class="outro-stat-pill amber is-link" data-goto="10" title="Bấm để xem lại Minigame 5 câu">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
                             <span class="outro-stat-pill emerald is-link" data-goto="13" title="Bấm để xem lại 2 câu chốt đáp án">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
                             <span class="outro-stat-pill" id="outroStatTimePill" style="display:none;">⏱ Thời lượng: <strong id="outroStatTime">00:00</strong></span>
@@ -5241,6 +5243,8 @@
         <div class="notes-head">
             <span class="notes-title" id="notesTitle">📝 Gợi ý thuyết trình · Slide 01</span>
             <div class="notes-timer-bar">
+                <button type="button" class="notes-mini-btn" id="notesPrevBtn" title="Slide trước">‹</button>
+                <button type="button" class="notes-mini-btn" id="notesNextBtn" title="Slide tiếp">›</button>
                 <button type="button" class="notes-mini-btn" id="presTimerToggle" title="Bắt đầu / tạm dừng đồng hồ">⏱ <span id="presTimerVal">00:00</span></button>
                 <button type="button" class="notes-mini-btn" id="presTimerReset" title="Đặt lại đồng hồ">↺</button>
                 <button type="button" class="notes-mini-btn" id="notesCloseBtn" title="Đóng (N / Esc)">✕</button>
@@ -5662,6 +5666,9 @@
                         history.replaceState(null, '', '#slide=' + (next + 1));
                     }
                 } catch (_) {}
+                if (!window.__visitedSlides) window.__visitedSlides = new Set([next]);
+                window.__visitedSlides.add(next);
+                if (typeof window.__syncNotesNav === 'function') window.__syncNotesNav(next, this.total);
                 if (typeof window.__syncOutroStats === 'function' && next === this.total - 1) {
                     window.__syncOutroStats();
                 }
@@ -8028,6 +8035,11 @@
 
             // --- D. Slide 15 Live Session Scorecard Sync ---
             window.__syncOutroStats = function() {
+                const vEl = document.getElementById('outroStatVisited');
+                if (vEl && typeof deck !== 'undefined') {
+                    const vs = window.__visitedSlides ? window.__visitedSlides.size : 1;
+                    vEl.textContent = vs + ' / ' + deck.total + ' slide';
+                }
                 const qEl = document.getElementById('outroStatQuiz');
                 const fEl = document.getElementById('outroStatFinal');
                 if (qEl && typeof qState !== 'undefined') {
@@ -9102,6 +9114,16 @@
                     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTrap(); }
                 });
             });
+            window.__resetS12Traps = function() {
+                document.querySelectorAll('.s12-trap-card').forEach(card => {
+                    const idx = parseInt(card.dataset.trap, 10);
+                    const noteEl = card.querySelector('.s12-card-note');
+                    const tagEl = card.querySelector('.s12-trap-tag');
+                    card.classList.remove('is-trap-shown');
+                    if (noteEl && trapData[idx]) noteEl.innerHTML = trapData[idx].base;
+                    if (tagEl) tagEl.textContent = '💡 Xem bẫy';
+                });
+            };
 
             // --- 2. Click-to-copy helper for Slide 06 & Slide 08 equations ---
             function attachCopy(id, cleanFn, restoreFn) {
@@ -9159,14 +9181,14 @@
 
             // --- 2. Slide 09 Clickable Resistor R (100 / 50 / 10 Ω) ---
             const rChoices = [100, 50, 10];
-            let rIdx = 0;
             window.__rmsResistor = 100;
             const rCap = document.getElementById('rmsBulbCap');
             if (rCap) {
                 rCap.title = 'Bấm để đổi điện trở R (100 Ω · 50 Ω · 10 Ω)';
                 rCap.addEventListener('click', () => {
-                    rIdx = (rIdx + 1) % rChoices.length;
-                    window.__rmsResistor = rChoices[rIdx];
+                    const curRIdx = rChoices.indexOf(window.__rmsResistor || 100);
+                    const nextRIdx = (curRIdx + 1) % rChoices.length;
+                    window.__rmsResistor = rChoices[nextRIdx];
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 });
             }
@@ -9327,10 +9349,79 @@
                     // Slide 10 safety T/F reset
                     const tfr = document.getElementById('tfResetBtn');
                     if (tfr) tfr.click();
-                    // Slide 12 exam-trap cards back to base text
-                    document.querySelectorAll('.s12-trap-card.is-trap-shown').forEach(c => c.click());
+                    // Slide 12 exam-trap cards back to base text (silent)
+                    if (typeof window.__resetS12Traps === 'function') window.__resetS12Traps();
+                    // Reset visited-slide tracker cleanly to Slide 01
+                    window.__visitedSlides = new Set([0]);
+                    if (typeof window.__syncOutroStats === 'function') window.__syncOutroStats();
                     // Slide 14 checked fact chips
                     document.querySelectorAll('.fq-r-chip.is-checked').forEach(c => c.classList.remove('is-checked'));
+                });
+            }
+        })();
+
+
+        /* ==========================================================
+           V34: CLICK PHASOR (SLIDE 8), CLICK BULB (SLIDE 9),
+                NOTES PREV/NEXT NAV, LIVE VISITED TRACKER (SLIDE 15)
+           ========================================================== */
+        (function initV34() {
+            // Ensure visited Set includes initial slide even before next navigation
+            if (!window.__visitedSlides) {
+                window.__visitedSlides = new Set([typeof deck !== 'undefined' ? deck.current : 0]);
+            }
+
+            // --- 1. Slide 08 Click #phasorCanvas to Cycle Phase Presets ---
+            const phc = document.getElementById('phasorCanvas');
+            if (phc) {
+                phc.title = 'Chạm vào giản đồ véc-tơ để chuyển nhanh Cùng pha / Sớm π/2 / Trễ π/2 / Ngược pha';
+                phc.addEventListener('click', () => {
+                    const btns = Array.from(document.querySelectorAll('.phase-preset'));
+                    if (btns.length === 0) return;
+                    const curIdx = btns.findIndex(b => b.classList.contains('active-amber'));
+                    const nxt = btns[(curIdx + 1) % btns.length];
+                    if (nxt) nxt.click();
+                });
+            }
+
+            // --- 2. Slide 09 Click #rmsBulbCanvas to Cycle Resistor R ---
+            const bc = document.getElementById('rmsBulbCanvas');
+            const rCap = document.getElementById('rmsBulbCap');
+            if (bc && rCap) {
+                bc.title = 'Chạm vào bóng đèn để đổi điện trở R (100 Ω · 50 Ω · 10 Ω)';
+                bc.addEventListener('click', () => { rCap.click(); });
+            }
+
+            // --- 3. Notes Drawer Quick Prev / Next Buttons ---
+            const np = document.getElementById('notesPrevBtn');
+            const nn = document.getElementById('notesNextBtn');
+            window.__syncNotesNav = function(curIdx, total) {
+                const t = total || (typeof deck !== 'undefined' ? deck.total : 15);
+                if (np) np.disabled = (curIdx <= 0);
+                if (nn) nn.disabled = (curIdx >= t - 1);
+            };
+            if (np) {
+                np.addEventListener('click', () => {
+                    if (typeof deck !== 'undefined' && deck.current > 0) deck.showSlide(deck.current - 1);
+                });
+            }
+            if (nn) {
+                nn.addEventListener('click', () => {
+                    if (typeof deck !== 'undefined' && deck.current < deck.total - 1) deck.showSlide(deck.current + 1);
+                });
+            }
+            if (typeof deck !== 'undefined') window.__syncNotesNav(deck.current, deck.total);
+
+            // --- 4. Slide 15 Visited-Slide Pill Opens Overview (G) ---
+            const vPill = document.getElementById('outroStatVisitedPill');
+            if (vPill) {
+                const openOv = () => {
+                    const ovb = document.getElementById('overviewBtn');
+                    if (ovb) ovb.click();
+                };
+                vPill.addEventListener('click', openOv);
+                vPill.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOv(); }
                 });
             }
         })();
