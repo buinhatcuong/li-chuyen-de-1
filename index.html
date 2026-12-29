@@ -4146,7 +4146,7 @@
         }
         #ex1Steps .step-card { cursor: pointer; pointer-events: auto !important; }
         #scrubCanvas { cursor: ew-resize; touch-action: none; }
-        #freqCanvas, #phasorCanvas, #rmsBulbCanvas { cursor: pointer; }
+        #freqCanvas, #phasorCanvas, #rmsBulbCanvas, #acDrillQ { cursor: pointer; }
         #notesPrevBtn, #notesNextBtn { user-select: none; touch-action: manipulation; padding: 4px 9px; }
         #notesPrevBtn:disabled, #notesNextBtn:disabled { opacity: 0.35; cursor: default; }
 
@@ -7481,15 +7481,15 @@
             { text: 'Chuyển qua lại giữa chế độ AC và DC để cả lớp thấy rõ chiều dòng điện đổi liên tục theo đồ thị hình sin.', tip: '⏱ ~1:00 · Mô phỏng trực tiếp' },
             { text: 'Bấm lần lượt 5 thẻ đại lượng để làm nổi bật vị trí từng kí hiệu trong phương trình i(t) và nhấn mạnh đơn vị.', tip: '⏱ ~0:50 · Nhấn mạnh (A), rad/s' },
             { text: 'So sánh nhanh với i(t): u(t) có cùng tần số góc ω nhưng khác biên độ U₀ và pha ban đầu φᵤ.', tip: '⏱ ~0:45 · Nhấn mạnh (V)' },
-            { text: 'Kéo thanh thời gian t để cả lớp thấy sự khác biệt giữa cực đại (hằng số) và tức thời (thay đổi theo t).', tip: '⏱ ~0:55 · Tương tác thanh trượt' },
-            { text: 'Chuyển giữa 25 Hz / 50 Hz / 100 Hz để lớp hình dung tần số lưới điện Việt Nam f = 50 Hz (100 lần đổi chiều/s).', tip: '⏱ ~0:50 · Nhớ T = 1/f, ω = 2πf' },
-            { text: 'Gạt độ lệch pha để minh hoạ cùng pha, ngược pha, vuông pha trên cả đồ thị lẫn vectơ quay.', tip: '⏱ ~1:00 · Δφ = φᵤ − φᵢ' },
-            { text: 'Giải thích vì sao 220 V là hiệu dụng (dựa trên tác dụng nhiệt), còn đỉnh thật sự U₀ lên tới ≈ 311 V.', tip: '⏱ ~0:50 · Nhớ chia/nhân √2' },
+            { text: 'Chạm/kéo trực tiếp trên đồ thị hoặc thanh trượt t để thấy cực đại (hằng số) khác tức thời (thay đổi theo t).', tip: '⏱ ~0:55 · Tương tác thanh trượt' },
+            { text: 'Bấm trực tiếp đồ thị hoặc chọn 25 / 50 / 60 / 100 Hz để so sánh VN (50 Hz) với Mỹ/Nhật (60 Hz).', tip: '⏱ ~0:50 · Nhớ T = 1/f, ω = 2πf' },
+            { text: 'Bấm giản đồ véc-tơ hoặc gạt độ lệch pha để minh hoạ cùng pha, sớm π/2, trễ π/2 và ngược pha.', tip: '⏱ ~1:00 · Δφ = φᵤ − φᵢ' },
+            { text: 'Giải thích 220 V là hiệu dụng (đỉnh U₀ ≈ 311 V); bấm vào bóng đèn để đổi nhanh R (100 / 50 / 10 Ω) xem P.', tip: '⏱ ~0:50 · Nhớ chia/nhân √2' },
             { text: 'Lật 3 thẻ Đúng/Sai để chốt kiến thức dụng cụ đo (~) và an toàn điện sinh hoạt.', tip: '⏱ ~0:50 · Hỏi nhanh cả lớp' },
             { text: 'Bấm ⏱ đếm ngược 15 giây mỗi câu! Chọn sai sẽ phát SFX vui nhộn và giữ kín đáp án cho bạn khác chọn tiếp.', tip: '⏱ ~2:00 · 5 câu Minigame' },
-            { text: 'Chốt gọn 3 công thức vàng trước khi bước vào bài tập vận dụng khá cuối bài.', tip: '⏱ ~0:35 · Nhấn mạnh ghi nhớ' },
+            { text: 'Bấm 3 thẻ công thức vàng để mở mẹo tránh bẫy đề thi; dùng máy tính nhanh và bộ 10 câu Đề nhanh để ôn phản xạ.', tip: '⏱ ~0:35 · Nhấn mạnh ghi nhớ' },
             { text: 'Ngọc Ánh & Diệu Diệu lên hướng dẫn 3 bước (mở dần từng bước). Dùng hình vectơ 90° bên phải để giải thích u sớm pha π/2.', tip: '⏱ ~1:30 · Chưa lộ đáp số!' },
-            { text: 'Cho cả lớp chọn đáp án Câu 1 rồi Câu 2. Chọn đúng sẽ nổ hiệu ứng âm thanh & màn hình SIUUU! cực cháy rồi tự chuyển phần tiếp theo.', tip: '⏱ ~1:30 · Chốt bài + Meme' },
+            { text: 'Cho cả lớp chọn đáp án Câu 1 rồi Câu 2. Chọn đúng sẽ nổ hiệu ứng âm thanh & màn hình SIUUU! cực cháy rồi tự chuyển phần tiếp theo.', tip: '⏱ ~1:30 · Chốt bài + SIUUU!' },
             { text: 'Nhạc nền tự chạy lặp và pháo hoa bùng nổ! Giao lưu Q&A xong bấm "⏸ Dừng nhạc" để tắt nhạc.', tip: '⏱ Kết bài & giao lưu' }
         ];
 
@@ -9603,6 +9603,19 @@
                     }
                 }
             });
+        })();
+
+
+        /* ==========================================================
+           V39: CLICKABLE SLIDE 12 DRILL QUESTION TO REVEAL/HIDE ANSWER
+           ========================================================== */
+        (function initV39() {
+            const dq = document.getElementById('acDrillQ');
+            const drb = document.getElementById('acDrillRevealBtn');
+            if (dq && drb) {
+                dq.title = 'Chạm vào câu hỏi để hiện / ẩn đáp án nhanh';
+                dq.addEventListener('click', () => { drb.click(); });
+            }
         })();
 
     </script>
