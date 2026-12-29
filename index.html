@@ -1169,7 +1169,13 @@
         @media (max-width: 768px) {
             .overview-overlay { padding: 18px 16px 32px; background: #eef6ff !important; z-index: 2000; }
             .qr-overlay { padding: 16px; }
-            .qr-card { padding: 20px 18px; }
+            .qr-card { padding: 20px 16px; }
+            .qr-card > div:first-child { font-size: 17.5px !important; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+            .qr-card .qr-url { font-size: 10.6px; word-break: normal; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+            .qr-card .pill-btn { white-space: nowrap; font-size: 14px; padding: 9px 18px; }
+            .shortcuts-overlay { padding: 14px; }
+            .shortcuts-card { padding: 18px 16px; max-height: 82vh; overflow-y: auto; }
+            .shortcuts-grid { grid-template-columns: 108px 1fr; gap: 8px 10px; font-size: 13px; }
             .notes-drawer { max-height: 46vh; overflow-y: auto; bottom: 84px; }
             .overview-header { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 14px; }
             .overview-title { font-size: 17px; line-height: 1.35; }
@@ -5389,8 +5395,8 @@
 </svg></div>
             <div class="qr-url">https://buinhatcuong.github.io/li-chuyen-de-1/</div>
             <div style="display:flex;gap:10px;justify-content:center;">
-                <button type="button" class="pill-btn active" id="qrCopyBtn">🔗 Chép link</button>
-                <button type="button" class="pill-btn" id="qrCloseBtn">✕ Đóng</button>
+                <button type="button" class="pill-btn active" id="qrCopyBtn" style="white-space:nowrap;">🔗 Chép link</button>
+                <button type="button" class="pill-btn" id="qrCloseBtn" style="white-space:nowrap;">✕ Đóng</button>
             </div>
         </div>
     </div>
