@@ -4106,6 +4106,28 @@
             border-color: rgba(2, 132, 199, 0.55);
         }
 
+
+        /* === V31: INTERACTIVE REVERSAL TIMER, REAL R POWER, CHECKED CHIPS === */
+        #freqReadFlip, #rmsBulbCap, #s10GridBox {
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.18s ease;
+        }
+        #freqReadFlip:hover, #rmsBulbCap:hover, #s10GridBox:hover { transform: scale(1.03); }
+        .fq-r-chip {
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+            touch-action: manipulation;
+        }
+        .fq-r-chip.is-checked {
+            box-shadow: 0 0 0 2.5px #059669 !important;
+            transform: scale(1.04);
+        }
+        .fq-r-chip.is-checked::before {
+            content: "✓ ";
+            color: #059669;
+            font-weight: 900;
+        }
+
     </style>
 </head>
 <body>
@@ -4650,7 +4672,7 @@
                             <div class="telemetry-row">
                                 <div class="telemetry-box"><div class="telemetry-label">CHU KÌ T</div><div class="telemetry-val amber" id="freqReadT">0,020 s</div></div>
                                 <div class="telemetry-box"><div class="telemetry-label">TẦN SỐ GÓC ω</div><div class="telemetry-val" id="freqReadW">100π rad/s</div></div>
-                                <div class="telemetry-box"><div class="telemetry-label">ĐỔI CHIỀU / GIÂY</div><div class="telemetry-val coral" id="freqReadFlip">100 lần</div></div>
+                                <div class="telemetry-box"><div class="telemetry-label" id="freqFlipLabel">ĐỔI CHIỀU / 1 s</div><div class="telemetry-val coral" id="freqReadFlip" title="Bấm để đổi mốc thời gian: 1s · 2s · 0,5s · 1 phút">100 lần</div></div>
                             </div>
                         </div>
                     </div>
@@ -4841,9 +4863,9 @@
 
                         <div class="lab-card glow-amber tilt-card">
                             <div class="mono" style="font-size:18px;color:var(--amber);font-weight:800;margin-bottom:14px;">02 · LƯỚI ĐIỆN VIỆT NAM</div>
-                            <div style="padding:24px 20px;border-radius:18px;background:#fffbeb;border:1.5px solid rgba(217,119,6,0.38);text-align:center;margin-bottom:18px;">
-                                <div class="mono" style="font-size:52px;font-weight:900;color:var(--amber);line-height:1.08;">220 V</div>
-                                <div class="mono" style="font-size:32px;font-weight:800;color:var(--sky);margin-top:6px;">50 Hz</div>
+                            <div id="s10GridBox" role="button" tabindex="0" title="Bấm để so sánh chuẩn ổ cắm VN · Mỹ · Nhật" style="padding:24px 20px;border-radius:18px;background:#fffbeb;border:1.5px solid rgba(217,119,6,0.38);text-align:center;margin-bottom:18px;">
+                                <div id="s10VoltVal" class="mono" style="font-size:52px;font-weight:900;color:var(--amber);line-height:1.08;">220 V</div>
+                                <div id="s10FreqVal" class="mono" style="font-size:30px;font-weight:800;color:var(--sky);margin-top:6px;">50 Hz · VN ↻</div>
                             </div>
                             <ul class="bullet-list amber">
                                 <li style="font-size:22px;"><strong>U = 220 V</strong> → cực đại ≈ <strong>311 V</strong>.</li>
@@ -6453,7 +6475,7 @@
             document.querySelectorAll('.freq-preset').forEach(b => b.classList.toggle('active', b === btn));
             document.getElementById('freqReadT').textContent = `${(1 / selFreq).toFixed(3).replace('.', ',')} s`;
             document.getElementById('freqReadW').textContent = `${selFreq * 2}π rad/s`;
-            document.getElementById('freqReadFlip').textContent = `${selFreq * 2} lần`;
+            if (typeof window.__syncFreqFlip === 'function') window.__syncFreqFlip(); else document.getElementById('freqReadFlip').textContent = `${selFreq * 2} lần`;
         }));
 
         // Slide 09: Phase & Phasor (exact textbook Δφ = φu - φi, clean wording without "+")
@@ -7030,7 +7052,7 @@
                 if (i === idx) b.classList.add('active');
                 if (qState.solved[i]) b.classList.add('done-ok');
                 else if (qState.revealed[i]) b.classList.add('done-bad');
-                b.textContent = `Câu ${i + 1}`;
+                b.textContent = qState.solved[i] ? `✓ Câu ${i + 1}` : `Câu ${i + 1}`;
                 b.addEventListener('click', () => { qState.idx = i; resetTimer(); renderQuiz(); });
                 tabs.appendChild(b);
             });
@@ -7850,7 +7872,11 @@
                 const prEl = document.getElementById('rmsPowerRatio');
                 if (prEl) prEl.textContent = 'P = ' + pRatio + '%';
                 const capEl = document.getElementById('rmsBulbCap');
-                if (capEl) capEl.textContent = 'Cùng độ sáng & nhiệt Q = I²Rt (U = ' + Math.round(uVal) + ' V)';
+                if (capEl) {
+                    const rVal = window.__rmsResistor || 100;
+                    const pWatt = Math.round((uVal * uVal) / rVal);
+                    capEl.textContent = 'R = ' + rVal + ' Ω → P = ' + pWatt.toLocaleString('vi-VN') + ' W (bấm đổi R)';
+                }
 
                 ctx.clearRect(0, 0, w, h);
                 drawBulbUnit(ctx, 95, 86, glow, true, now, uVal);
@@ -8458,13 +8484,20 @@
                 { key: 'off', label: '⚡ Hiệu ứng: Tắt' }
             ];
             let modeIdx = 0;
+            try {
+                const sv = localStorage.getItem('li_cd1_tx_mode');
+                const found = modes.findIndex(m => m.key === sv);
+                if (found >= 0) modeIdx = found;
+            } catch (_) {}
             const lvlBtn = document.getElementById('txLevelBtn');
             function applyTxMode() {
                 const k = modes[modeIdx].key;
                 document.body.classList.toggle('tx-mode-medium', k === 'medium');
                 document.body.classList.toggle('tx-mode-off', k === 'off');
                 if (lvlBtn) lvlBtn.textContent = modes[modeIdx].label;
+                try { localStorage.setItem('li_cd1_tx_mode', k); } catch (_) {}
             }
+            applyTxMode();
             if (lvlBtn) {
                 lvlBtn.addEventListener('click', () => {
                     modeIdx = (modeIdx + 1) % modes.length;
@@ -9076,6 +9109,97 @@
             }
             attachCopy('scrubFormulaBox', (el) => el.textContent.trim(), () => { if (typeof drawScrubGraph === 'function') drawScrubGraph(); });
             attachCopy('phaseLiveEq', (el) => el.textContent.replace(/\s+/g, ' ').trim(), () => { if (typeof updatePhaseUI === 'function') updatePhaseUI(); });
+        })();
+
+
+        /* ==========================================================
+           V31: REVERSAL TIMEFRAME CYCLER, REAL R POWER CALC,
+                SLIDE 10 OUTLET PRESET, SLIDE 14 FACT CHECK CHIPS,
+                SLIDE 01 ENTER SHORTCUT
+           ========================================================== */
+        (function initV31() {
+            // --- 1. Slide 07 Clickable Reversal Timeframe (1s, 2s, 0.5s, 60s) ---
+            const flipModes = [
+                { sec: 1, lbl: 'ĐỔI CHIỀU / 1 s' },
+                { sec: 2, lbl: 'ĐỔI CHIỀU / 2 s' },
+                { sec: 0.5, lbl: 'ĐỔI CHIỀU / 0,5 s' },
+                { sec: 60, lbl: 'ĐỔI CHIỀU / 1 PHÚT' }
+            ];
+            let fIdx = 0;
+            const flipVal = document.getElementById('freqReadFlip');
+            const flipLbl = document.getElementById('freqFlipLabel');
+            window.__syncFreqFlip = function() {
+                if (!flipVal || typeof selFreq === 'undefined') return;
+                const m = flipModes[fIdx];
+                const cnt = Math.round(selFreq * 2 * m.sec);
+                flipVal.textContent = cnt.toLocaleString('vi-VN') + ' lần';
+                if (flipLbl) flipLbl.textContent = m.lbl;
+            };
+            if (flipVal) {
+                flipVal.addEventListener('click', () => {
+                    fIdx = (fIdx + 1) % flipModes.length;
+                    window.__syncFreqFlip();
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 2. Slide 09 Clickable Resistor R (100 / 50 / 10 Ω) ---
+            const rChoices = [100, 50, 10];
+            let rIdx = 0;
+            window.__rmsResistor = 100;
+            const rCap = document.getElementById('rmsBulbCap');
+            if (rCap) {
+                rCap.title = 'Bấm để đổi điện trở R (100 Ω · 50 Ω · 10 Ω)';
+                rCap.addEventListener('click', () => {
+                    rIdx = (rIdx + 1) % rChoices.length;
+                    window.__rmsResistor = rChoices[rIdx];
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            }
+
+            // --- 3. Slide 10 Clickable International Outlet Box ---
+            const s10Box = document.getElementById('s10GridBox');
+            const s10V = document.getElementById('s10VoltVal');
+            const s10F = document.getElementById('s10FreqVal');
+            const s10Presets = [
+                { v: '220 V', f: '50 Hz · VN ↻' },
+                { v: '120 V', f: '60 Hz · Mỹ ↻' },
+                { v: '100 V', f: '50/60 Hz · Nhật ↻' }
+            ];
+            let s10Idx = 0;
+            if (s10Box && s10V && s10F) {
+                const cycleS10 = () => {
+                    s10Idx = (s10Idx + 1) % s10Presets.length;
+                    s10V.textContent = s10Presets[s10Idx].v;
+                    s10F.textContent = s10Presets[s10Idx].f;
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                };
+                s10Box.addEventListener('click', cycleS10);
+                s10Box.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleS10(); }
+                });
+            }
+
+            // --- 4. Slide 14 Clickable Given-Fact Reminder Chips ---
+            document.querySelectorAll('.fq-r-chip').forEach(ch => {
+                ch.title = 'Bấm để đánh dấu dữ kiện đang phân tích';
+                ch.addEventListener('click', () => {
+                    ch.classList.toggle('is-checked');
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                });
+            });
+
+            // --- 5. Slide 01 Enter Key -> Jump cleanly into Slide 02 ---
+            window.addEventListener('keydown', (e) => {
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+                if (typeof deck === 'undefined' || deck.current !== 0) return;
+                if (typeof cinema !== 'undefined' && cinema.isOpen) return;
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    deck.showSlide(1);
+                }
+            });
         })();
 
     </script>
