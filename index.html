@@ -4128,6 +4128,15 @@
             font-weight: 900;
         }
 
+
+        /* === V32: MOBILE SELECT GUARD & CLEAN STEP CARD INTERACTION === */
+        .pill-btn, .ctrl-btn, .quiz-opt, .fq-opt, .tf-card, .ov-filter-chip, .anatomy-btn {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #ex1Steps .step-card { cursor: pointer; }
+
     </style>
 </head>
 <body>
@@ -4868,9 +4877,9 @@
                                 <div id="s10FreqVal" class="mono" style="font-size:30px;font-weight:800;color:var(--sky);margin-top:6px;">50 Hz · VN ↻</div>
                             </div>
                             <ul class="bullet-list amber">
-                                <li style="font-size:22px;"><strong>U = 220 V</strong> → cực đại ≈ <strong>311 V</strong>.</li>
-                                <li style="font-size:22px;"><strong>f = 50 Hz</strong> → chu kì <strong>T = 0,02 s</strong>.</li>
-                                <li style="font-size:21px;">Đổi chiều <strong>100 lần/giây</strong> (mắt không thấy nháy nhờ lưu ảnh võng mạc).</li>
+                                <li id="s10BulletU" style="font-size:22px;"><strong>U = 220 V</strong> → cực đại ≈ <strong>311 V</strong>.</li>
+                                <li id="s10BulletF" style="font-size:22px;"><strong>f = 50 Hz</strong> → chu kì <strong>T = 0,02 s</strong>.</li>
+                                <li id="s10BulletFlip" style="font-size:21px;">Đổi chiều <strong>100 lần/giây</strong> (mắt không thấy nháy nhờ lưu ảnh võng mạc).</li>
                             </ul>
                             <div class="grid-blink-box">
                                 <div class="grid-bulb-wrap">
@@ -5992,6 +6001,7 @@
         let lastOutroBurst = 0;
 
         function drawHeroShowpiece(t, dt) {
+            if (document.hidden) return;
             const c = document.getElementById('heroWaveCanvas'); if (!c) return;
             const ctx = c.getContext('2d'), w = c.width, h = c.height;
             ctx.clearRect(0, 0, w, h);
@@ -6116,6 +6126,7 @@
         }
 
         function drawOutroFinale(t, dt) {
+            if (document.hidden) return;
             const c = document.getElementById('outroWaveCanvas'); if (!c) return;
             const ctx = c.getContext('2d'), w = c.width, h = c.height;
             ctx.clearRect(0, 0, w, h);
@@ -7927,7 +7938,7 @@
 
             // Shared lightweight RAF loop only drawing visible slides
             function v20Loop(now) {
-                if (typeof deck !== 'undefined' && deck) {
+                if (!document.hidden && typeof deck !== 'undefined' && deck) {
                     if (deck.current === 3) drawEqMini('i', now);
                     else if (deck.current === 4) drawEqMini('u', now);
                     else if (deck.current === 8) drawRmsBulbs(now);
@@ -8891,8 +8902,8 @@
             const pctEl = document.getElementById('pollPctText');
             function syncCrown() {
                 if (!pctEl || typeof votesDC === 'undefined' || typeof votesAC === 'undefined') return;
-                if (votesDC === 0 && votesAC === 0) return;
                 const base = pctEl.textContent.replace(/^👑\s*/, '').replace(/\s*👑$/, '');
+                if (votesDC === 0 && votesAC === 0) { pctEl.textContent = base; return; }
                 if (votesDC > votesAC) pctEl.textContent = '👑 ' + base;
                 else if (votesAC > votesDC) pctEl.textContent = base + ' 👑';
                 else pctEl.textContent = base;
@@ -9162,16 +9173,38 @@
             const s10V = document.getElementById('s10VoltVal');
             const s10F = document.getElementById('s10FreqVal');
             const s10Presets = [
-                { v: '220 V', f: '50 Hz · VN ↻' },
-                { v: '120 V', f: '60 Hz · Mỹ ↻' },
-                { v: '100 V', f: '50/60 Hz · Nhật ↻' }
+                {
+                    v: '220 V', f: '50 Hz · VN ↻',
+                    bu: '<strong>U = 220 V</strong> → cực đại ≈ <strong>311 V</strong>.',
+                    bf: '<strong>f = 50 Hz</strong> → chu kì <strong>T = 0,02 s</strong>.',
+                    bfl: 'Đổi chiều <strong>100 lần/giây</strong> (mắt không thấy nháy nhờ lưu ảnh võng mạc).'
+                },
+                {
+                    v: '120 V', f: '60 Hz · Mỹ ↻',
+                    bu: '<strong>U = 120 V</strong> → cực đại ≈ <strong>170 V</strong>.',
+                    bf: '<strong>f = 60 Hz</strong> → chu kì <strong>T ≈ 0,017 s</strong>.',
+                    bfl: 'Đổi chiều <strong>120 lần/giây</strong> (nhanh hơn lưới 50 Hz ở Việt Nam).'
+                },
+                {
+                    v: '100 V', f: '50/60 Hz · Nhật ↻',
+                    bu: '<strong>U = 100 V</strong> → cực đại ≈ <strong>141 V</strong>.',
+                    bf: '<strong>f = 50 / 60 Hz</strong> → <strong>T = 0,02 / 0,017 s</strong>.',
+                    bfl: 'Đổi chiều <strong>100 hoặc 120 lần/giây</strong> tùy vùng Đông/Tây Nhật.'
+                }
             ];
             let s10Idx = 0;
             if (s10Box && s10V && s10F) {
+                const bu = document.getElementById('s10BulletU');
+                const bf = document.getElementById('s10BulletF');
+                const bfl = document.getElementById('s10BulletFlip');
                 const cycleS10 = () => {
                     s10Idx = (s10Idx + 1) % s10Presets.length;
-                    s10V.textContent = s10Presets[s10Idx].v;
-                    s10F.textContent = s10Presets[s10Idx].f;
+                    const p = s10Presets[s10Idx];
+                    s10V.textContent = p.v;
+                    s10F.textContent = p.f;
+                    if (bu) bu.innerHTML = p.bu;
+                    if (bf) bf.innerHTML = p.bf;
+                    if (bfl) bfl.innerHTML = p.bfl;
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 };
                 s10Box.addEventListener('click', cycleS10);
@@ -9199,6 +9232,27 @@
                     e.preventDefault();
                     deck.showSlide(1);
                 }
+            });
+        })();
+
+
+        /* ==========================================================
+           V32: SLIDE 13 DIRECT STEP-CARD CLICK & SAFE RESET GUARD
+           ========================================================== */
+        (function initV32() {
+            const ex1Cards = Array.from(document.querySelectorAll('#ex1Steps .step-card'));
+            const ex1NextBtn = document.getElementById('ex1Next');
+            const ex1ResetBtn = document.getElementById('ex1Reset');
+            ex1Cards.forEach((card, i) => {
+                card.addEventListener('click', () => {
+                    const cur = window.__ex1Step || 0;
+                    const target = i + 1;
+                    if (target > cur && ex1NextBtn) {
+                        for (let k = cur; k < target; k++) ex1NextBtn.click();
+                    } else if (i === cur - 1 && ex1ResetBtn && cur === 1) {
+                        ex1ResetBtn.click();
+                    }
+                });
             });
         })();
 
