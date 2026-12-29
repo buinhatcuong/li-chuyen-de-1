@@ -7524,12 +7524,16 @@
                 presToggle.classList.remove('is-running');
             } else {
                 presToggle.classList.add('is-running');
-                presTimerId = setInterval(() => { presSec++; presVal.textContent = fmtClock(presSec); }, 1000);
+                presTimerId = setInterval(() => {
+                    presSec++; presVal.textContent = fmtClock(presSec);
+                    if (typeof deck !== 'undefined' && deck.current === deck.total - 1 && typeof window.__syncOutroStats === 'function') window.__syncOutroStats();
+                }, 1000);
             }
         });
         document.getElementById('presTimerReset').addEventListener('click', () => {
             if (presTimerId) { clearInterval(presTimerId); presTimerId = null; presToggle.classList.remove('is-running'); }
             presSec = 0; presVal.textContent = '00:00';
+            if (typeof window.__syncOutroStats === 'function') window.__syncOutroStats();
         });
 
         // Keyboard Shortcuts modal (?)
@@ -9660,6 +9664,19 @@
                     if (typeof window.__syncOutroStats === 'function') window.__syncOutroStats();
                 });
             }
+        })();
+
+
+        /* ==========================================================
+           V42: RESET PRESENTATION CLOCK ON GLOBAL DECK RESET
+           ========================================================== */
+        (function initV42() {
+            const rb = document.getElementById('resetDeckBtn');
+            if (!rb) return;
+            rb.addEventListener('click', () => {
+                const ptr = document.getElementById('presTimerReset');
+                if (ptr) ptr.click();
+            });
         })();
 
     </script>
