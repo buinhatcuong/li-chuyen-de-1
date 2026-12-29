@@ -8021,7 +8021,11 @@
                 { q: 'Lưới điện f = 50 Hz đổi chiều bao nhiêu lần trong 2 giây?', a: '200 lần (2 × 50 × 2)' },
                 { q: 'i = 4·cos(100πt − π/4) (A) → Pha ban đầu φᵢ = ?', a: 'φᵢ = −π/4 rad' },
                 { q: 'Điện áp hiệu dụng U = 100 V → Cực đại U₀ = ?', a: 'U₀ = 100√2 ≈ 141 V' },
-                { q: 'i = 2·cos(100πt), u = 220·cos(100πt + π/3) → u sớm hay trễ?', a: 'u sớm pha π/3 rad' }
+                { q: 'i = 2·cos(100πt), u = 220·cos(100πt + π/3) → u sớm hay trễ?', a: 'u sớm pha π/3 rad' },
+                { q: 'u = 220√2·cos(100πt) (V) → Tại t = 0, điện áp tức thời u = ?', a: 'u = 220√2 ≈ 311 V' },
+                { q: 'Chu kì T = 0,02 s → Tần số góc ω = ?', a: 'ω = 2π/T = 100π rad/s' },
+                { q: 'Nhiệt lượng Q = I²·R·t dùng giá trị I hiệu dụng hay cực đại I₀?', a: 'Dùng I hiệu dụng' },
+                { q: 'u = 200·cos(100πt + π/2), i = 5·cos(100πt) → Độ lệch pha Δφ = ?', a: 'Δφ = +π/2 rad (u sớm π/2)' }
             ];
             let drillIdx = 0;
             const dq = document.getElementById('acDrillQ');
@@ -8036,6 +8040,7 @@
                 drb.textContent = 'Hiện đáp án';
                 if (dnb) dnb.textContent = '🎲 Đề nhanh (' + (drillIdx + 1) + '/' + drills.length + ')';
             }
+            window.__resetS12Drill = function() { drillIdx = 0; showDrill(); };
             if (drb && da) {
                 drb.addEventListener('click', () => {
                     const show = da.style.display === 'none';
@@ -9566,6 +9571,38 @@
                     if (typeof window.__syncOvScore === 'function') window.__syncOvScore();
                 });
             }
+        })();
+
+
+        /* ==========================================================
+           V38: SLIDE 12 CALC/DRILL RESET & OUTRO MUSIC REWIND ON RESET
+           ========================================================== */
+        (function initV38() {
+            const rb = document.getElementById('resetDeckBtn');
+            if (!rb) return;
+            rb.addEventListener('click', () => {
+                // Slide 12 AC Quick Calculator back to 311 V / 4 A / 50 Hz
+                const defaults = [['calcU0', '311'], ['calcI0', '4'], ['calcF', '50']];
+                defaults.forEach(pair => {
+                    const el = document.getElementById(pair[0]);
+                    if (el && el.value !== pair[1]) {
+                        el.value = pair[1];
+                        el.dispatchEvent(new Event('input'));
+                    }
+                });
+                // Slide 12 drill back to question 1/10 (answer hidden)
+                if (typeof window.__resetS12Drill === 'function') window.__resetS12Drill();
+                // Stop & rewind Slide 15 outro music cleanly for next run
+                if (typeof outroMusicCtrl !== 'undefined' && outroMusicCtrl && outroMusicCtrl.audio) {
+                    const a = outroMusicCtrl.audio;
+                    if (!a.paused || a.currentTime > 0) {
+                        outroMusicCtrl.stop();
+                        try { a.currentTime = 0; } catch (_) {}
+                        outroMusicCtrl.stoppedByUser = false;
+                        outroMusicCtrl.syncUI();
+                    }
+                }
+            });
         })();
 
     </script>
