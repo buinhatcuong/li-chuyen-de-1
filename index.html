@@ -5203,7 +5203,7 @@
                             <span class="outro-stat-pill is-link" id="outroStatVisitedPill" role="button" tabindex="0" title="Bấm để mở mục lục 15 slide (G)">⚡ Đã xem: <strong id="outroStatVisited">1 / 15 slide</strong></span>
                             <span class="outro-stat-pill amber is-link" data-goto="10" title="Bấm để xem lại Minigame 5 câu">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
                             <span class="outro-stat-pill emerald is-link" data-goto="13" title="Bấm để xem lại 2 câu chốt đáp án">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
-                            <span class="outro-stat-pill" id="outroStatTimePill" style="display:none;">⏱ Thời lượng: <strong id="outroStatTime">00:00</strong></span>
+                            <span class="outro-stat-pill is-link" id="outroStatTimePill" role="button" tabindex="0" title="Bấm để mở hộp đồng hồ &amp; ghi chú (N)" style="display:none;">⏱ Thời lượng: <strong id="outroStatTime">00:00</strong></span>
                         </div>
                         <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px;">
                             <button type="button" class="pill-btn active" data-goto="0" style="padding:16px 28px;font-size:21px;border-radius:999px;">↺ Về trang bìa</button>
@@ -8050,8 +8050,10 @@
                 });
             }
             if (dnb) {
-                dnb.addEventListener('click', () => {
-                    drillIdx = (drillIdx + 1) % drills.length;
+                dnb.title = 'Bấm để sang câu tiếp theo (Shift+Click để lùi lại 1 câu)';
+                dnb.addEventListener('click', (e) => {
+                    const step = (e && e.shiftKey) ? -1 : 1;
+                    drillIdx = (drillIdx + step + drills.length) % drills.length;
                     showDrill();
                     if (typeof sfx !== 'undefined') sfx.play('beep');
                 });
@@ -8063,7 +8065,10 @@
                 const vEl = document.getElementById('outroStatVisited');
                 if (vEl && typeof deck !== 'undefined') {
                     const vs = window.__visitedSlides ? window.__visitedSlides.size : 1;
-                    vEl.textContent = vs + ' / ' + deck.total + ' slide';
+                    const allDone = vs >= deck.total;
+                    vEl.textContent = vs + ' / ' + deck.total + ' slide' + (allDone ? ' ✓' : '');
+                    const vp = document.getElementById('outroStatVisitedPill');
+                    if (vp) vp.classList.toggle('emerald', allDone);
                 }
                 const qEl = document.getElementById('outroStatQuiz');
                 const fEl = document.getElementById('outroStatFinal');
@@ -9616,6 +9621,22 @@
                 dq.title = 'Chạm vào câu hỏi để hiện / ẩn đáp án nhanh';
                 dq.addEventListener('click', () => { drb.click(); });
             }
+        })();
+
+
+        /* ==========================================================
+           V40: CLICKABLE SLIDE 15 TIMER PILL -> NOTES & TIMER DRAWER
+           ========================================================== */
+        (function initV40() {
+            const tp = document.getElementById('outroStatTimePill');
+            if (!tp) return;
+            const openTimer = () => {
+                if (typeof toggleNotes === 'function') toggleNotes(true);
+            };
+            tp.addEventListener('click', openTimer);
+            tp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTimer(); }
+            });
         })();
 
     </script>
