@@ -4058,6 +4058,54 @@
             }
         }
 
+
+        /* === V30: ZERO-RISK POLISH (0ms MOBILE TAP, TRAP CARDS, COPY FEEDBACK) === */
+        button, .pill-btn, .ctrl-btn, .quiz-opt, .fq-opt, .tf-card,
+        .anatomy-btn, .ov-card, .hero-physics-pill, .eq-tok, .outro-stat-pill.is-link {
+            touch-action: manipulation;
+        }
+        .pill-btn:active, .ctrl-btn:active, .quiz-opt:active, .fq-opt:active, .ov-filter-chip:active {
+            transform: scale(0.96);
+        }
+        .s12-trap-card {
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .s12-trap-card.is-trap-shown {
+            border-color: rgba(217, 119, 6, 0.58) !important;
+            box-shadow: 0 12px 26px rgba(217, 119, 6, 0.14) !important;
+        }
+        .s12-trap-tag {
+            font-family: var(--font-mono);
+            font-size: 12.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: rgba(15, 55, 110, 0.06);
+            border: 1px solid rgba(15, 55, 110, 0.12);
+            white-space: nowrap;
+        }
+        .s12-trap-card.is-trap-shown .s12-trap-tag {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: rgba(217, 119, 6, 0.35);
+        }
+        .s12-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        #scrubFormulaBox, #phaseLiveEq {
+            cursor: pointer;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+        #scrubFormulaBox:hover, #phaseLiveEq:hover {
+            border-color: rgba(2, 132, 199, 0.55);
+        }
+
     </style>
 </head>
 <body>
@@ -4902,26 +4950,26 @@
 
                     <div class="slide-body reveal d3" style="display:flex;flex-direction:column;justify-content:space-between;">
                         <div class="grid-3" style="align-items:stretch;">
-                            <div class="lab-card glow-sky tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                            <div class="lab-card glow-sky tilt-card s12-trap-card" data-trap="0" tabindex="0" role="button" title="Bấm để xem mẹo tránh bẫy đề thi" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
                                 <div>
-                                    <div class="mono" style="font-size:19px;color:var(--sky);font-weight:800;margin-bottom:12px;">01 · PHƯƠNG TRÌNH</div>
+                                    <div class="s12-card-head"><div class="mono" style="font-size:19px;color:var(--sky);font-weight:800;">01 · PHƯƠNG TRÌNH</div><span class="s12-trap-tag">💡 Xem bẫy</span></div>
                                     <div class="mono" style="font-size:32px;font-weight:800;color:#0f172a;line-height:1.45;margin-bottom:14px;">i = I₀·cos(ωt + φᵢ)<br>u = U₀·cos(ωt + φᵤ)</div>
                                 </div>
-                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Phân biệt chữ thường (<strong>tức thời</strong>) và chữ hoa số 0 (<strong>cực đại</strong>). Độ lệch pha: <strong>Δφ = φᵤ − φᵢ</strong>.</p>
+                                <p class="s12-card-note" style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Phân biệt chữ thường (<strong>tức thời</strong>) và chữ hoa số 0 (<strong>cực đại</strong>). Độ lệch pha: <strong>Δφ = φᵤ − φᵢ</strong>.</p>
                             </div>
-                            <div class="lab-card glow-amber tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                            <div class="lab-card glow-amber tilt-card s12-trap-card" data-trap="1" tabindex="0" role="button" title="Bấm để xem mẹo tránh bẫy đề thi" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
                                 <div>
-                                    <div class="mono" style="font-size:19px;color:var(--amber);font-weight:800;margin-bottom:12px;">02 · CHU KÌ &amp; TẦN SỐ</div>
+                                    <div class="s12-card-head"><div class="mono" style="font-size:19px;color:var(--amber);font-weight:800;">02 · CHU KÌ &amp; TẦN SỐ</div><span class="s12-trap-tag">💡 Xem bẫy</span></div>
                                     <div class="mono" style="font-size:34px;font-weight:800;color:var(--amber);line-height:1.42;margin-bottom:14px;">ω = 2πf = 2π / T<br>f = 1 / T</div>
                                 </div>
-                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Lưới điện Việt Nam: <strong>f = 50 Hz</strong>, <strong>T = 0,02 s</strong>, đổi chiều <strong>100 lần/giây</strong>.</p>
+                                <p class="s12-card-note" style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Lưới điện Việt Nam: <strong>f = 50 Hz</strong>, <strong>T = 0,02 s</strong>, đổi chiều <strong>100 lần/giây</strong>.</p>
                             </div>
-                            <div class="lab-card glow-emerald tilt-card" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
+                            <div class="lab-card glow-emerald tilt-card s12-trap-card" data-trap="2" tabindex="0" role="button" title="Bấm để xem mẹo tránh bẫy đề thi" style="display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px;">
                                 <div>
-                                    <div class="mono" style="font-size:19px;color:var(--emerald);font-weight:800;margin-bottom:12px;">03 · GIÁ TRỊ HIỆU DỤNG</div>
+                                    <div class="s12-card-head"><div class="mono" style="font-size:19px;color:var(--emerald);font-weight:800;">03 · GIÁ TRỊ HIỆU DỤNG</div><span class="s12-trap-tag">💡 Xem bẫy</span></div>
                                     <div class="mono" style="font-size:38px;font-weight:800;color:var(--emerald);line-height:1.38;margin-bottom:14px;">I = I₀ / √2<br>U = U₀ / √2</div>
                                 </div>
-                                <p style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Dụng cụ đo xoay chiều hiển thị <strong>giá trị hiệu dụng</strong>. Nhiệt lượng: <strong>Q = I²·R·t</strong>.</p>
+                                <p class="s12-card-note" style="font-size:20px;color:var(--text-secondary);line-height:1.45;">Dụng cụ đo xoay chiều hiển thị <strong>giá trị hiệu dụng</strong>. Nhiệt lượng: <strong>Q = I²·R·t</strong>.</p>
                             </div>
                         </div>
 
@@ -5111,6 +5159,7 @@
                             <span class="outro-stat-pill">⚡ Đã xem: <strong>15 / 15 slide</strong></span>
                             <span class="outro-stat-pill amber is-link" data-goto="10" title="Bấm để xem lại Minigame 5 câu">🎮 Minigame: <strong id="outroStatQuiz">0 / 5</strong></span>
                             <span class="outro-stat-pill emerald is-link" data-goto="13" title="Bấm để xem lại 2 câu chốt đáp án">🏆 Chốt đáp án: <strong id="outroStatFinal">0 / 2</strong></span>
+                            <span class="outro-stat-pill" id="outroStatTimePill" style="display:none;">⏱ Thời lượng: <strong id="outroStatTime">00:00</strong></span>
                         </div>
                         <div class="reveal d4" style="display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px;">
                             <button type="button" class="pill-btn active" data-goto="0" style="padding:16px 28px;font-size:21px;border-radius:999px;">↺ Về trang bìa</button>
@@ -5132,7 +5181,7 @@
     <nav class="deck-controls" aria-label="Điều khiển bài thuyết trình">
         <button type="button" class="ctrl-btn" id="prevBtn" title="Slide trước (←)">← Trước</button>
         <canvas id="toolbarWave" class="toolbar-wave ctrl-hide-sm" width="52" height="20" aria-hidden="true"></canvas>
-        <span class="ctrl-counter" id="slideCounter">01 / 15</span>
+        <span class="ctrl-counter" id="slideCounter" aria-live="polite" title="Bấm để mở mục lục nhanh (G)">01 / 15</span>
         <button type="button" class="ctrl-btn" id="nextBtn" title="Slide sau (→ / Space)">Sau →</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="soundBtn" title="Bật/tắt âm thanh hiệu ứng (M)">🔇</button>
         <button type="button" class="ctrl-btn ctrl-hide-sm" id="spinnerBtn" title="Quay số gọi bạn ngẫu nhiên (R)">🎲</button>
@@ -6934,7 +6983,8 @@
             revealed: new Array(quizData.length).fill(false),
             streak: 0,
             champShown: false,
-            fiftyUsed: quizData.map(() => false)
+            fiftyUsed: quizData.map(() => false),
+            firstTryHits: 0
         };
         const QUIZ_RING_LEN = 2 * Math.PI * 14;
         let timerSec = 15, timerId = null;
@@ -6985,7 +7035,8 @@
                 tabs.appendChild(b);
             });
             const score = qState.solved.filter(Boolean).length;
-            document.getElementById('quizScore').textContent = `Điểm: ${score} / ${quizData.length}`;
+            const ftSuffix = score > 0 ? ` · ${Math.round(((qState.firstTryHits || 0) / score) * 100)}% lần 1` : '';
+            document.getElementById('quizScore').textContent = `Điểm: ${score} / ${quizData.length}${ftSuffix}`;
             const streakEl = document.getElementById('quizStreak');
             if (streakEl) {
                 streakEl.textContent = `🔥 ×${qState.streak}`;
@@ -7030,7 +7081,7 @@
                     if (i === item.ans) {
                         resetTimer();
                         qState.solved[idx] = true;
-                        if (wrongs.length === 0) qState.streak++;
+                        if (wrongs.length === 0) { qState.streak++; if (!qState.fiftyUsed || !qState.fiftyUsed[idx]) qState.firstTryHits++; }
                         else qState.streak = 0;
                         wrongMemeSfx.stop();
                         if (typeof triggerWinDrama === 'function') triggerWinDrama(e.clientX, e.clientY);
@@ -7084,6 +7135,7 @@
                 qState.streak = 0;
                 qState.champShown = false;
                 if (qState.fiftyUsed) qState.fiftyUsed.fill(false);
+                qState.firstTryHits = 0;
                 renderQuiz();
             });
         }
@@ -7588,6 +7640,7 @@
                     qState.streak = 0;
                     qState.champShown = false;
                     if (qState.fiftyUsed) qState.fiftyUsed.fill(false);
+                    qState.firstTryHits = 0;
                     if (typeof renderQuiz === 'function') renderQuiz();
                 }
                 // Reset Slide 13 step reveals
@@ -7942,6 +7995,14 @@
                 }
                 if (fEl && typeof fqState !== 'undefined') {
                     fEl.textContent = fqState.solved.filter(Boolean).length + ' / ' + finalQuizData.length;
+                }
+                const tp = document.getElementById('outroStatTimePill');
+                const tv = document.getElementById('outroStatTime');
+                if (tp && tv && typeof presSec !== 'undefined' && presSec > 0) {
+                    tp.style.display = 'inline-flex';
+                    tv.textContent = (typeof fmtClock === 'function') ? fmtClock(presSec) : (presSec + 's');
+                } else if (tp) {
+                    tp.style.display = 'none';
                 }
             };
 
@@ -8954,6 +9015,67 @@
                     });
                 });
             });
+        })();
+
+
+        /* ==========================================================
+           V30: SLIDE 12 EXAM-TRAP CARDS & CLICK-TO-COPY EQUATIONS
+                (Zero extra GPU layers, zero media preloads)
+           ========================================================== */
+        (function initV30() {
+            // --- 1. Slide 12 Exam-Trap Toggle on 3 Golden Formula Cards ---
+            const trapData = [
+                {
+                    base: 'Phân biệt chữ thường (<strong>tức thời</strong>) và chữ hoa số 0 (<strong>cực đại</strong>). Độ lệch pha: <strong>Δφ = φᵤ − φᵢ</strong>.',
+                    trap: '<strong style="color:#b45309;">⚠ Bẫy hay sai:</strong> Quên lấy dấu trừ (−) của pha ban đầu! Ví dụ cos(100πt − π/3) → <strong>φ = −π/3 rad</strong>.'
+                },
+                {
+                    base: 'Lưới điện Việt Nam: <strong>f = 50 Hz</strong>, <strong>T = 0,02 s</strong>, đổi chiều <strong>100 lần/giây</strong>.',
+                    trap: '<strong style="color:#b45309;">⚠ Bẫy hay sai:</strong> Mỗi chu kì đổi chiều <strong>2 lần</strong> (không phải 1 lần!) → trong 1 giây đổi chiều <strong>2f lần</strong>.'
+                },
+                {
+                    base: 'Dụng cụ đo xoay chiều hiển thị <strong>giá trị hiệu dụng</strong>. Nhiệt lượng: <strong>Q = I²·R·t</strong>.',
+                    trap: '<strong style="color:#b45309;">⚠ Bẫy hay sai:</strong> Nhầm số <strong>220 V</strong> trên ổ cắm là U₀! Đó là <strong>U hiệu dụng</strong> (đỉnh U₀ ≈ <strong>311 V</strong>).'
+                }
+            ];
+            document.querySelectorAll('.s12-trap-card').forEach(card => {
+                const idx = parseInt(card.dataset.trap, 10);
+                const noteEl = card.querySelector('.s12-card-note');
+                const tagEl = card.querySelector('.s12-trap-tag');
+                const toggleTrap = () => {
+                    if (!noteEl || !trapData[idx]) return;
+                    const show = !card.classList.contains('is-trap-shown');
+                    card.classList.toggle('is-trap-shown', show);
+                    noteEl.innerHTML = show ? trapData[idx].trap : trapData[idx].base;
+                    if (tagEl) tagEl.textContent = show ? '📘 Xem lại' : '💡 Xem bẫy';
+                    if (typeof sfx !== 'undefined') sfx.play('beep');
+                };
+                card.addEventListener('click', toggleTrap);
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleTrap(); }
+                });
+            });
+
+            // --- 2. Click-to-copy helper for Slide 06 & Slide 08 equations ---
+            function attachCopy(id, cleanFn, restoreFn) {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.title = 'Bấm để sao chép công thức này';
+                el.addEventListener('click', () => {
+                    if (el.dataset.copying === '1') return;
+                    const txt = cleanFn(el);
+                    const flash = () => {
+                        el.dataset.copying = '1';
+                        el.textContent = '✓ Đã sao chép!';
+                        setTimeout(() => { el.dataset.copying = '0'; restoreFn(); }, 950);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(txt).then(flash).catch(() => {});
+                    } else flash();
+                });
+            }
+            attachCopy('scrubFormulaBox', (el) => el.textContent.trim(), () => { if (typeof drawScrubGraph === 'function') drawScrubGraph(); });
+            attachCopy('phaseLiveEq', (el) => el.textContent.replace(/\s+/g, ' ').trim(), () => { if (typeof updatePhaseUI === 'function') updatePhaseUI(); });
         })();
 
     </script>
